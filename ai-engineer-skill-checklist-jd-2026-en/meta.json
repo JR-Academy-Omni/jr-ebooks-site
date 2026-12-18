@@ -1,0 +1,52 @@
+{
+  "slug": "ai-engineer-skill-checklist-jd-2026-en",
+  "title": "AI Engineer Skills Checklist + Job Description Breakdown",
+  "subtitle": "Break real job ads, RAG, agents, evals, LLMOps, cloud and system design into evidence items you can score, fix and put on a resume",
+  "style": "checklist + zine web + flow A4",
+  "audience": "Working software, data, backend, full-stack, algorithm or platform engineers moving toward AI Engineer or GenAI Engineer roles",
+  "track": "T2 AI Engineer job search and career transition",
+  "tags": [
+    "ai-engineer",
+    "rag",
+    "agents",
+    "evals",
+    "llmops",
+    "jd-analysis"
+  ],
+  "sources": [
+    "Canva Careers: https://www.lifeatcanva.com/en/jobs/",
+    "Atlassian Careers: https://www.atlassian.com/company/careers/all-jobs",
+    "Amazon Jobs: https://www.amazon.jobs/",
+    "Google Careers: https://careers.google.com/jobs/results/",
+    "SEEK Australia: https://www.seek.com.au/",
+    "ByteDance Jobs: https://jobs.bytedance.com/",
+    "Alibaba Talent: https://talent.alibaba.com/",
+    "Tencent Careers: https://careers.tencent.com/",
+    "BOSS Zhipin: https://www.zhipin.com/",
+    "Lagou: https://www.lagou.com/",
+    "OpenAI Platform Docs - Evals: https://platform.openai.com/docs/guides/evals",
+    "OpenAI Platform Docs: https://platform.openai.com/docs/",
+    "Anthropic Claude Docs: https://docs.anthropic.com/",
+    "LangChain Docs: https://docs.langchain.com/",
+    "LlamaIndex Docs: https://docs.llamaindex.ai/",
+    "MLflow Docs: https://mlflow.org/docs/latest/",
+    "AWS Bedrock Docs: https://docs.aws.amazon.com/bedrock/",
+    "Azure AI Foundry Docs: https://learn.microsoft.com/azure/ai-foundry/",
+    "Google Cloud Vertex AI Generative AI Docs: https://cloud.google.com/vertex-ai/generative-ai/docs"
+  ],
+  "templates": [
+    "templates/resume-bullets-ai-engineer.csv",
+    "templates/self-check-scorecard.csv",
+    "templates/printable-self-check.html",
+    "templates/notion-sheet-scoring.md"
+  ],
+  "note": "Skill requirements and job-ad signals vary by role; this checklist does not promise interviews, offers, visas or income outcomes.",
+  "status": "published",
+  "lang": "en",
+  "translationOf": "ai-engineer-skill-checklist-jd-2026",
+  "channel": [
+    "jracademy.ai ebooks",
+    "LinkedIn",
+    "SEO"
+  ]
+}

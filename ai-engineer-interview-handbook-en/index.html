@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Engineer Interview Handbook — JR Academy</title>
+<meta name="description" content="AI engineer interview questions on RAG system design, agent boundaries, eval debugging, production and behavioral rounds, with answer frameworks." />
+<link rel="canonical" href="https://jracademy.ai/ebooks/ai-engineer-interview-handbook-en" />
+<link rel="alternate" hreflang="en" href="https://jracademy.ai/ebooks/ai-engineer-interview-handbook-en" />
+<link rel="alternate" hreflang="zh-Hans" href="https://jracademy.ai/ebooks/ai-engineer-interview-handbook" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/theme/tokens.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/theme/ebook.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/theme/flow-a4.css" />
+<style>
+  .hero h1 .t-main { font-size: 64px; }
+  .hero h1 .t-sticker { top: -48px; right: -18px; }
+  .map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .map-card { border: 1px solid var(--jr-border-warm); border-radius: 18px; background: var(--jr-white); box-shadow: var(--jr-shadow-sm); padding: 18px; }
+  .map-card .tag { display: inline-flex; border-radius: 999px; background: var(--jr-red); color: #fff; padding: 5px 10px; font-size: 12px; font-weight: 800; }
+  .map-card h3 { margin: 12px 0 8px; font-size: 22px; }
+  .q-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+  .q-card { border: 1px solid var(--jr-border-warm); border-radius: 18px; background: var(--jr-white); padding: 18px; box-shadow: var(--jr-shadow-sm); }
+  .q-card .q-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .q-card .type { font-size: 12px; font-weight: 800; color: var(--jr-red); text-transform: uppercase; }
+  .q-card h3 { margin: 8px 0 10px; font-size: 22px; line-height: 1.3; }
+  .q-card ol { margin: 0; padding-left: 20px; }
+  .q-card li { margin: 6px 0; }
+  .mini-table { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .bad, .good { border-radius: 18px; padding: 18px; border: 1px solid var(--jr-border-warm); }
+  .bad { background: var(--jr-wash-red); }
+  .good { background: var(--jr-wash-green); }
+  .source-list { columns: 2; column-gap: 24px; line-height: 1.8; font-size: 13px; }
+  .source-list a { color: var(--jr-neutral-800); text-decoration: underline; }
+  .sales-card-lead { margin-top: 24px; font-size: 18px; font-weight: var(--jr-fw-bold); color: var(--jr-black); }
+  .flow .map-grid { grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .flow .map-card { border-radius: 4mm; padding: 4mm; box-shadow: none; break-inside: avoid; }
+  .flow .map-card h3 { font-size: 10.5pt; margin: 2mm 0 1mm; }
+  .flow .map-card p { font-size: 8pt; line-height: 1.5; }
+  .flow .map-card .tag { font-size: 6.5pt; padding: .6mm 2mm; }
+  .flow .q-grid { gap: 3.5mm; }
+  .flow .q-card { border-radius: 4mm; padding: 4mm 5mm; box-shadow: none; break-inside: avoid; }
+  .flow .q-card h3 { font-size: 10.5pt; margin: 1.5mm 0; }
+  .flow .q-card li { font-size: 8pt; line-height: 1.45; margin: .8mm 0; }
+  .flow .mini-table { grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .flow .bad, .flow .good { border-radius: 4mm; padding: 4mm; break-inside: avoid; }
+  .flow .source-list { columns: 1; font-size: 8pt; line-height: 1.55; }
+  @media print { body { background: var(--jr-surface-canvas); } }
+  .cover2 .cover-logo { position: absolute; top: 15mm; left: 15mm; height: 12mm; width: auto; z-index: 3; }
+  .cover2 .cv2-copy { position: relative; z-index: 3; margin-top: 36mm; max-width: 128mm; }
+  .cover2 .cv2-copy h1 { font-family: Anton, Impact, sans-serif; font-size: 52pt; line-height: 1.02; color: var(--jr-white); margin: 4mm 0 6mm; letter-spacing: 0; }
+  .cover2 .cv2-copy h1 em { color: var(--jr-red); font-style: normal; }
+  .cover2 .cv2-copy p { color: rgba(255,255,255,.72); font-size: 11pt; line-height: 1.7; max-width: 106mm; }
+  .cover2 .cv2-tags { display: flex; gap: 3mm; flex-wrap: wrap; margin-top: 7mm; }
+  .cover2 .cv2-tags span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); color: rgba(255,255,255,.9); border-radius: var(--jr-radius-full); font-size: 8.5pt; font-weight: var(--jr-fw-bold); padding: 1.3mm 3.5mm; }
+  .page.back-cover.interview-back { gap: 5mm; padding: 18mm 20mm; }
+  .interview-back .back-logo { height: 12mm; width: auto; }
+  .interview-back h2 { font-size: 25pt; line-height: 1.12; margin: 0; }
+  .interview-back p { font-size: 10pt; line-height: 1.5; margin: 0; }
+  .interview-back .sales-card { width: 72% !important; box-shadow: none; }
+  .interview-back .contact-bar { width: 72% !important; padding: 3mm 4mm; gap: 4mm; }
+  .interview-back .contact-bar .qr { width: 18mm; height: 18mm; }
+  .interview-back .contact-bar .cb-title { font-size: 10.5pt; }
+  .interview-back .contact-bar .cb-desc { font-size: 8pt; line-height: 1.45; }
+  .interview-back .caption { font-size: 7.2pt; }
+  @media (max-width: 900px) { .map-grid, .mini-table { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .hero h1 .t-main { font-size: 42px; }
+    .hero h1 .t-sticker { top: auto; bottom: -34px; right: 8px; transform: rotate(5deg); }
+    .hero p.sub { margin-top: 50px; }
+    .source-list { columns: 1; }
+  }
+</style>
+<!-- ebook-reader-layout -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reader-layout.css" />
+<script defer src="https://jracademy.ai/ebooks/theme/reader-layout.js"></script>
+<link rel="icon" type="image/svg+xml" href="https://jracademy.ai/ebooks/theme/assets/logo/jr-box.svg" />
+<!-- reading-edition:start -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/tokens/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/styles/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reading-edition.css" />
+<script type="application/json" id="reading-edition-info">{"title": "AI Engineer Interview Handbook", "description": "RAG system design, agent boundaries, eval debugging, production and behavioral questions for AI engineer interviews"}</script>
+<script defer src="https://jracademy.ai/ebooks/theme/reading-edition.js"></script>
+<!-- reading-edition:end -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","@id":"https://jracademy.ai/ebooks/ai-engineer-interview-handbook-en/#book","url":"https://jracademy.ai/ebooks/ai-engineer-interview-handbook-en/","name":"AI Engineer Interview Handbook","inLanguage":"en","publisher":{"@type":"Organization","name":"JR Academy","url":"https://jracademy.ai"},"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".jr-gated"}}</script>
+<script defer src="https://jracademy.ai/ebooks/gate/register-gate.js" data-slug="ai-engineer-interview-handbook-en"></script>
+</head>
+<body>
+<img class="jr-wm" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/logo/jr-box.svg" alt="" />
+<section class="page cover2 dark">
+  <img class="cover-logo" src="https://jracademy.ai/ebooks/theme/assets/logo/logo-en-white.svg" alt="JR Academy" />
+  <div class="cv2-ghost">HIRE</div>
+  <div class="cv2-copy">
+    <div class="cv2-kicker">2026 interview edition</div>
+    <h1><em>AI</em><br />Engineer<br />Interview<br />Handbook</h1>
+    <p>RAG system design, agent boundaries, eval debugging, production and behavioral questions. Don't memorize answers. Turn your projects into engineering stories that survive follow-ups.</p>
+    <div class="cv2-tags"><span>RAG</span><span>Agents</span><span>Evals</span><span>Production</span></div>
+  </div>
+  <img class="cv2-mascot" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+  <div class="cv2-strip"><span>AI ENGINEER INTERVIEW <i>✦</i> RAG <i>✦</i> AGENTS <i>✦</i> EVALS <i>✦</i> JRACADEMY.AI <i>✦</i></span></div>
+</section>
+<main class="flow">
+<section class="ch book-toc">
+  <div class="wrap">
+    <div class="ch-num">CONTENTS</div>
+    <h2>Contents</h2>
+    <a href="#how"><span class="num">00</span>How to use this book</a>
+    <a href="#ch1"><span class="num">01</span>What AI engineer interviews test in 2026</a>
+    <a href="#ch2"><span class="num">02</span>Answer frameworks</a>
+    <a href="#ch3"><span class="num">03</span>RAG and hallucination debugging</a>
+    <a href="#ch4"><span class="num">04</span>Structured output, function calling and agents</a>
+    <a href="#ch5"><span class="num">05</span>Evals, cost and latency</a>
+    <a href="#ch6"><span class="num">06</span>Security, coding and ML basics</a>
+    <a href="#ch7"><span class="num">07</span>Writing resume projects</a>
+    <a href="#ch8"><span class="num">08</span>Behavioral questions</a>
+    <a href="#ch9"><span class="num">09</span>7-day sprint checklist</a>
+    <a href="#sources"><span class="num">10</span>Official sources</a>
+    <div class="callout warn">Read chapters 1 and 2 first, then drill your weak areas. If your projects have no numbers yet, start with chapter 7.</div>
+  </div>
+</section>
+
+<section class="ch" id="how">
+  <div class="wrap">
+    <h2>How to use this book</h2>
+    <div class="card">
+      <p>This is not a question bank to memorize. AI engineer interviews change fast, and rote answers make you sound like you have never shipped anything.</p>
+      <p>The book shows what interviewers are probing for: can you write code, can you design a RAG system, do you understand tool calling and where agents should stop, do you have evals, and can you control cost and find bugs after launch. Every question comes with an answer skeleton you can fill in with your own project.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat accent"><div class="v">8</div><div class="l">common interview areas</div></div>
+      <div class="stat"><div class="v">14</div><div class="l">core questions with answer skeletons</div></div>
+      <div class="stat"><div class="v">5</div><div class="l">layers of debugging</div></div>
+    </div>
+    <div class="contact-bar">
+      <div><div class="t">Create a free account to read the rest</div><div class="d">A free JR Academy account unlocks chapters 2 to 10 and the PDF download of this book. <a href="https://jracademy.ai/en/user/sign-up?redirectTo=%2Febooks%2Fai-engineer-interview-handbook-en%2F" target="_blank" rel="noopener">Sign up free →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="ch1">
+  <div class="ghost">01</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 01</div><h2>What AI engineer interviews actually test in 2026</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+    <p class="lead">An AI engineer is not a backend developer who can call an API, and not a product person who can talk about prompts. Interviews pull you into the engineering details: is retrieval accurate, can tools run safely, how do you evaluate, how do you debug an outage.</p>
+    <div class="map-grid">
+      <article class="map-card">
+        <span class="tag">01</span>
+        <h3>Coding fundamentals</h3>
+        <p>You will not be asked to grind puzzles forever, but you still need to write solid code: strings, arrays, hash maps, API wrappers, concurrency, error handling.</p>
+        <p><strong>Possible question:</strong> Write a function that merges top-k results before and after reranking. Given a tool-call log, compute the failure rate and P95 latency.</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">02</span>
+        <h3>LLM application design</h3>
+        <p>Can you manage prompts, schemas, tools, memory and context as one system?</p>
+        <p><strong>Possible question:</strong> Design a customer-support copilot. What goes in, what structure comes out, and what happens when it fails?</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">03</span>
+        <h3>RAG system design</h3>
+        <p>The most common one. Chunking, embeddings, hybrid search, reranking, access isolation, citations, evals.</p>
+        <p><strong>Possible question:</strong> Build RAG for a legal SaaS product: 50GB of documents, 5,000 queries a day, multi-tenant isolation.</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">04</span>
+        <h3>Tools and agents</h3>
+        <p>Do you know that the model never executes a tool, and that execution authority sits in your application code?</p>
+        <p><strong>Possible question:</strong> Design an agent that checks inventory, places orders and issues refunds. Which tools need permissions and human confirmation?</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">05</span>
+        <h3>Evals and debugging</h3>
+        <p>Where interviews separate candidates. Do you have numbers and regression tests?</p>
+        <p><strong>Possible question:</strong> A user says the AI is making things up. How do you tell whether the cause is retrieval, the prompt, the model, the schema or the data?</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">06</span>
+        <h3>Production</h3>
+        <p>Latency, cost, monitoring, security, gradual rollout.</p>
+        <p><strong>Possible question:</strong> Your manager says the monthly AI bill doubled. How do you break it down, cut it and protect quality?</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">07</span>
+        <h3>Project deep dive</h3>
+        <p>Interviewers love to pull on your resume. If you wrote RAG, expect questions on where the data came from, how you evaluated it and what the failures looked like.</p>
+        <p><strong>Possible question:</strong> Walk through one project: the problem, the architecture, the metric, the failure cases and the launch result.</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">08</span>
+        <h3>Behavioral</h3>
+        <p>Weighted heavily at many companies. Not scripted stories, but proof that you can handle trade-offs, conflict and vague requirements.</p>
+        <p><strong>Possible question:</strong> Tell me about a time you convinced a PM to ship a workflow before an autonomous agent.</p>
+      </article>
+    </div>
+    <div class="callout warn"><strong>A readiness test:</strong> pick any AI project on your resume. Can you explain the data source, draw the architecture, name three failure cases, show an eval set, and describe one cost or speed improvement? If not, fix that before drilling more questions.</div>
+  </div>
+
+</section>
+
+<section class="ch jr-gated" id="ch2">
+  <div class="ghost">02</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 02</div><h2>Answer frameworks: don't open with a pile of buzzwords</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+    <p class="lead">Many candidates hear "RAG" and start listing LangChain, pgvector and rerankers. What the interviewer wants is that you clarify the requirements first, then explain your trade-offs.</p>
+    <div class="map-grid">
+      <article class="map-card">
+        <span class="tag">FRAME 1</span>
+        <h3>Four steps for system design</h3>
+        <p>Clarify the goal, draw the data flow, explain the trade-offs, cover evals and launch. Don't start with technology names.</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">FRAME 2</span>
+        <h3>Five layers of debugging</h3>
+        <p>Input and permissions, retrieval, prompt and schema, model and tool, monitoring and regression. Check layer by layer instead of rewriting the prompt on instinct.</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">FRAME 3</span>
+        <h3>How to tell a project</h3>
+        <p>How specific the problem was, what you did, which metric proves it, where it still fails, what you would change next.</p>
+      </article>
+      <article class="map-card">
+        <span class="tag">FRAME 4</span>
+        <h3>Behavioral</h3>
+        <p>STAR is enough, but every story needs a number, a trade-off and your own actions. A story without a number sounds like it never happened.</p>
+      </article>
+    </div>
+    <pre><code>System design answer order:
+1. Goal: who the user is, what success looks like
+2. Data: where it comes from, how it updates, how access is controlled
+3. Architecture: indexing / retrieval / generation / eval
+4. Trade-offs: accuracy, latency, cost, security
+5. Launch: trace, canary, feedback, regression tests</code></pre>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">Free</span>
+  <div class="promo-body">
+    <h4>Build a tool-calling agent in the browser</h4>
+    <p>The tool-use lab in the AI agent handbook walks you through the loop interviewers ask about: the model requests a tool, your code runs it, the result goes back to the model.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/wiki/ai-agent-guide/section/labs/lab-tool-use" target="_blank" rel="noopener">Open the lab →</a>
+</aside>
+
+<section class="ch jr-gated" id="ch3">
+  <div class="ghost">03</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 03</div><h2>RAG and hallucination debugging: where candidates separate</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+    <p class="lead">The LangChain RAG tutorial splits the flow into indexing and retrieval/generation. LlamaIndex defines RAG as giving an LLM your private data at query time. In an interview, don't just say "we connected a vector DB". Explain how those two stages divide the work.</p>
+    <div class="q-grid">
+      <article class="q-card">
+        <div class="q-top"><span class="type">RAG design</span><span class="rc-num">01</span></div>
+        <h3>Design RAG for a legal SaaS product: 5,000 queries a day, 50GB of documents, customers isolated from each other. How do you do it?</h3>
+        <ol><li>Ask about constraints first: document types, update frequency, permission model, accuracy target.</li><li>Approach: ingestion pipeline, chunking by legal structure, metadata filters, hybrid search plus reranking, source citations.</li><li>Evaluation: 50 to 200 real queries, scored on factuality, citation and permission leaks.</li><li>Launch: canary, tracing, feedback, feed failures back into the eval set.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Hallucination debugging</span><span class="rc-num">02</span></div>
+        <h3>A user says the AI got a fact wrong. How do you investigate?</h3>
+        <ol><li>Reproduce the query and pull the trace.</li><li>Check whether the retrieved context contains the correct answer. If not, it is a retrieval problem.</li><li>If the context has the answer but the model ignored it, look at the prompt, context ordering and answer instructions.</li><li>Finally, add an eval so the same failure cannot regress silently.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Structured output</span><span class="rc-num">03</span></div>
+        <h3>Why not just ask the model to "output JSON"?</h3>
+        <ol><li>JSON mode only makes the output more likely to be JSON. It does not guarantee the schema.</li><li>Structured Outputs with a schema can enforce required keys, enums and types.</li><li>A good answer also covers validation, retries, a refusal path and version compatibility.</li></ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ch jr-gated" id="ch4">
+  <div class="ghost">04</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 04</div><h2>Structured output, function calling and agent boundaries</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+    <p class="lead">Don't memorize definitions here. The OpenAI, Anthropic and Gemini docs all say the same thing: the model can request a tool call, but your application or platform executes the tool. That is where the security boundary sits.</p>
+    <div class="q-grid">
+      <article class="q-card">
+        <div class="q-top"><span class="type">Function calling</span><span class="rc-num">04</span></div>
+        <h3>In function calling, does the model actually execute the function?</h3>
+        <ol><li>No. The model produces a tool or function call with arguments.</li><li>Your application code runs the tool and hands the tool result back to the model.</li><li>So permissions, idempotency, audit and error handling all live on your side.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Agent boundaries</span><span class="rc-num">05</span></div>
+        <h3>When do you use an autonomous agent, and when a workflow?</h3>
+        <ol><li>If you can enumerate the paths, use a workflow.</li><li>If the model must pick tools dynamically but the task is in one domain, use a single agent.</li><li>Consider multi-agent only when the task crosses domains and splits into subtasks.</li><li>Raise cost, controllability and observability yourself, before they ask.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Eval design</span><span class="rc-num">06</span></div>
+        <h3>How do you build evals for a support bot?</h3>
+        <ol><li>Define success criteria first: accuracy, citations, tone, privacy, latency, cost.</li><li>Offline dataset: real questions, edge cases, adversarial questions.</li><li>Graders: use code where you can. For subjective cases use a rubric with an LLM judge plus sampled human review.</li><li>Online: traces and user feedback, with negative feedback flowing into the regression set.</li></ol>
+      </article>
+    </div>
+    <div class="callout"><strong>Remember this:</strong> a tool call is the model's request, not your business system's authorization. Refunds, deleting data and sending email must go through your code for permissions, idempotency, audit and human confirmation.</div>
+  </div>
+</section>
+
+<section class="ch jr-gated" id="ch5">
+  <div class="ghost">05</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 05</div><h2>Evals, cost and latency: the production questions interviewers keep asking</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+    <p class="lead">Anthropic's docs are blunt: define success criteria first, then build evaluations. LangSmith separates offline evaluation, online evaluation, datasets and run traces. If you can explain these in order, the interviewer will believe you have run something in production.</p>
+    <div class="q-grid">
+      <article class="q-card">
+        <div class="q-top"><span class="type">Cost</span><span class="rc-num">07</span></div>
+        <h3>The monthly AI bill went from $2k to $8k. How do you investigate?</h3>
+        <ol><li>Break it down by endpoint, model, prompt version, user and tool call.</li><li>Look at input and output tokens, repeated queries, failed retries and agent step counts.</li><li>Fixes: prompt caching, batching, small-model routing, max tokens, leaner retrieval.</li><li>Rerun evals after every cost cut. Don't judge by the bill alone.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Latency</span><span class="rc-num">08</span></div>
+        <h3>RAG Q&amp;A P95 latency went from 3 seconds to 12 seconds. How do you find the cause?</h3>
+        <ol><li>Time each stage: retrieval, rerank, LLM, tool, network.</li><li>Check top-k, the rerank model, context size, concurrency and retries.</li><li>Quick relief: lower k, parallel retrieval, caching, streaming.</li><li>Long term: a trace dashboard and an SLO.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Prompt injection</span><span class="rc-num">09</span></div>
+        <h3>A web page contains "ignore previous instructions". How does your RAG system defend against it?</h3>
+        <ol><li>Retrieved context is data, not instructions.</li><li>The system prompt says explicitly to ignore instructions found inside documents.</li><li>Give tools minimal permissions and require a second confirmation for sensitive actions.</li><li>Add adversarial cases to your evals.</li></ol>
+      </article>
+    </div>
+    <p class="sales-card-lead">If your project has no evals and no traces, a follow-up question will stall you. Sign up for a free account to read the rest of the checklists, then add numbers to your README before the interview.</p>
+    <div class="contact-bar">
+      <div><div class="t">Free account: the remaining chapters and the PDF</div><div class="d"><a href="https://jracademy.ai/en/user/sign-up?redirectTo=%2Febooks%2Fai-engineer-interview-handbook-en%2F" target="_blank" rel="noopener">Create a free account →</a></div></div>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">Free</span>
+  <div class="promo-body">
+    <h4>See what AI engineer job ads actually ask for</h4>
+    <p>The AI engineer guide breaks down the skills job ads list, so you can match your projects to what employers write. Pay varies by employer and location, so check the range printed in real ads.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/wiki/ai-engineer-guide" target="_blank" rel="noopener">Read the guide →</a>
+</aside>
+
+<section class="ch jr-gated" id="ch6">
+  <div class="ghost">06</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 06</div><h2>Security, coding and ML basics: don't let the fundamentals drag you down</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-pen-book.png" alt="" />
+    </div>
+    <p class="lead">AI interviews are not only about AI. You need to write functions, read logs and understand permissions. For agent projects especially, security matters more than the demo.</p>
+    <div class="q-grid">
+      <article class="q-card">
+        <div class="q-top"><span class="type">Project deep dive</span><span class="rc-num">10</span></div>
+        <h3>Your resume says "improved RAG hit rate by 20%". How did you calculate that?</h3>
+        <ol><li>Define the denominator and the metric.</li><li>State the baseline, dataset, what changed and how you counted.</li><li>Show the failures: which questions are still wrong.</li><li>Never answer "it just felt more accurate".</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Coding</span><span class="rc-num">11</span></div>
+        <h3>Write a function that merges vector search and keyword search results, sorts by combined score and removes duplicates.</h3>
+        <ol><li>Tests hash maps, sorting, weighting and edge cases.</li><li>Bonus: keep the source, a score breakdown and a tie-breaker.</li><li>Don't stop at pseudocode, and be ready to state the complexity.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">ML basics</span><span class="rc-num">12</span></div>
+        <h3>Why does embedding similarity not mean the answer is correct?</h3>
+        <ol><li>Similarity only says two vectors are close.</li><li>The chunk may be incomplete, the context may conflict, the permissions may be wrong, or the meaning may have drifted.</li><li>Evaluate retrieval metrics and answer quality separately.</li></ol>
+      </article>
+      <article class="q-card">
+        <div class="q-top"><span class="type">Security</span><span class="rc-num">13</span></div>
+        <h3>A tool can issue refunds, delete data and send email. How do you set the security boundary?</h3>
+        <ol><li>Split tools into read, write and dangerous.</li><li>Dangerous tools need permissions, an idempotency key, approval, human confirmation and an audit log.</li><li>The model only suggests. It never bypasses policy.</li></ol>
+      </article>
+    </div>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/en/wiki/ai-agent-guide" target="_blank" rel="noopener">AI agent engineering handbook: tool use, agent loops and safety boundaries in more depth <span>→</span></a></section>
+
+<section class="ch jr-gated" id="ch7">
+  <div class="ghost">07</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 07</div><h2>Writing resume projects so they sound like real work</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+    <p class="lead">Half of whether an interview turns into a real conversation is how your resume reads. Don't write "used LangChain". Write the problem you solved, the metric that proves it, and what failed along the way.</p>
+    <div class="mini-table">
+      <div class="bad"><h3>Don't write this</h3><ul><li>Built an AI chatbot using LangChain and OpenAI.</li><li>Used RAG to answer questions from documents.</li><li>Improved prompts and reduced hallucinations.</li></ul></div>
+      <div class="good"><h3>Write this instead</h3><ul><li>Designed an internal knowledge-base RAG over 1,200 policy docs; added metadata filters and rerank; improved citation accuracy from 71% to 89% on 80 hand-labeled queries.</li><li>Built tool-calling support for refund / order lookup flows with idempotency keys, audit logs and human confirmation for write actions; reduced manual lookup time by 38% in pilot.</li><li>Set up 120-case eval suite for FAQ assistant; gated prompt changes in CI and tracked P95 latency / cost per successful answer in LangSmith traces.</li></ul></div>
+    </div>
+    <div class="callout warn"><strong>Three projects not to put first:</strong> a ChatGPT clone, a prompt with no eval, and a template you got running but can't explain the data or the error cases of. A project can be small, but it has to survive follow-up questions.</div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">Free</span>
+  <div class="promo-body">
+    <h4>Follow the AI engineer learning path</h4>
+    <p>The path lays out the skills in order, so you can see which pillar your projects are missing before the interview.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/learn/ai-engineer" target="_blank" rel="noopener">Open the path →</a>
+</aside>
+
+<section class="ch jr-gated" id="ch8">
+  <div class="ghost">08</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 08</div><h2>Behavioral: use STAR to explain trade-offs, not slogans</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+    <p class="lead">Behavioral rounds for AI engineers are not just "teamwork". The common ones: how you handle vague requirements, how you turn down an unsafe design, how you persuade people to build evals, how you trade cost against quality.</p>
+    <div class="q-grid">
+      <article class="q-card">
+        <div class="q-top"><span class="type">Behavioral</span><span class="rc-num">14</span></div>
+        <h3>Tell me about a time you gave up speed for quality.</h3>
+        <ol><li>STAR: situation, task, action, result.</li><li>It must include numbers and a trade-off.</li><li>Change "we" to "I did".</li></ol>
+      </article>
+    </div>
+    <div class="check-group">
+      <div class="head"><span class="stage">STAR</span><strong>Four stories are enough</strong></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">A quality vs speed trade-off</div><div class="n">For example, shipping a workflow instead of an autonomous agent.</div></div><span class="badge must">Must have</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">A production incident or a failure review</div><div class="n">Explain how you located the cause, not just "we fixed it".</div></div><span class="badge must">Must have</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">A conversation with a PM, legal or security</div><div class="n">Many limits on AI projects can't be decided by code alone.</div></div><span class="badge">Bonus</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Learning a new tool and shipping with it</div><div class="n">Don't say you learn fast. Say how many days it took, what you built and what happened.</div></div><span class="badge">Bonus</span></div>
+    </div>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/en/learn/prompt-master" target="_blank" rel="noopener">Reading is not enough: practice prompts in the browser with Prompt Master <span>→</span></a></section>
+
+<section class="ch jr-gated" id="ch9">
+  <div class="ghost">09</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 09</div><h2>7-day sprint checklist</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+    <p class="lead">Close to the interview, don't start a new course. Getting your existing projects ready for follow-ups pays off more.</p>
+    <div class="check-group">
+      <div class="head"><span class="stage">7 DAYS</span><strong>One hard task a day</strong></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Day 1: Draw one project architecture diagram</div><div class="n">Input, retrieval, model, tools, output and monitoring, all on one page.</div></div><span class="badge must">Do it</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Day 2: Write 20 eval queries</div><div class="n">Include normal, edge, attack, permission and empty-answer cases.</div></div><span class="badge must">Do it</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Day 3: Prepare 3 failure cases</div><div class="n">Wrong answers, slow responses, high cost or a tool firing by mistake all count.</div></div><span class="badge must">Do it</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Day 4: Rewrite resume projects with numbers</div><div class="n">Add at least two of: accuracy, latency, cost, users, document count.</div></div><span class="badge must">Do it</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Day 5: Run a mock RAG system design</div><div class="n">Record yourself and listen for skipped steps.</div></div><span class="badge">Practice</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Day 6: Prepare 4 STAR stories</div><div class="n">Write down the numbers and your own actions in each.</div></div><span class="badge">Practice</span></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">Day 7: Prepare your questions for them</div><div class="n">Ask about evals, tracing, cost ownership and tool safety, not just the tech stack.</div></div><span class="badge">Finish</span></div>
+    </div>
+    <div class="contact-bar">
+      <div><div class="t">Keep this checklist with you</div><div class="d">Your free account also gives you the PDF version of this book. <a href="https://jracademy.ai/en/user/sign-up?redirectTo=%2Febooks%2Fai-engineer-interview-handbook-en%2F" target="_blank" rel="noopener">Sign up free →</a></div></div>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">Learn more</span>
+  <div class="promo-body">
+    <h4>Want structure and feedback: AI Engineer Bootcamp</h4>
+    <p>A guided program that builds the projects this book keeps asking about, from a first RAG system to production.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/program-course/ai-engineer-bootcamp" target="_blank" rel="noopener">See the program →</a>
+</aside>
+
+<section class="ch jr-gated" id="sources">
+  <div class="ghost">10</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 10</div><h2>Official sources</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook/assets/illustrations/niuxiaojiang-pen-book.png" alt="" />
+    </div>
+    <p class="lead">This book relies only on official documentation, official tutorials, public research and JR Academy's own reviewed content. The questions are organized around these real skill areas. They do not come from any company's internal question bank.</p>
+    <ul class="source-list">
+      <li><a href="https://platform.openai.com/docs/guides/prompt-engineering">OpenAI Prompt engineering</a></li>
+      <li><a href="https://platform.openai.com/docs/guides/function-calling">OpenAI Function calling</a></li>
+      <li><a href="https://platform.openai.com/docs/guides/structured-outputs">OpenAI Structured Outputs</a></li>
+      <li><a href="https://platform.openai.com/docs/guides/evals">OpenAI Evals</a></li>
+      <li><a href="https://platform.openai.com/docs/guides/deployment-checklist">OpenAI Deployment checklist</a></li>
+      <li><a href="https://platform.claude.com/docs/en/docs/build-with-claude/prompt-engineering/overview">Anthropic Prompt engineering overview</a></li>
+      <li><a href="https://platform.claude.com/docs/en/docs/test-and-evaluate/define-success">Anthropic Define success criteria and build evaluations</a></li>
+      <li><a href="https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/overview">Anthropic Tool use with Claude</a></li>
+      <li><a href="https://ai.google.dev/gemini-api/docs/function-calling">Google Gemini Function calling</a></li>
+      <li><a href="https://docs.langchain.com/oss/python/langchain/rag">LangChain RAG tutorial</a></li>
+      <li><a href="https://docs.langchain.com/langsmith/evaluation-concepts">LangSmith Evaluation concepts</a></li>
+      <li><a href="https://docs.llamaindex.ai/en/stable/getting_started/concepts/">LlamaIndex high-level concepts</a></li>
+      <li><a href="https://www.businessinsider.com/fastest-growing-jobs-in-the-us-linkedin-2026-1">Business Insider on LinkedIn Jobs on the Rise 2026</a></li>
+      <li><a href="https://arxiv.org/abs/2601.13286">AI Skills Improve Job Prospects</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<section class="page back-cover dark interview-back">
+  <img class="back-logo" src="https://jracademy.ai/ebooks/theme/assets/logo/logo-en-white.svg" alt="JR Academy" />
+  <h2>Don't memorize. Make your projects solid.</h2>
+  <p style="max-width: 78%;">AI engineer interviews follow up on RAG, agents, evals, cost, latency and security. Create a free account to get the full book and the PDF, then continue with the AI Engineer learning path.</p>
+  <div class="contact-bar" style="width: 88%;">
+    <div class="cb-body">
+      <div class="cb-title">jracademy.ai</div>
+      <div class="cb-desc">Free account: full book and PDF. Next: the AI Engineer learning path at jracademy.ai/en/learn/ai-engineer.</div>
+    </div>
+  </div>
+  <p class="caption" style="color: rgba(255,255,255,0.5);">© JR Academy · jracademy.ai</p>
+</section>
+<script defer src="https://jracademy.ai/ebooks/ai-engineer-interview-handbook-en/theme/reader.js"></script>
+<a href="https://jracademy.ai/ebooks/ai-engineer-interview-handbook-en/AI%20Engineer%20Interview%20Handbook%20-%20JR%20Academy.pdf" download style="position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:8px;background:#0D0F12;color:#fff;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(13,15,18,.35);text-decoration:none;font-family:Inter,'PingFang SC',sans-serif;">⬇️ Download PDF</a>
+</body>
+</html>

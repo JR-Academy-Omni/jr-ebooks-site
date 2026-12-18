@@ -8,6 +8,11 @@
   const assets = new URL('./assets/logo/', document.currentScript.src);
   const shelf = new URL('../../..', assets);
   shelf.pathname = shelf.pathname.replace(/\/$/, '');
+  // English editions (<html lang="en">) get English navigation labels.
+  const en = /^en\b/i.test(document.documentElement.lang);
+  const label = en
+    ? { nav: 'Ebook navigation', brand: 'JR Academy', back: '‹ Back to shelf', pdf: 'Download PDF', toc: 'Contents', page: (n) => `Page ${n}`, folio: 'Page' }
+    : { nav: '电子书导航', brand: '匠人学院', back: '‹ 返回书架', pdf: '下载 PDF', toc: '目录', page: (n) => `第 ${n} 页`, folio: '页码' };
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     node.className = className;
@@ -17,18 +22,18 @@
 
   const header = make('header', 'edition-header');
   const navigation = make('nav', 'edition-nav');
-  navigation.setAttribute('aria-label', '电子书导航');
+  navigation.setAttribute('aria-label', label.nav);
   const back = make('a', 'edition-shelf');
   back.href = shelf.href;
   const logo = make('img', 'edition-logo');
   logo.src = new URL('logo-zh-full.svg', assets).href;
-  logo.alt = '匠人学院';
-  back.append(logo, make('span', '', '‹ 返回书架'));
+  logo.alt = label.brand;
+  back.append(logo, make('span', '', label.back));
   const actions = make('div', 'edition-nav-actions');
   navigation.append(back, make('span', 'edition-nav-title', JSON.parse(info.textContent).title), actions);
   const originalDownload = document.querySelector('a[download][style*="fixed"][href*=".pdf"]');
   if (originalDownload) {
-    const download = make('a', 'jc-btn jc-btn--secondary edition-download', '下载 PDF');
+    const download = make('a', 'jc-btn jc-btn--secondary edition-download', label.pdf);
     download.href = originalDownload.href;
     download.download = originalDownload.download;
     actions.append(download);
@@ -73,7 +78,7 @@
   };
 
   if (contents) {
-    const jumpToContents = make('button', 'edition-toc-button', '目录');
+    const jumpToContents = make('button', 'edition-toc-button', label.toc);
     jumpToContents.type = 'button';
     contents.tabIndex = -1;
     jumpToContents.addEventListener('click', () => {
@@ -89,12 +94,12 @@
       const index = pages.indexOf(chapter);
       if (index === -1) continue;
       const folio = make('span', 'edition-toc-page', String(index + 1).padStart(2, '0'));
-      folio.setAttribute('aria-label', `第 ${index + 1} 页`);
+      folio.setAttribute('aria-label', label.page(index + 1));
       link.append(folio);
       hasPageNumbers = true;
     }
     if (hasPageNumbers) {
-      contents.querySelector(':scope > h2')?.append(make('span', 'edition-toc-label', '页码'));
+      contents.querySelector(':scope > h2')?.append(make('span', 'edition-toc-label', label.folio));
     }
   }
 

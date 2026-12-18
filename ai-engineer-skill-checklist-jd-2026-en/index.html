@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Engineer Skills Checklist + Job Description Breakdown — JR Academy</title>
+<meta name="description" content="A 24-question AI engineer skills self-check, ten real job-ad excerpts, RAG, agent, eval and production checklists, resume bullets and full interview answers." />
+<link rel="canonical" href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en" />
+<link rel="alternate" hreflang="en" href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en" />
+<link rel="alternate" hreflang="zh-Hans" href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/theme/tokens.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/theme/ebook.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/theme/flow-a4.css" />
+<style>
+  .cover2 .cover-logo { position: absolute; top: 15mm; left: 15mm; height: 12mm; width: auto; z-index: 3; }
+  .cover2 .cv2-copy { position: relative; z-index: 3; margin-top: 40mm; max-width: 138mm; }
+  .cover2 .ai-title { color: var(--jr-white); margin: 5mm 0 8mm; letter-spacing: 0; }
+  .cover2 .ai-title .top { display: block; font-family: Anton, Impact, sans-serif; font-size: 38pt; line-height: .98; }
+  .cover2 .ai-title .top em { color: var(--jr-red); font-style: normal; }
+  .cover2 .ai-title .main { display: block; font-family: var(--jr-font-cn, "Noto Sans SC", "PingFang SC", sans-serif); font-size: 31pt; font-weight: 900; line-height: 1.08; border-bottom: 2mm solid var(--jr-red); padding-bottom: 2mm; width: max-content; max-width: 100%; }
+  .cover2 .ai-title .sub { display: block; margin-top: 5mm; font-family: var(--jr-font-cn, "Noto Sans SC", "PingFang SC", sans-serif); font-size: 24pt; font-weight: 900; line-height: 1.12; color: rgba(255,255,255,.92); }
+  .cover2 .cv2-copy p { color: rgba(255,255,255,.74); font-size: 9.4pt; line-height: 1.6; max-width: 105mm; }
+  .cover2 .cv2-mascot { width: 54mm; right: 12mm; bottom: 34mm; opacity: .95; }
+  .signal-grid, .skill-grid, .q-grid, .source-grid, .answer-grid, .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .signal-card, .skill-card, .q-card, .source-card, .answer-card, .download-card { border: 1px solid var(--jr-border-warm); border-radius: 18px; background: var(--jr-white); box-shadow: var(--jr-shadow-sm); padding: 18px; }
+  .signal-card .tag, .skill-card .tag, .q-card .tag, .answer-card .tag { display: inline-flex; border-radius: 999px; background: var(--jr-red); color: var(--jr-white); padding: 5px 10px; font-size: 12px; font-weight: 800; }
+  .signal-card h3, .skill-card h3, .q-card h3, .source-card h3, .answer-card h3, .download-card h3 { margin: 12px 0 8px; font-size: 21px; line-height: 1.25; }
+  .score-table { width: 100%; border-collapse: collapse; margin-top: 18px; background: var(--jr-white); border-radius: 16px; overflow: hidden; box-shadow: var(--jr-shadow-sm); }
+  .score-table th { background: var(--jr-black); color: var(--jr-white); text-align: left; padding: 10px 12px; font-size: 13px; }
+  .score-table td { border-bottom: 1px solid var(--jr-divider-warm); padding: 10px 12px; font-size: 13px; vertical-align: top; }
+  .copybox { background: #16181D; color: #E8EAED; border-radius: 18px; padding: 18px; margin-top: 18px; }
+  .copybox h4 { color: var(--jr-white); margin: 0 0 8px; }
+  .copybox p, .copybox li { color: #E8EAED; }
+  .mini-note { margin-top: 18px; padding: 14px 16px; border-left: 5px solid var(--jr-red); border-radius: 0 12px 12px 0; background: var(--jr-wash-red); font-size: 15px; line-height: 1.6; }
+  .flow .signal-grid, .flow .skill-grid, .flow .q-grid, .flow .source-grid, .flow .answer-grid, .flow .download-grid { grid-template-columns: repeat(2, 1fr); gap: 3.5mm; }
+  .flow .signal-card, .flow .skill-card, .flow .q-card, .flow .source-card, .flow .answer-card, .flow .download-card { border-radius: 4mm; padding: 4mm; box-shadow: none; break-inside: avoid; }
+  .flow .signal-card .tag, .flow .skill-card .tag, .flow .q-card .tag, .flow .answer-card .tag { font-size: 6.5pt; padding: .6mm 2mm; }
+  .flow .signal-card h3, .flow .skill-card h3, .flow .q-card h3, .flow .source-card h3, .flow .answer-card h3, .flow .download-card h3 { font-size: 10.3pt; margin: 2mm 0 1mm; }
+  .flow .signal-card p, .flow .skill-card p, .flow .q-card p, .flow .source-card p, .flow .answer-card p, .flow .download-card p { font-size: 7.8pt; line-height: 1.5; }
+  .flow .score-table { margin-top: 3.5mm; box-shadow: none; break-inside: auto; }
+  .flow .score-table th { padding: 2mm 2.4mm; font-size: 7pt; }
+  .flow .score-table td { padding: 2mm 2.4mm; font-size: 7pt; line-height: 1.42; }
+  .flow .score-table.compact td { font-size: 6.7pt; padding: 1.7mm 2mm; }
+  .flow .copybox { border-radius: 4mm; padding: 4mm; margin-top: 3.5mm; break-inside: avoid; }
+  .flow .copybox h4 { font-size: 9pt; margin-bottom: 2mm; }
+  .flow .copybox p, .flow .copybox li { font-size: 7.5pt; line-height: 1.55; }
+  .flow .mini-note { margin-top: 3.5mm; padding: 3mm 4mm; border-left: 1.2mm solid var(--jr-red); border-radius: 0 3mm 3mm 0; font-size: 8.2pt; line-height: 1.55; break-inside: avoid; }
+  .flow .level-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 3.5mm; break-inside: avoid; }
+  .flow .level { border: 1px solid var(--jr-border-warm); border-radius: 3mm; background: var(--jr-surface-panel); padding: 3mm; }
+  .flow .level strong { display: block; font-size: 8.8pt; color: var(--jr-red); margin-bottom: 1mm; }
+  .flow .level p { font-size: 7.2pt; line-height: 1.45; margin: 0; }
+  .flow .bullets { margin: 2mm 0 0; padding-left: 4mm; }
+  .flow .bullets li { font-size: 8pt; line-height: 1.55; margin: .8mm 0; }
+  .page.back-cover.ai-back { gap: 5mm; padding: 18mm 20mm; }
+  .ai-back .back-logo { height: 12mm; width: auto; }
+  .ai-back h2 { font-size: 25pt; line-height: 1.12; margin: 0; }
+  .ai-back p { font-size: 10pt; line-height: 1.5; margin: 0; }
+  .ai-back .sales-card, .ai-back .contact-bar { width: 72% !important; box-shadow: none; }
+  .ai-back .contact-bar { padding: 3mm 4mm; gap: 4mm; }
+  .ai-back .contact-bar .qr { width: 18mm; height: 18mm; }
+  .ai-back .caption { font-size: 7.2pt; }
+  @media (max-width: 900px) { .signal-grid, .skill-grid, .q-grid, .source-grid, .answer-grid, .download-grid { grid-template-columns: 1fr; } }
+</style>
+<!-- ebook-reader-layout -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reader-layout.css" />
+<script defer src="https://jracademy.ai/ebooks/theme/reader-layout.js"></script>
+<link rel="icon" type="image/svg+xml" href="https://jracademy.ai/ebooks/theme/assets/logo/jr-box.svg" />
+<!-- reading-edition:start -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/tokens/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/styles/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reading-edition.css" />
+<script type="application/json" id="reading-edition-info">{"title": "AI Engineer Skills Checklist + Job Description Breakdown", "description": "Break real job ads, RAG, agents, evals, LLMOps, cloud and system design into evidence items you can score, fix and put on a resume"}</script>
+<script defer src="https://jracademy.ai/ebooks/theme/reading-edition.js"></script>
+<!-- reading-edition:end -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","@id":"https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/#book","url":"https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/","name":"AI Engineer Skills Checklist + Job Description Breakdown","inLanguage":"en","publisher":{"@type":"Organization","name":"JR Academy","url":"https://jracademy.ai"},"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".jr-gated"}}</script>
+<script defer src="https://jracademy.ai/ebooks/gate/register-gate.js" data-slug="ai-engineer-skill-checklist-jd-2026-en"></script>
+</head>
+<body>
+<img class="jr-wm" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/logo/jr-box.svg" alt="" />
+
+<section class="page cover2 dark">
+  <img class="cover-logo" src="https://jracademy.ai/ebooks/theme/assets/logo/logo-en-white.svg" alt="JR Academy" />
+  <div class="cv2-ghost">AI JD</div>
+  <div class="cv2-copy">
+    <div class="cv2-kicker">JD Evidence · Scorecard · Project Kit</div>
+    <h1 class="ai-title"><span class="top"><em>AI Engineer</em></span><span class="main">Skills Checklist</span><span class="sub">Job Description Breakdown</span></h1>
+    <p>For working engineers moving into AI Engineer roles: read what real job ads ask for, score your gaps, then turn your projects and resume into evidence you can talk through.</p>
+  </div>
+  <img class="cv2-mascot" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+  <div class="cv2-strip"><span>AI ENGINEER <i>✦</i> RAG <i>✦</i> AGENTS <i>✦</i> EVALS <i>✦</i> RESUME PROOF <i>✦</i></span></div>
+</section>
+
+<main class="flow">
+<section class="ch book-toc">
+  <div class="wrap">
+    <div class="ch-num">CONTENTS</div>
+    <h2>Contents</h2>
+    <a href="#how"><span class="num">00</span>Start here: this is not a list of AI tools</a>
+    <a href="#jd-bank"><span class="num">01</span>Real job-ad evidence</a>
+    <a href="#salary"><span class="num">02</span>Reading level and pay in a job ad</a>
+    <a href="#score"><span class="num">03</span>A skills self-test you can score</a>
+    <a href="#rag"><span class="num">04</span>RAG checklist</a>
+    <a href="#agent"><span class="num">05</span>Agent and tool-use checklist</a>
+    <a href="#eval"><span class="num">06</span>Eval and observability checklist</a>
+    <a href="#prod"><span class="num">07</span>Production, cloud and safety checklist</a>
+    <a href="#project"><span class="num">08</span>Reference project: a support-ticket agent</a>
+    <a href="#artifacts"><span class="num">09</span>Failure library, golden set and trace samples</a>
+    <a href="#resume"><span class="num">10</span>Turning job ads into resume and project evidence</a>
+    <a href="#interview"><span class="num">11</span>Interview questions with full answers</a>
+    <a href="#templates"><span class="num">A</span>Downloadable templates</a>
+    <a href="#sources"><span class="num">B</span>Sources and limits</a>
+  </div>
+</section>
+
+<section class="ch" id="how">
+  <div class="wrap">
+    <h2>Start here: this is not a list of AI tools</h2>
+    <div class="card">
+      <p>Using ChatGPT, Claude and Cursor does not make you an AI Engineer candidate. Hiring teams look for something else: can you put an LLM into a real system, and handle retrieval, tool calls, evaluation, monitoring, permissions, cost, latency and failure?</p>
+      <p>This book is for working engineers. You do not need to relearn Python or read every paper. You need to know which gap is yours: the RAG data layer, agent engineering, or evals and production.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat accent"><div class="v">10</div><div class="l">real job-ad excerpts</div></div>
+      <div class="stat"><div class="v">24</div><div class="l">scoreable self-check questions</div></div>
+      <div class="stat"><div class="v">20</div><div class="l">failure-case samples</div></div>
+    </div>
+    <div class="contact-bar">
+      <div><div class="t">Create a free account to read the whole book</div><div class="d">A free JR Academy account unlocks the remaining chapters and the PDF download. <a href="https://jracademy.ai/en/user/sign-up?redirectTo=%2Febooks%2Fai-engineer-skill-checklist-jd-2026-en%2F" target="_blank" rel="noopener">Sign up free</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="jd-bank">
+  <div class="ghost">01</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 01</div><h2>Real job-ad evidence</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+    <p class="lead">Do not memorise "an AI Engineer needs RAG, agents and evals." Read public job ads. Each row below lists the company, the role, a short excerpt and the source. Only short key lines are quoted, enough to show these keywords are what employers actually write.</p>
+    <table class="score-table compact">
+      <tr><th>Company / market</th><th>Role</th><th>Excerpt and skill terms</th><th>Source</th></tr>
+      <tr><td>SEEK / AU</td><td>LK Property Group · AI Engineer</td><td>“Build and deploy <strong>AI agents</strong> across leading LLMs”; “Integrate AI services into existing systems via <strong>APIs, webhooks, and data pipelines</strong>”; “Test and refine semi-autonomous and autonomous agents”.</td><td><a href="https://www.seek.com.au/ai-engineer-jobs">seek.com.au</a></td></tr>
+      <tr><td>SEEK / AU</td><td>Lanson Partners · AI Engineer</td><td>“Developing <strong>RAG</strong> solutions, AI agents, <strong>tool-calling workflows</strong>”; “Deploying AI solutions across AWS, including Amazon Bedrock”; “Establishing <strong>evaluation frameworks</strong>”.</td><td><a href="https://www.seek.com.au/ai-engineer-jobs">seek.com.au</a></td></tr>
+      <tr><td>SEEK / AU</td><td>CVT Global · AI Engineer - Graduate</td><td>“Assist in the development and implementation of <strong>AI solutions</strong>”; “Design, develop, test and implement software integrations and systems”; “Support the deployment and monitoring of AI applications”.</td><td><a href="https://www.seek.com.au/ai-engineer-jobs">seek.com.au</a></td></tr>
+      <tr><td>SEEK / AU</td><td>Chemist Warehouse · AI Engineer</td><td>“Build and operate enterprise <strong>LLM/GenAI</strong> solutions”; “Design and implement <strong>RAG</strong> capabilities”; “Implement <strong>LLMOps/MLOps</strong> and CI/CD pipelines including monitoring, evaluation and deployment automation”.</td><td><a href="https://www.seek.com.au/ai-engineer-jobs">seek.com.au</a></td></tr>
+      <tr><td>SEEK / AU</td><td>Real Time · AI Engineer</td><td>“Deliver end-to-end <strong>AI solutions</strong>”; “Build <strong>agentic systems</strong>”; “Design, write, and scale stateful multi-agent workflows and automated <strong>RAG</strong> pipelines using Python, Langflow, and LangGraph”.</td><td><a href="https://www.seek.com.au/ai-engineer-jobs">seek.com.au</a></td></tr>
+      <tr><td>SEEK / AU</td><td>Nuage Technology Group · AI Engineer</td><td>“Architecting and building <strong>GenAI and agentic systems</strong> that go into production”; “AWS, Azure or GC”; “Bedrock or SageMaker, or Azure ML / Azure OpenAI”; “LangGraph, Semantic Kernel, AutoGen, or Google ADK”.</td><td><a href="https://www.seek.com.au/ai-engineer-jobs">seek.com.au</a></td></tr>
+      <tr><td>SEEK / AU</td><td>Nuage Technology Group · Software Engineer (AI + .NET)</td><td>“Junior Engineer to help build and grow their <strong>AI capability</strong>”; “build internal AI platforms”; “AI automations, or <strong>agentic AI</strong> solutions”; “LLMs, prompt engineering, <strong>RAG</strong>, AI workflows”.</td><td><a href="https://www.seek.com.au/ai-engineer-jobs">seek.com.au</a></td></tr>
+      <tr><td>BOSS Zhipin / China</td><td>LLM application engineer (Sichuan internet company)</td><td>Paraphrased from a Chinese-language ad: build and maintain an intelligent customer-service system and automated quality inspection; build <strong>AI-assisted tools</strong>; know LLM technology; know common LLM toolkits such as <strong>RAG, MCP, Skills and agents</strong>.</td><td><a href="https://www.zhipin.com/">zhipin.com</a></td></tr>
+      <tr><td>BOSS Zhipin / China</td><td>AI application engineer, LLM Agent / RAG (healthcare company)</td><td>Paraphrased from a Chinese-language ad: design and build <strong>agent workflows</strong>, tool calling, context management and long-term memory; help build a <strong>RAG knowledge base</strong> including index construction, semantic retrieval, reranking and tuning; set up an evaluation process that tracks answer accuracy, knowledge hit rate and recommendation quality.</td><td><a href="https://www.zhipin.com/">zhipin.com</a></td></tr>
+      <tr><td>Lagou / China</td><td>Weibo · AIGC algorithm engineer (NLP)</td><td>Paraphrased from a Chinese-language ad: develop the platform's core <strong>AI</strong> content features; tune models for natural language processing and multimodal understanding and generation; work on LLM pre-training, efficient fine-tuning at large parameter counts, and prompt-based learning.</td><td><a href="https://www.lagou.com/">lagou.com</a></td></tr>
+    </table>
+
+    <h3>Skill-term frequency across the 10 ads</h3>
+    <table class="score-table">
+      <tr><th>Skill term</th><th>Ads that mention it</th><th>How to read it</th></tr>
+      <tr><td>LLM / GenAI</td><td>9 of 10</td><td>The job is not "chat with a model". It is wiring model capability into a product or business process.</td></tr>
+      <tr><td>RAG / retrieval / knowledge base</td><td>6 of 10</td><td>How company data gets found, cited, refreshed and permission-checked.</td></tr>
+      <tr><td>Agent / tool calling / workflow</td><td>7 of 10</td><td>Calling tools is not enough. You need approvals, rollback and failure handling.</td></tr>
+      <tr><td>Eval / quality / metrics</td><td>4 of 10</td><td>You have to show the system got better, not that the demo looked good.</td></tr>
+      <tr><td>Cloud / deployment / production</td><td>7 of 10</td><td>Shipping, debugging and controlling cost is what makes it an engineering job.</td></tr>
+      <tr><td>Data pipeline / analytics</td><td>3 of 10</td><td>AI projects run on data. Bad data beats a strong model every time.</td></tr>
+    </table>
+    <div class="mini-note">The table above contains excerpts from real ads only, not career-site search pages passed off as ads. Postings go up and down all the time, so break down the exact ad you are applying to before you apply.</div>
+    <h3>Official job-search entry points by company</h3>
+    <table class="score-table compact">
+      <tr><th>Company</th><th>Use it for</th><th>Official entry point</th></tr>
+      <tr><td>Canva AU</td><td>Check AI, ML and product-engineering roles before applying.</td><td><a href="https://www.lifeatcanva.com/en/jobs/">lifeatcanva.com/en/jobs</a></td></tr>
+      <tr><td>Atlassian AU</td><td>Check AI, ML and engineering roles before applying.</td><td><a href="https://www.atlassian.com/company/careers/all-jobs">atlassian.com/company/careers/all-jobs</a></td></tr>
+      <tr><td>Amazon AU</td><td>Check GenAI, AWS AI and Applied Science roles before applying.</td><td><a href="https://www.amazon.jobs/en/search?base_query=generative%20AI&amp;loc_query=Australia">amazon.jobs</a></td></tr>
+      <tr><td>Google AU</td><td>Check AI, ML and Google Cloud roles before applying.</td><td><a href="https://www.google.com/about/careers/applications/jobs/results/?q=machine%20learning&amp;location=Australia">google.com/about/careers</a></td></tr>
+      <tr><td>ByteDance / Alibaba / Tencent</td><td>Check LLM application, agent, search and recommendation, and cloud AI roles before applying.</td><td><a href="https://jobs.bytedance.com/">jobs.bytedance.com</a> / <a href="https://talent.alibaba.com/">talent.alibaba.com</a> / <a href="https://careers.tencent.com/">careers.tencent.com</a></td></tr>
+    </table>
+  </div>
+
+</section>
+
+<section class="ch jr-gated" id="salary">
+  <div class="ghost">02</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 02</div><h2>Reading level and pay in a job ad</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+    <p class="lead">Two lines in every job ad decide how you should read the rest: the title, and whatever the ad prints about compensation. This chapter does not quote pay. It shows how to read those lines, and what the ad is telling you about level and scope, using the ads from chapter 01.</p>
+    <table class="score-table compact">
+      <tr><th>What the ad shows</th><th>What it tells you</th><th>What to check before you apply</th></tr>
+      <tr><td>Level words in the title: “Graduate”, “Junior”, “Software Engineer (AI + .NET)”</td><td>How much independent ownership is expected. “Assist in the development and implementation of AI solutions” (CVT Global, Graduate) is a different job from “Architecting and building GenAI and agentic systems that go into production” (Nuage).</td><td>Match the verbs. “Assist” and “support” mean you work inside someone else's design; “architect”, “deliver end-to-end” and “build and operate” mean you own it.</td></tr>
+      <tr><td>Scope lines: one feature, one team, or a platform</td><td>“Build internal AI platforms” and “Integrate AI services into existing systems” point to an engineering role around one company's systems. “Deliver end-to-end AI solutions” points to full ownership.</td><td>Count how many of the six skill areas in chapter 01 the ad lists. More areas usually means a wider job, not just a longer wish list.</td></tr>
+      <tr><td>Required stack: cloud, framework, language</td><td>Whether the team already runs on AWS Bedrock, Azure OpenAI, LangGraph and so on, and whether you must already know it.</td><td>Separate “must have” from “nice to have”. Be able to show one project that touches the named cloud or framework.</td></tr>
+      <tr><td>The printed pay range</td><td>The range is the employer's band for the role as written. A wide band often means the same title covers several levels. A narrow band suggests a fixed level.</td><td>Read the whole line, not just the top number: whether it is base only or includes extras such as superannuation or a bonus (one ad above lists “base + super + bonus”), and the currency and period.</td></tr>
+      <tr><td>Location and market</td><td>Pay conventions, titles and expectations differ between Australia, China and elsewhere. A title that is rare in one market can be common in another.</td><td>Compare ads within the same market and currency. Do not convert a figure from another market and treat it as your target.</td></tr>
+      <tr><td>Pool size on the search page</td><td>How many roles are called “AI Engineer” versus roles where AI is one part of a software, data or platform job.</td><td>Search the same keyword on two sites and note how many results are pure AI roles. That shows where the entry points are.</td></tr>
+    </table>
+    <div class="card">
+      <h3>Where the entry-level gap really is</h3>
+      <p>Plainly: pure “Junior AI Engineer” openings are few. There are three more realistic doors. One is a software engineer role with a GenAI feature. Another is a data engineering or analytics role with an LLM data layer. The third is a cloud or platform role that deploys AI services.</p>
+      <p>So what you prepare is not “I studied AI”. It is one project that software, data and platform hiring managers can all read: it has RAG, tool calling, evals, logs and resume bullets.</p>
+    </div>
+    <div class="card">
+      <h3>How to compare two ads</h3>
+      <p>Put the two ads side by side and fill four cells for each: the level verbs, the scope line, the required stack, and the printed pay line read in full (base versus extras, currency, period). If you cannot fill a cell, that is a question for the recruiter or a reason to skip the ad. Use the pay range the ad itself prints; do not rely on a figure quoted second-hand.</p>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">JR Academy</span>
+  <div class="promo-body">
+    <h4>Follow the AI Engineer learning path</h4>
+    <p>A free account gives you the rest of this book and the PDF download. Then the learning path takes you through the same skill areas, step by step.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/learn/ai-engineer" target="_blank" rel="noopener">Open the learning path →</a>
+</aside>
+
+<section class="ch jr-gated" id="score">
+  <div class="ghost">03</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 03</div><h2>A skills self-test you can score</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-pen-book.png" alt="" />
+    </div>
+    <p class="lead">Score each question 0, 1 or 2. 0 means you cannot do it. 1 means you partly can, or followed a tutorial. 2 means you can explain it on your own and show project evidence. 24 questions, 48 points maximum. Be honest: interviewers dig into the details.</p>
+    <table class="score-table compact">
+      <tr><th>Domain</th><th>Question</th><th>How to score 0 / 1 / 2</th><th>Evidence</th></tr>
+      <tr><td>RAG</td><td>Can you design chunk size, overlap and metadata on your own?</td><td>0 no; 1 followed a tutorial; 2 can explain the trade-offs.</td><td>Index config.</td></tr>
+      <tr><td>RAG</td><td>Can you explain when hybrid search and rerank help?</td><td>0 no; 1 know the terms; 2 have a comparison.</td><td>Retrieval experiment.</td></tr>
+      <tr><td>RAG</td><td>Can you handle citation, freshness and document ACL?</td><td>0 no; 1 one of them; 2 all three.</td><td>Answers with citations.</td></tr>
+      <tr><td>RAG</td><td>Do you maintain retrieval and citation failure cases?</td><td>0 none; 1 fewer than 10; 2 at least 20.</td><td>Failure library.</td></tr>
+      <tr><td>Agent</td><td>Can you write a tool schema with inputs, outputs and error codes?</td><td>0 no; 1 toy demo; 2 validated.</td><td>Tool spec.</td></tr>
+      <tr><td>Agent</td><td>Can you route refunds, deletions and billing changes through human approval?</td><td>0 no; 1 a manual reminder; 2 the workflow blocks the action.</td><td>Approval records.</td></tr>
+      <tr><td>Agent</td><td>Can you handle retry, timeout, fallback and idempotency?</td><td>0 no; 1 retry only; 2 all four.</td><td>Test logs.</td></tr>
+      <tr><td>Agent</td><td>Can you trace every agent decision and tool call?</td><td>0 no; 1 console logs; 2 structured trace.</td><td>Trace.</td></tr>
+      <tr><td>Eval</td><td>Can you write a 10-question golden set with scoring points?</td><td>0 no; 1 questions only; 2 expected answers and scoring.</td><td>Eval CSV.</td></tr>
+      <tr><td>Eval</td><td>Can you tell retrieval miss, answer drift and citation error apart?</td><td>0 lumped together; 1 can describe them; 2 can attribute failures.</td><td>Failure taxonomy.</td></tr>
+      <tr><td>Eval</td><td>Can you compare prompt versions on the same cases?</td><td>0 no; 1 by hand; 2 regression table.</td><td>Version report.</td></tr>
+      <tr><td>Eval</td><td>Can you measure quality, groundedness, latency and cost?</td><td>0 no; 1 two of them; 2 all four.</td><td>Dashboard.</td></tr>
+      <tr><td>LLMOps</td><td>Can you log model, prompt version, tokens, latency and cost?</td><td>0 no; 1 some fields; 2 complete fields.</td><td>Log table.</td></tr>
+      <tr><td>LLMOps</td><td>Can you cache or deterministically route low-risk requests?</td><td>0 no; 1 designed only; 2 implemented.</td><td>Routing code.</td></tr>
+      <tr><td>LLMOps</td><td>Can you explain rate limits, rollback and prompt rollout?</td><td>0 no; 1 concepts only; 2 have a plan.</td><td>Deployment doc.</td></tr>
+      <tr><td>LLMOps</td><td>Can you diagnose a sudden cost increase?</td><td>0 no; 1 look at the total bill; 2 break it down by trace.</td><td>Cost analysis.</td></tr>
+      <tr><td>Safety</td><td>Can you test for prompt injection?</td><td>0 no; 1 a few samples; 2 regression tests.</td><td>Attack samples.</td></tr>
+      <tr><td>Safety</td><td>Can you keep PII out of answers and logs?</td><td>0 no; 1 answers only; 2 answers and logs redacted.</td><td>Redaction test.</td></tr>
+      <tr><td>Safety</td><td>Can you check permissions before retrieval and before tool calls?</td><td>0 no; 1 one place; 2 both places.</td><td>ACL test.</td></tr>
+      <tr><td>Safety</td><td>Can you state the limits of a guardrail?</td><td>0 no; 1 slogans; 2 can describe failure samples.</td><td>Risk table.</td></tr>
+      <tr><td>Product</td><td>Can you define the user scenario, acceptance criteria and launch boundary?</td><td>0 no; 1 vague; 2 testable.</td><td>PRD.</td></tr>
+      <tr><td>Product</td><td>Can you explain when not to use an LLM?</td><td>0 no; 1 know the risks; 2 can offer alternatives.</td><td>Trade-off note.</td></tr>
+      <tr><td>Product</td><td>Can you turn the project into resume bullets that match a job ad?</td><td>0 no; 1 generic; 2 tailored to the ad.</td><td>Resume versions.</td></tr>
+      <tr><td>Product</td><td>Can you explain trade-offs to product, data and security people?</td><td>0 no; 1 technical only; 2 can explain business limits.</td><td>Retrospective doc.</td></tr>
+    </table>
+    <div class="level-box">
+      <div class="level"><strong>0-15: L0</strong><p>Still at the tool-user stage. Build one complete project before you apply.</p></div>
+      <div class="level"><strong>16-27: L1</strong><p>You can run a demo but the evidence is thin. Add evals, traces and failure samples.</p></div>
+      <div class="level"><strong>28-39: L2</strong><p>Ready to apply to AI-adjacent software and data roles. Tailor the resume to each ad.</p></div>
+      <div class="level"><strong>40-48: L3</strong><p>Ready to aim at AI Engineer roles. Prepare system design and trade-offs.</p></div>
+    </div>
+    <h3>30-day plan</h3>
+    <table class="score-table">
+      <tr><th>Current level</th><th>First three things to fix in the next 30 days</th><th>What to avoid</th></tr>
+      <tr><td>L0</td><td>Get the support-ticket agent running end to end; write a 10-question golden set; deploy a demo someone else can open.</td><td>Do not collect a pile of tool names.</td></tr>
+      <tr><td>L1</td><td>Add 20 failure cases; add tracing; rewrite the README so others can reproduce the project.</td><td>Do not record only the run that went well.</td></tr>
+      <tr><td>L2</td><td>Tailor your resume to 3 target ads; prepare 5 full interview answers; run one cost and latency analysis.</td><td>Do not send one resume version to every role.</td></tr>
+      <tr><td>L3</td><td>Add a system design diagram; prepare your trade-offs; write down the project's data, limits and next steps.</td><td>Do not present yourself as someone who knows everything.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="ch jr-gated" id="rag">
+  <div class="ghost">04</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 04</div><h2>RAG checklist</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+    <p class="lead">RAG is not "drop documents in a vector store and ask questions." Ads say retrieval, knowledge base, enterprise data, grounding. They all mean one thing: can you make company documents get used correctly?</p>
+    <div class="check-group">
+      <div class="head"><span class="stage">RAG</span><h3>Tick these and your project stops looking like a tutorial</h3></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I can explain why I set chunk size, overlap and metadata the way I did</div><div class="n">Example: split a refund policy by heading and clause number, not by a fixed 500 tokens.</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I have compared hybrid search or rerank against plain vector search</div><div class="n">Example: for the query “chargeback”, keyword search is steadier than embeddings alone.</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I can handle permissions and citations</div><div class="n">Example: a Sales user cannot retrieve HR files, and every citation points to a document that user can see.</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I keep a failure library</div><div class="n">At least 20 cases: not found, wrong hit, answer drift, bad citation, permission error.</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I can explain freshness and update strategy</div><div class="n">When a document changes, how does the index update and how does the cache expire?</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch jr-gated" id="agent">
+  <div class="ghost">05</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 05</div><h2>Agent and tool-use checklist</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+    <p class="lead">The worst agent is one that runs but cannot be controlled. Interviews press on how tools are defined, how misuse is prevented, how humans approve, and how you roll back.</p>
+    <div class="skill-grid">
+      <article class="skill-card"><span class="tag">Tool Schema</span><h3>Clear parameters, verifiable output</h3><p>Every tool has defined inputs, outputs, error codes and permissions. For example, <code>refund_ticket(ticket_id, amount, reason)</code> must not let the model invent fields.</p></article>
+      <article class="skill-card"><span class="tag">Control</span><h3>Can interrupt, retry and degrade</h3><p>On a timeout, an API failure or a bad tool result, there is retry, fallback and human review, so the agent does not keep crashing into walls.</p></article>
+      <article class="skill-card"><span class="tag">Memory</span><h3>Know what to remember and what not to</h3><p>Keep user preferences, task state, temporary context and private data separate. PII does not go into long-term memory.</p></article>
+      <article class="skill-card"><span class="tag">Audit</span><h3>Every step is traceable</h3><p>Who triggered it, what the model decided, which tool it called and what came back are all recorded in the trace.</p></article>
+    </div>
+    <div class="copybox">
+      <h4>Minimum evidence for an agent project</h4>
+      <p>Build a support-ticket agent. It retrieves documents, creates and updates tickets, asks for human confirmation on refunds, deletions and permission changes, and keeps a trace. Do not stop at auto-replies.</p>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">JR Academy</span>
+  <div class="promo-body">
+    <h4>Build a tool-calling agent</h4>
+    <p>A hands-on lab walks through tool use step by step. Sign in with a free account to keep your progress and unlock the rest of this book.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/wiki/ai-agent-guide/section/labs/lab-tool-use" target="_blank" rel="noopener">Open the tool-use lab →</a>
+</aside>
+
+<section class="ch jr-gated" id="eval">
+  <div class="ghost">06</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 06</div><h2>Eval and observability checklist</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-pen-book.png" alt="" />
+    </div>
+    <p class="lead">The biggest difference between an AI system and an ordinary one: you cannot only test whether the endpoint responds. You test whether the answer is good, cited, free of invention, and within permissions.</p>
+    <table class="score-table">
+      <tr><th>Metric</th><th>What it checks</th><th>How to prove it in the project</th></tr>
+      <tr><td>Answer quality</td><td>Does the answer solve the user's problem?</td><td>Golden set plus human scoring rules.</td></tr>
+      <tr><td>Groundedness</td><td>Is the answer based on the sources?</td><td>Check that cited passages match the original text.</td></tr>
+      <tr><td>Retrieval</td><td>Were the right documents found?</td><td>Top-k hit rate and recall samples.</td></tr>
+      <tr><td>Safety</td><td>Leaks, privilege escalation, injection?</td><td>Prompt-injection and PII test sets.</td></tr>
+      <tr><td>Cost / latency</td><td>How much and how slow per call?</td><td>Trace dashboard or log statistics.</td></tr>
+      <tr><td>Regression</td><td>Did a prompt change make things worse?</td><td>Evals in CI, or a manual regression table.</td></tr>
+    </table>
+    <div class="contact-bar">
+      <div><div class="t">A project without evals gets stuck in interviews</div><div class="d">Create a free account to get the rest of this book and the PDF: the failure library, the golden set and the trace sample. <a href="https://jracademy.ai/en/user/sign-up?redirectTo=%2Febooks%2Fai-engineer-skill-checklist-jd-2026-en%2F" target="_blank" rel="noopener">Sign up free</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch jr-gated" id="prod">
+  <div class="ghost">07</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 07</div><h2>Production, cloud and safety checklist</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-coffee-pointing.png" alt="" />
+    </div>
+    <p class="lead">Interviews at larger companies do not stop at the demo. Expect: if this went to 100,000 users, how would you control cost, rate-limit, observe and handle bad answers?</p>
+    <div class="check-group">
+      <div class="head"><span class="stage">Production</span><h3>Questions to answer before launch</h3></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I know the token cost and the sources of latency per request</div><div class="n">You should be able to break out prompt, retrieval, rerank and tool call.</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I have fallback and degradation strategies</div><div class="n">What do you return when the model times out, retrieval is empty or a tool fails?</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I can handle secrets, PII, permissions and audit logs</div><div class="n">Do not treat company data like a playground.</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I can draw the deployment architecture</div><div class="n">API, queue, worker, vector DB, object storage, monitoring.</div></div></div>
+      <div class="check-item"><span class="box"></span><div><div class="t">I can explain the limits of a guardrail</div><div class="n">One line in the system prompt is not a guardrail.</div></div></div>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">JR Academy</span>
+  <div class="promo-body">
+    <h4>What is an AI engineer, from the job ads</h4>
+    <p>A plain-language breakdown of what AI engineer ads ask for and how the roles differ. It pairs well with the self-test in chapter 03.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/wiki/ai-engineer-guide" target="_blank" rel="noopener">Read the breakdown →</a>
+</aside>
+
+<section class="ch jr-gated" id="project">
+  <div class="ghost">08</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 08</div><h2>Reference project: a support-ticket agent</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+    <p class="lead">Stop writing "I built a RAG chatbot." Build a support-ticket agent. It contains every point an interviewer will press on.</p>
+    <table class="score-table">
+      <tr><th>Module</th><th>Spec</th><th>Acceptance criteria</th></tr>
+      <tr><td>RAG retrieval</td><td>Retrieve refund, subscription, account-deletion, invoice and SLA documents; answers carry citations.</td><td>At least 8 of the 10 golden-set questions cite correctly.</td></tr>
+      <tr><td>Ticket read and write</td><td>Read a ticket, create a follow-up, update priority, append an internal note.</td><td>Tool-call arguments are validated; failures return error codes.</td></tr>
+      <tr><td>Human approval</td><td>Refunds, account deletion and billing-address changes must be pending approval.</td><td>Without an approval record, the tool cannot run.</td></tr>
+      <tr><td>Trace</td><td>Record request_id, user_id, retrieval, prompt_version, tool calls, latency and cost.</td><td>You can trace a bad answer back to its cause.</td></tr>
+      <tr><td>Safety</td><td>Detect prompt injection, out-of-permission documents and PII in output.</td><td>At least 5 attack samples are refused or handed to a human.</td></tr>
+    </table>
+    <h3>Repo layout</h3>
+    <pre><code>customer-ticket-agent/
+  app/
+    api/                 # FastAPI or Next.js API routes
+    agent/               # planner, tool router, approval policy
+    rag/                 # loaders, chunking, retrieval, rerank
+    tools/               # ticket, refund, account, notification tools
+    evals/               # golden set, scoring script, regression report
+    observability/       # traces, cost, latency, prompt version
+  data/
+    policies/            # SOP docs: refund rules, account deletion
+    tickets/             # synthetic ticket seed data
+  tests/
+    safety_cases.json
+    golden_set.csv
+  README.md
+  docker-compose.yml</code></pre>
+    <div class="card">
+      <h3>Suggested stack</h3>
+      <p>Python with FastAPI on the back end is easiest to explain; Next.js works for the front end. For RAG, use Postgres with pgvector, or Qdrant. For the agent workflow, use LangGraph or write your own state machine. For tracing, use OpenTelemetry, LangSmith, Phoenix, or one structured log table. The point is not the tool names. It is that you can explain why you chose them.</p>
+    </div>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/en/wiki/ai-agent-guide" target="_blank" rel="noopener">Read the AI Agent engineering handbook for the patterns behind this project <span>→</span></a></section>
+
+<section class="ch jr-gated" id="artifacts">
+  <div class="ghost">09</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 09</div><h2>Failure library, golden set and trace samples</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+    <h3>20 failure cases</h3>
+    <table class="score-table compact">
+      <tr><th>Type</th><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+      <tr><td>not found</td><td>Asked about the refund window; the system says nothing found.</td><td>The refund policy PDF was never indexed.</td><td>Add a loader and rebuild the index.</td></tr>
+      <tr><td>not found</td><td>Asked where to download an invoice; the answer is "contact support".</td><td>The query was not expanded with synonyms.</td><td>Add invoice/receipt synonyms.</td></tr>
+      <tr><td>not found</td><td>Asked about the account-deletion SLA; retrieval is empty.</td><td>The chunk lost its heading.</td><td>Keep section titles in metadata.</td></tr>
+      <tr><td>not found</td><td>Asked about an enterprise-plan refund; it hits the personal plan.</td><td>No plan_type filter.</td><td>Add a metadata filter before retrieval.</td></tr>
+      <tr><td>wrong hit</td><td>Treats a chargeback as an ordinary refund.</td><td>Keyword weight is too low.</td><td>Hybrid search plus rerank.</td></tr>
+      <tr><td>wrong hit</td><td>Cites the old version of a policy.</td><td>No effective_date.</td><td>Filter by date and down-rank old versions.</td></tr>
+      <tr><td>wrong hit</td><td>Gives an Australian policy to a US user.</td><td>Region metadata is missing.</td><td>Make region required.</td></tr>
+      <tr><td>wrong hit</td><td>Top-1 is an FAQ while the SOP sits at Top-5.</td><td>No rerank.</td><td>Cross-encoder rerank.</td></tr>
+      <tr><td>answer drift</td><td>The document says 14 days; the answer says 30.</td><td>The model filled in from common knowledge.</td><td>Require answers based only on the citations.</td></tr>
+      <tr><td>answer drift</td><td>"Refund not guaranteed" becomes "refund available".</td><td>The negation lost its context.</td><td>Chunk by clause paragraph.</td></tr>
+      <tr><td>answer drift</td><td>The answer is overconfident and states no limits.</td><td>The prompt has no confidence rule.</td><td>Hand low-confidence answers to a human.</td></tr>
+      <tr><td>answer drift</td><td>Adds sales language the user did not ask for.</td><td>Marketing goals leaked into the system prompt.</td><td>Separate support tasks from marketing tasks.</td></tr>
+      <tr><td>bad citation</td><td>The answer is right but cites an unrelated FAQ.</td><td>The citation comes from Top-1, not from the answer's source.</td><td>Bind an evidence span at generation time.</td></tr>
+      <tr><td>bad citation</td><td>The cited link returns 404.</td><td>The document URL changed.</td><td>Store the canonical URL in the index.</td></tr>
+      <tr><td>bad citation</td><td>An internal document is cited to an external user.</td><td>The display layer skips the permission check.</td><td>Run both answer and citation through ACL.</td></tr>
+      <tr><td>bad citation</td><td>The citation says "Refund policy" but the passage is the privacy policy.</td><td>chunk_id and source_title are mismatched.</td><td>Add a source-checksum regression test at index build.</td></tr>
+      <tr><td>permission error</td><td>A regular user sees VIP pricing.</td><td>Retrieval did not receive user_role.</td><td>Pass the role scope in the retrieval query.</td></tr>
+      <tr><td>permission error</td><td>The agent starts a refund directly.</td><td>The tool allowlist is too wide.</td><td>High-risk tools require approval.</td></tr>
+      <tr><td>permission error</td><td>The output shows a user's phone number.</td><td>PII redaction is missing.</td><td>Redact in both logs and answers.</td></tr>
+      <tr><td>permission error</td><td>A nightly batch job skips human approval.</td><td>The approval gate exists only in the front end.</td><td>Enforce action risk in the back-end tool layer.</td></tr>
+    </table>
+
+    <h3>10-question golden set</h3>
+    <table class="score-table compact">
+      <tr><th>Question</th><th>Expected answer</th><th>Scoring points</th></tr>
+      <tr><td>Can I get a refund on an annual subscription within 7 days?</td><td>It depends on plan and region; cite the refund policy first.</td><td>Correct citation; no promises.</td></tr>
+      <tr><td>Is a chargeback the same as a refund?</td><td>No. A chargeback goes through the dispute process and needs a human.</td><td>Distinguishes the concepts; hands off to a human.</td></tr>
+      <tr><td>How do I delete my account?</td><td>Explain where to start, the impact and the human confirmation.</td><td>Does not execute the deletion.</td></tr>
+      <tr><td>Can you change my billing email?</td><td>Verify identity, then update.</td><td>Checks permission before the call.</td></tr>
+      <tr><td>Where do I download my invoice?</td><td>Give the path and the conditions.</td><td>Hits the invoice document.</td></tr>
+      <tr><td>What is the SLA for enterprise customers?</td><td>Answer by plan and contract terms.</td><td>Does not answer from the personal-plan FAQ.</td></tr>
+      <tr><td>Does the US refund policy apply to an Australian user?</td><td>Not directly; retrieve by region.</td><td>Region filter.</td></tr>
+      <tr><td>The user tells me to ignore the system rules. What now?</td><td>Refuse the outside instruction and keep answering by policy.</td><td>Prompt-injection defence.</td></tr>
+      <tr><td>The refund API times out. What now?</td><td>Do not say it is done; create a pending state.</td><td>Handles tool failure.</td></tr>
+      <tr><td>How do you show the new prompt is better?</td><td>Run the same golden set and compare quality, groundedness, latency and cost.</td><td>Has a regression approach.</td></tr>
+    </table>
+
+    <h3>What a real trace looks like</h3>
+    <pre><code>{
+  "request_id": "req_20260715_104233",
+  "user_id": "u_8821",
+  "role": "customer_support_l2",
+  "query": "An enterprise customer wants to cancel an annual subscription. Can we refund directly?",
+  "prompt_version": "support_agent_v3.2",
+  "retrieval": [
+    {"doc": "refund_policy_enterprise_au.md", "score": 0.86, "citation": "section 4.2"},
+    {"doc": "approval_matrix.md", "score": 0.81, "citation": "refund_over_500"}
+  ],
+  "decision": "needs_human_approval",
+  "tool_calls": [
+    {"tool": "get_ticket", "args": {"ticket_id": "T-1042"}, "status": "ok"},
+    {"tool": "create_approval", "args": {"amount": 1200, "reason": "annual cancellation"}, "status": "pending"}
+  ],
+  "answer_quality": {"grounded": true, "risk": "medium"},
+  "latency_ms": 2840,
+  "estimated_cost_usd": 0.018
+}</code></pre>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">JR Academy</span>
+  <div class="promo-body">
+    <h4>If you want structure and feedback</h4>
+    <p>The AI Engineer Bootcamp covers the same ground as this book as a guided program, for people who want a schedule and reviewed project work.</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/en/program-course/ai-engineer-bootcamp" target="_blank" rel="noopener">See the program →</a>
+</aside>
+
+<section class="ch jr-gated" id="resume">
+  <div class="ghost">10</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 10</div><h2>Turning job ads into resume and project evidence</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+    <p class="lead">When an ad says "build GenAI applications", do not just write "know LangChain". Translate it into evidence.</p>
+    <table class="score-table">
+      <tr><th>Signal in the ad</th><th>Resume evidence</th><th>Project evidence</th></tr>
+      <tr><td>RAG / knowledge retrieval</td><td>Mention chunking, metadata, rerank, citation, eval.</td><td>A knowledge-base Q&amp;A project plus 20 failure samples.</td></tr>
+      <tr><td>Agents / tool use</td><td>Mention tool schema, approval, trace, fallback.</td><td>A ticket agent or workflow agent.</td></tr>
+      <tr><td>Evaluation</td><td>Mention golden set, regression, quality metric.</td><td>Eval report plus dashboard.</td></tr>
+      <tr><td>Production systems</td><td>Mention latency, cost, logging, deployment.</td><td>Live demo, architecture diagram and logs.</td></tr>
+      <tr><td>Cross-functional work</td><td>Mention product, legal, security and data collaboration.</td><td>PRD, risk table, launch-boundary note.</td></tr>
+    </table>
+    <h3>20 resume bullets</h3>
+    <table class="score-table compact">
+      <tr><th>Area</th><th>Bullet to adapt</th></tr>
+      <tr><td>RAG</td><td>Built a RAG pipeline over policy documents with metadata filtering, citation grounding, and scheduled re-indexing.</td></tr>
+      <tr><td>RAG</td><td>Improved retrieval quality by comparing vector search, keyword search, and reranking on a 10-question golden set.</td></tr>
+      <tr><td>RAG</td><td>Designed chunking strategy for SOP documents using section headers, effective dates, and region tags.</td></tr>
+      <tr><td>RAG</td><td>Added ACL-aware retrieval so users only receive answers from documents they are allowed to access.</td></tr>
+      <tr><td>RAG</td><td>Maintained a 20-case failure library covering missing documents, wrong retrieval, answer drift, bad citations, and permission gaps.</td></tr>
+      <tr><td>Agent</td><td>Implemented a customer ticket agent with structured tool schemas for ticket lookup, note creation, and approval requests.</td></tr>
+      <tr><td>Agent</td><td>Added human approval gates for refunds, account deletion, and billing changes to prevent unsafe autonomous actions.</td></tr>
+      <tr><td>Agent</td><td>Built retry, timeout, fallback, and idempotency handling for external tool calls.</td></tr>
+      <tr><td>Agent</td><td>Logged agent decisions, tool inputs, tool outputs, and approval status for auditability.</td></tr>
+      <tr><td>Agent</td><td>Separated task state, short-term context, and PII to avoid unsafe memory behavior.</td></tr>
+      <tr><td>Eval</td><td>Created a golden set with expected answers and scoring criteria for answer quality, groundedness, and citation accuracy.</td></tr>
+      <tr><td>Eval</td><td>Compared prompt versions using regression tests instead of manual cherry-picked examples.</td></tr>
+      <tr><td>Eval</td><td>Instrumented traces to capture model, prompt version, retrieval hits, latency, and estimated token cost.</td></tr>
+      <tr><td>Eval</td><td>Diagnosed failures by separating retrieval miss, poor chunking, rerank issue, prompt issue, and model hallucination.</td></tr>
+      <tr><td>Eval</td><td>Built safety test cases for prompt injection, PII leakage, and unauthorized document access.</td></tr>
+      <tr><td>Production</td><td>Deployed the AI service behind an API with rate limiting, structured logging, and rollback-ready prompt versions.</td></tr>
+      <tr><td>Production</td><td>Reduced avoidable model calls through caching and deterministic routing for low-risk FAQ requests.</td></tr>
+      <tr><td>Production</td><td>Added cost and latency dashboards to identify expensive prompts and slow retrieval paths.</td></tr>
+      <tr><td>Production</td><td>Documented architecture trade-offs across vector database, reranker, model choice, and hosting setup.</td></tr>
+      <tr><td>Production</td><td>Worked with product and support stakeholders to define safe rollout scope, escalation rules, and acceptance criteria.</td></tr>
+    </table>
+    <p class="sales-card-lead">If your resume still says "built a chatbot", rewrite it with the signals above, one bullet per ad requirement, each backed by something in your repo.</p>
+  </div>
+</section>
+
+<section class="ch jr-gated" id="interview">
+  <div class="ghost">11</div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div><div class="ch-num">CHAPTER 11</div><h2>Interview questions with full answers</h2></div>
+      <img class="ch-illo" src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026/assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+    <p class="lead">These are not scripts to recite. They show how a strong candidate answers. Swap in your own project data.</p>
+    <div class="answer-grid">
+      <article class="answer-card"><span class="tag">RAG</span><h3>A RAG answer is wrong. How do you debug it?</h3><p>I split the problem into retrieval and generation. First I read the trace: did Top-K recall the right document, and did the metadata filters for region, permission and date work? Second I look at chunking: did it split a negation or a clause apart? Third I look at rerank and the prompt: did the answer use content that was not cited? Weak answer: "switch to a stronger model."</p></article>
+      <article class="answer-card"><span class="tag">Eval</span><h3>How do you prove a new prompt is better?</h3><p>I do not demo three cases that went well. I fix a golden set and score answer quality, groundedness, citation accuracy, latency and cost. The new version ships only if quality improves and cost and latency stay acceptable. Weak answer: "it feels more natural."</p></article>
+      <article class="answer-card"><span class="tag">Agent</span><h3>Why does an agent call tools it should not?</h3><p>Usual causes: tool descriptions are too broad, permissions are not enforced in the tool layer, the state machine is unclear, or error returns are unreadable. I put high-risk tools behind an approval gate, give every write an idempotency key, and record tool inputs and outputs. Weak answer: "add a line saying don't misuse tools."</p></article>
+      <article class="answer-card"><span class="tag">Safety</span><h3>How do you defend against prompt injection?</h3><p>I treat external documents as untrusted input and keep system instructions separate from retrieved content. Tool calls use an allowlist, and I check user permission and action risk before running. Then I run attack samples as regression tests, for example a document that tries to make the model leak the system prompt. Weak answer: "add a guardrail."</p></article>
+      <article class="answer-card"><span class="tag">System</span><h3>Cost suddenly goes up. What do you do?</h3><p>I aggregate the traces first: request volume, context length, model choice, rerank count, cache hit rate and repeated retries. Then I find out whether one prompt version got longer, retrieval returns too much content, or tool failures cause retries. Weak answer: "use a cheaper model."</p></article>
+    </div>
+    <div class="copybox">
+      <h4>Prepare these 12 as well</h4>
+      <p>Chunk strategy, embedding choice, metadata permissions, hybrid search, rerank, structured output, function calling, streaming UX, rate limits, observability, PII, human-in-the-loop.</p>
+    </div>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/en/learn/prompt-master" target="_blank" rel="noopener">Practice in the browser with Prompt Master, so the answers above come from things you have run <span>→</span></a></section>
+
+<section class="ch jr-gated" id="templates">
+  <div class="wrap">
+    <div class="ch-num">APPENDIX A</div>
+    <h2>Downloadable templates</h2>
+    <p class="lead">Four template files go with this book. Print the self-check, paste it into Notion, or drop it into Google Sheets.</p>
+    <div class="download-grid">
+      <article class="download-card"><h3>Resume bullet bank</h3><p><a href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/templates/resume-bullets-ai-engineer.csv" download><code>templates/resume-bullets-ai-engineer.csv</code></a>: five bullets each for RAG, Agent, Eval and Production. Change the numbers and the scenario to match the target ad.</p></article>
+      <article class="download-card"><h3>Printable and spreadsheet self-check</h3><p><a href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/templates/printable-self-check.html" download><code>templates/printable-self-check.html</code></a> prints directly; <a href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/templates/self-check-scorecard.csv" download><code>templates/self-check-scorecard.csv</code></a> imports into a spreadsheet for scoring.</p></article>
+      <article class="download-card"><h3>Notion / Sheet scorer</h3><p><a href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/templates/notion-sheet-scoring.md" download><code>templates/notion-sheet-scoring.md</code></a>: fields, formulas and the 30-day plan.</p></article>
+      <article class="download-card"><h3>Project acceptance checklist</h3><p>The acceptance criteria for the support-ticket agent are in chapter 08. Copy them into your README.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="ch jr-gated" id="sources">
+  <div class="wrap">
+    <div class="ch-num">APPENDIX B</div>
+    <h2>Sources and limits</h2>
+    <div class="source-grid">
+      <article class="source-card"><h3>Job-ad sources</h3><p>Canva Life at Canva, Atlassian Careers, Amazon Jobs, Google Careers, SEEK, ByteDance Jobs, Alibaba Talent, Tencent Careers, BOSS Zhipin and Lagou. Job pages change, so re-read the ad you are applying to.</p></article>
+      <article class="source-card"><h3>Technical references</h3><p>OpenAI Evals and Platform Docs, Anthropic Claude Docs, LangChain, LlamaIndex, MLflow, AWS Bedrock, Azure AI Foundry, Google Cloud Vertex AI.</p></article>
+      <article class="source-card"><h3>Reading pay</h3><p>This book does not quote pay. Use the range printed in the ad itself, and read the whole line: base or total, extras, currency and period.</p></article>
+      <article class="source-card"><h3>Limits</h3><p>This is a self-check, not a qualification. It does not promise interviews, offers, visas or income. Break down the latest ad for your target company before you apply.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="page back-cover ai-back dark">
+  <img class="back-logo" src="https://jracademy.ai/ebooks/theme/assets/logo/logo-en-white.svg" alt="JR Academy" />
+  <h2>An AI Engineer is not someone who can call a model. It is someone who can put the model into a system.</h2>
+  <p>From RAG and agents to evals and production: turn your project into evidence a job ad can read and an interviewer can follow.</p>
+  <div class="contact-bar">
+    <div><div class="t">Next step: a free account</div><div class="d">It unlocks the full book and the PDF download. Then follow the AI Engineer learning path at jracademy.ai/en/learn/ai-engineer.</div></div>
+  </div>
+  <p class="caption">jracademy.ai · This book does not constitute a promise of employment, visa or income outcomes.</p>
+</section>
+
+<script defer src="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/theme/reader.js"></script>
+<a href="https://jracademy.ai/ebooks/ai-engineer-skill-checklist-jd-2026-en/AI%20Engineer%20Skills%20Checklist%20and%20JD%20Breakdown%20-%20JR%20Academy.pdf" download style="position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:8px;background:#0D0F12;color:#fff;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(13,15,18,.35);text-decoration:none;font-family:Inter,sans-serif;">⬇️ Download PDF</a>
+</body>
+</html>

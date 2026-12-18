@@ -1,0 +1,22 @@
+{
+  "slug": "become-ai-engineer-en",
+  "lang": "en",
+  "translationOf": "become-ai-engineer",
+  "title": "How to Become an AI Engineer",
+  "subtitle": "The job, the skills map, the core stack, the AI workflow and the route to your first role: one book to decide whether to switch and where to start",
+  "audience": "Engineers and career switchers in the US, India, Australia, Singapore and Hong Kong aiming for an AI Engineer role",
+  "goal": "lead-magnet",
+  "track": "T2",
+  "design": "jr-brand",
+  "style": "guide + report/checklist components",
+  "channel": ["jracademy.ai ebooks", "LinkedIn", "SEO"],
+  "sources": [
+    "JR Academy wiki: AI Engineer guide, all 8 chapters",
+    "JR Academy free AI Engineer course, 40 chapters (38 mapped into this book)",
+    "Published market reports cited in chapter 2 (LinkedIn Jobs on the Rise, Seek)",
+    "JR Academy AI Engineer Bootcamp curriculum outline"
+  ],
+  "pages": "19 web chapters",
+  "status": "draft",
+  "note": "Covers the AI Engineer role, skills map, core technical stack, portfolio, resume and a 30-day starter plan; pay figures are intentionally left out."
+}

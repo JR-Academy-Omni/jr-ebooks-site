@@ -46,10 +46,45 @@
 				'图像和图生视频、配音字幕剪辑、封面标题评论区 Prompt',
 				'商单和接单话术、复盘和迭代 Prompt，加上工具入口'
 			]
+		},
+		// English editions (AI_ENGINEER_PROMOTION_PRD, 2026-12-18)
+		'ai-engineer-interview-handbook-en': {
+			entry: 'gate_ebook_aie_interview_en',
+			title: "Create a free account to read the other 9 chapters and download the PDF",
+			body: "The cover, contents and first two sections are open. Everything from the answer frameworks to the 7-day sprint checklist opens with a free account, and you can download the PDF to read offline.",
+			benefits: [
+				"Answer frameworks, RAG and hallucination debugging, plus structured output, function calling and agent boundaries",
+				"Evals, cost and latency, security, coding and ML basics, resume projects and STAR stories about trade-offs",
+				"The 7-day sprint checklist and the official sources list, included in the full PDF"
+			]
+		},
+		'ai-engineer-skill-checklist-jd-2026-en': {
+			entry: 'gate_ebook_aie_checklist_en',
+			title: "Create a free account to unlock the full checklists and download the PDF",
+			body: "The opening section and the job-ad evidence bank are open. The skill self-scoring, the checklists, the reference project and the full interview answers open with a free account, and the PDF comes with it.",
+			benefits: [
+				"Skill self-scoring plus checklists for RAG, agents and tool use, evals and observability, and production, cloud and safety",
+				"A reference support-ticket agent project, with failure library, golden set and trace examples",
+				"How to turn a job ad into resume and project evidence, full interview answers, templates and sources"
+			]
+		},
+		'become-ai-engineer-en': {
+			entry: 'gate_ebook_become_aie_en',
+			title: "Create a free account to read chapters 3 to 19 and download the PDF",
+			body: "How to read this book and the first two chapters are open. The skills map through to the 30-day start checklist opens with a free account, and you can download the PDF.",
+			benefits: [
+				"The skills map, LLM basics, model selection, prompt engineering and context engineering",
+				"RAG, tools and agents, multi-agent frameworks, evaluation and production deployment",
+				"AI coding workflow, product thinking, learning paths, a 4-month route, portfolio projects, resume and interview advice, and the 30-day checklist"
+			]
 		}
 	};
+	var EN_BUTTONS = { cta: "Sign up free, download the full PDF", signin: "Already have an account? Sign in" };
 	var copy = COPY[slug];
 	if (!copy) return;
+	// English editions (<html lang="en">) sign up on the English site and get English buttons.
+	var en = /^en\b/i.test(document.documentElement.lang);
+	var BUTTONS = en ? EN_BUTTONS : { cta: '免费注册，下载完整 PDF', signin: '已有账号？直接登录' };
 
 	var SITE = 'https://jracademy.ai';
 	var onSite = /(^|\.)jracademy\.ai$/.test(location.hostname);
@@ -78,6 +113,7 @@
 
 	function authHref(form, entry) {
 		var path =
+			(en ? '/en' : '') +
 			'/user/' +
 			form +
 			'?redirectTo=' +
@@ -141,14 +177,14 @@
 		var cta = document.createElement('a');
 		cta.className = 'jr-cta';
 		cta.href = authHref('sign-up', copy.entry);
-		cta.textContent = '免费注册，下载完整 PDF';
+		cta.textContent = BUTTONS.cta;
 		cta.addEventListener('click', function () {
 			gtagEvent('gate_click', { entry: copy.entry, from: from });
 		});
 		var signIn = document.createElement('a');
 		signIn.className = 'jr-signin';
 		signIn.href = authHref('sign-in', copy.entry);
-		signIn.textContent = '已有账号？直接登录';
+		signIn.textContent = BUTTONS.signin;
 		actions.appendChild(cta);
 		actions.appendChild(signIn);
 		card.appendChild(h);

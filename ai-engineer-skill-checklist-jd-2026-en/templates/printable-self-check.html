@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AI Engineer Skills Self-Check (printable)</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #111; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p { font-size: 12px; line-height: 1.6; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 10px; }
+  th { background: #111; color: #fff; text-align: left; padding: 6px; }
+  td { border: 1px solid #ddd; padding: 5px; vertical-align: top; }
+  .score { width: 46px; text-align: center; }
+  .box { display: inline-block; width: 11px; height: 11px; border: 1px solid #111; margin-right: 3px; vertical-align: -2px; }
+  .footer { margin-top: 12px; font-size: 10px; color: #666; }
+</style>
+</head>
+<body>
+<h1>AI Engineer Skills Checklist</h1>
+<p>Score each question 0, 1 or 2. 0 = cannot do it; 1 = partly, or only followed a tutorial; 2 = can explain it on your own and show project evidence. Maximum 48. 0-15 = L0, 16-27 = L1, 28-39 = L2, 40-48 = L3.</p>
+<table>
+  <tr><th>Domain</th><th>Question</th><th class="score">0</th><th class="score">1</th><th class="score">2</th><th>Evidence / next step</th></tr>
+  <tr><td>RAG</td><td>Can I design chunk size, overlap and metadata on my own?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>RAG</td><td>Can I explain when hybrid search and rerank help?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>RAG</td><td>Can I handle citations, freshness and document ACLs?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>RAG</td><td>Do I maintain retrieval and citation failure cases?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Agent</td><td>Can I write a tool schema with inputs, outputs and error codes?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Agent</td><td>Can I route refunds, deletions and billing changes through human approval?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Agent</td><td>Can I handle retry, timeout, fallback and idempotency?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Agent</td><td>Can I trace every agent decision and tool call?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Eval</td><td>Can I write a 10-question golden set with scoring points?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Eval</td><td>Can I tell retrieval miss, answer drift and citation error apart?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Eval</td><td>Can I compare prompt versions on the same set of cases?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Eval</td><td>Can I measure quality, groundedness, latency and cost?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>LLMOps</td><td>Can I log model, prompt version, tokens, latency and cost?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>LLMOps</td><td>Can I cache or deterministically route low-risk requests?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>LLMOps</td><td>Can I explain rate limits, rollback and prompt rollout?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>LLMOps</td><td>Can I diagnose a sudden cost increase?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Safety</td><td>Can I test for prompt injection?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Safety</td><td>Can I keep PII out of answers and logs?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Safety</td><td>Can I check permissions before retrieval and before tool calls?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Safety</td><td>Can I state the limits of a guardrail?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Product</td><td>Can I define the user scenario, acceptance criteria and launch boundary?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Product</td><td>Can I explain when not to use an LLM?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Product</td><td>Can I turn the project into resume bullets that match a job ad?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+  <tr><td>Product</td><td>Can I explain trade-offs to product, data and security people?</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td></td></tr>
+</table>
+<p class="footer">JR Academy · jracademy.ai · For self-assessment only; not a promise of any hiring, visa or income outcome.</p>
+</body>
+</html>
