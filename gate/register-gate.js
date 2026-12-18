@@ -37,6 +37,16 @@
 				'JD 怎么拆成简历和项目证据、面试题完整答案、可下载模板'
 			]
 		},
+		'become-ai-engineer': {
+			entry: 'gate_ebook_become_aie',
+			title: '注册后看第 3 到 19 章，下载完整 PDF',
+			body: '“这本书怎么读”和前两章可以直接读。从能力地图到 30 天启动清单，免费注册后就能打开，也能下载 PDF 离线看。',
+			benefits: [
+				'能力地图、LLM 基础、模型选型、Prompt Engineering 和 Context Engineering',
+				'RAG、工具与 Agent、Multi-Agent 框架选型、评估和生产部署',
+				'AI 编程工作流、产品思维、学习路线、4 个月三阶段、作品集、简历面试和 30 天启动清单'
+			]
+		},
 		'ai-manga-drama-prompt-pack-2026': {
 			entry: 'gate_ebook_manga_prompts',
 			title: '注册后复制全部 Prompt，下载完整 PDF',
