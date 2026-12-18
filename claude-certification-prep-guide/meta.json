@@ -28,10 +28,10 @@
     "policies": "https://anthropic-partners.skilljar.com/page/policies-certifications",
     "sso": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794424056/Claude_certifications-Pearson_SSO_and_checkout.pdf",
     "module": "https://anthropic-partners.skilljar.com/production-grade-prompting-agents-tool-use",
-    "certmaster": "https://jiangren.com.au/tools/cert-master",
-    "certcatalog": "https://jiangren.com.au/certifications",
-    "jrDF": "https://jiangren.com.au/certifications/exam/ccdv-f",
-    "jrAF": "https://jiangren.com.au/certifications/exam/ccar-f",
-    "jrAP": "https://jiangren.com.au/certifications/exam/ccar-p"
+    "certmaster": "https://jracademy.ai/tools/cert-master",
+    "certcatalog": "https://jracademy.ai/certifications",
+    "jrDF": "https://jracademy.ai/certifications/exam/ccdv-f",
+    "jrAF": "https://jracademy.ai/certifications/exam/ccar-f",
+    "jrAP": "https://jracademy.ai/certifications/exam/ccar-p"
   }
 }
