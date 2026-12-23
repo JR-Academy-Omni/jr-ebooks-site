@@ -9,12 +9,23 @@
  * to a free sign-up that returns to this page. Signed-in readers (jracademy.ai `token` cookie,
  * same origin through the /ebooks rewrite) see everything and download directly.
  *
+ * Books with `lockedPdf` have no public PDF file: the PDF address checks the session on the server
+ * and sends signed-out readers back here as /ebooks/<slug>?pdf=signin#jr-unlock-ebook.
+ *
+ * Which books are gated, and from which chapter, is listed in jr-ebooks scripts/gated-ebooks.mjs.
  * Copy is written per book below. No countdowns, no pop-ups.
  */
 (function () {
 	var script = document.currentScript;
 	var slug = script && script.getAttribute('data-slug');
 	if (!slug) return;
+
+	// One sign-up opens all three, so each book recommends the other two.
+	var MANGA_SERIES = {
+		'ai-manga-drama-prompt-pack-2026': 'AI 漫剧 Prompt 提示词合集 2026',
+		'ai-manga-drama-production-handbook-2026': 'AI 漫剧从 0 到成片实操手册',
+		'ai-manga-drama-monetization-map-2026': 'AI 漫剧变现地图 2026'
+	};
 
 	var COPY = {
 		'ai-engineer-interview-handbook': {
@@ -49,12 +60,60 @@
 		},
 		'ai-manga-drama-prompt-pack-2026': {
 			entry: 'gate_ebook_manga_prompts',
+			lockedPdf: true,
+			series: MANGA_SERIES,
 			title: '注册后复制全部 Prompt，下载完整 PDF',
 			body: '封面、目录和前两章可以直接看。后面从选题到接单话术的 Prompt，免费注册后就能展开，PDF 也能下载留着用。',
 			benefits: [
 				'选题和爽文钩子、角色卡和一致性、六镜头分镜 Prompt',
 				'图像和图生视频、配音字幕剪辑、封面标题评论区 Prompt',
 				'商单和接单话术、复盘和迭代 Prompt，加上工具入口'
+			]
+		},
+		'ai-manga-drama-production-handbook-2026': {
+			entry: 'gate_ebook_manga_production',
+			lockedPdf: true,
+			series: MANGA_SERIES,
+			title: '注册后看第 3 到 10 章，把第一条样片做完',
+			body: '成片流程图和 6 工具清单可以直接看。从写 60 秒剧本到发布前检查，免费注册后就能打开，PDF 也能下载下来对着做。',
+			benefits: [
+				'选题和 60 秒剧本模板、角色定妆、分镜和镜头怎么设计',
+				'越轴自查表，画面、配音、剪辑做到什么程度算能交',
+				'10 个避坑点、完整案例《雨夜便利店》和发布前检查清单'
+			]
+		},
+		'ai-manga-drama-monetization-map-2026': {
+			entry: 'gate_ebook_manga_monetization',
+			lockedPdf: true,
+			series: MANGA_SERIES,
+			title: '注册后看平台怎么选、接单怎么报价',
+			body: '为什么现在能做、有哪 6 条变现路线，这两章可以直接看。第 3 到 10 章免费注册后就能打开，PDF 也能下载。',
+			benefits: [
+				'抖音、快手、小红书、B 站、视频号怎么选，一条漫剧怎么从头做到发布',
+				'剧本、图、视频、配音、剪辑各用什么工具，常用 Prompt 和角色一致性做法',
+				'接单报价和交付模板、版权和审核红线、30 天起号清单'
+			]
+		},
+		'fde-tech-handbook': {
+			entry: 'gate_ebook_fde',
+			lockedPdf: true,
+			title: '注册后跟着做完一个企业 AI 项目',
+			body: 'FDE 是什么、澳美中三地的岗位和薪资，前两章可以直接看。从第 3 章的项目地图到三份附录，免费注册后就能打开，也能下载 PDF。',
+			benefits: [
+				'客户调查、范围和预算怎么谈，架构、数据权限和工具怎么接',
+				'跟做一个在本机运行的 AI 知识助手，再做评估、失败分析和上线准备',
+				'成本与用户采用、变更验收和交接、作品集整理，附情境练习和术语表'
+			]
+		},
+		'australia-it-job-search-handbook-2027': {
+			entry: 'gate_ebook_au_it_jobs',
+			lockedPdf: true,
+			title: '注册后看岗位路线卡、简历面试和 30 天计划',
+			body: '市场实况和七条入行路线可以直接看。选定方向以后要做的事都在后面，免费注册后就能打开，也能下载 PDF 离线看。',
+			benefits: [
+				'开发、数据、云、安全、测试、BA、Support 的岗位路线卡，招聘 JD 怎么拆',
+				'项目怎么做成能被追问的证据，简历怎么改，每周怎么找岗位，面试怎么准备',
+				'Offer 和工作权利核验、30 天行动计划，还有三张能直接复制的表'
 			]
 		},
 		// English editions (AI_ENGINEER_PROMOTION_PRD, 2026-12-18)
@@ -98,9 +157,46 @@
 
 	var SITE = 'https://jracademy.ai';
 	var onSite = /(^|\.)jracademy\.ai$/.test(location.hostname);
-	var signedIn = onSite && /(?:^|;\s*)token=[^;]+/.test(document.cookie);
+	var query = new URLSearchParams(location.search);
+
+	function hasSession() {
+		var match = /(?:^|;\s*)token=([^;]+)/.exec(document.cookie);
+		if (!onSite || !match) return false;
+		// The server just refused this session for the PDF: offer sign-in instead of a dead button.
+		if (query.get('pdf') === 'signin') return false;
+		try {
+			var part = match[1].split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+			var expires = JSON.parse(atob(part)).exp;
+			return !expires || expires * 1000 > Date.now();
+		} catch (e) {
+			return true;
+		}
+	}
+	var signedIn = hasSession();
 	var anchorId = 'jr-unlock-ebook';
 	var from = '/ebooks/' + slug + '/';
+
+	// Channel the reader came from, handed to the sign-up page: this visit's utm_* tags, else the
+	// ones seen earlier in this tab, else the main site's own record from the last 24 hours.
+	var channel = (function () {
+		var found = {};
+		function take(source, campaign) {
+			if (found.utm_source || !source) return;
+			found.utm_source = String(source).slice(0, 64);
+			if (campaign) found.utm_campaign = String(campaign).slice(0, 64);
+		}
+		take(query.get('utm_source'), query.get('utm_campaign'));
+		try {
+			var saved = new URLSearchParams(sessionStorage.getItem('jr_ebook_utm') || '');
+			take(saved.get('utm_source'), saved.get('utm_campaign'));
+			var site = JSON.parse(localStorage.getItem('jr_attribution') || '{}');
+			if (Date.now() - Date.parse(site.timestamp) < 864e5) take(site.utmSource, site.utmCampaign);
+			if (found.utm_source) sessionStorage.setItem('jr_ebook_utm', new URLSearchParams(found).toString());
+		} catch (e) {
+			// Storage blocked: only this page's own tags are used.
+		}
+		return new URLSearchParams(found).toString();
+	})();
 
 	// GA4 (same property as jracademy.ai, `jr_sites` group as in the main site).
 	function gtagEvent(name, params) {
@@ -129,11 +225,47 @@
 			'?redirectTo=' +
 			encodeURIComponent(from + '#' + anchorId) +
 			'&entry=' +
-			encodeURIComponent(entry);
+			encodeURIComponent(entry) +
+			(channel ? '&' + channel : '');
 		return onSite ? path : SITE + path;
 	}
 
+	function ready(run) {
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+		else run();
+	}
+
+	// "《A》《B》" links to the other books of the series, or null for a single book.
+	function seriesLine(before) {
+		if (!copy.series) return null;
+		var line = document.createElement('p');
+		line.className = 'jr-series';
+		line.appendChild(document.createTextNode(before));
+		Object.keys(copy.series).forEach(function (other) {
+			if (other === slug) return;
+			var link = document.createElement('a');
+			link.href = (onSite ? '' : SITE) + '/ebooks/' + other + (signedIn ? '#' + anchorId : '');
+			link.textContent = '《' + copy.series[other] + '》';
+			line.appendChild(link);
+		});
+		return line;
+	}
+
 	if (signedIn) {
+		ready(function () {
+			// The PDF address redirects to a private file, so the browser must follow it, not save it.
+			if (copy.lockedPdf) {
+				document.querySelectorAll('a[href$=".pdf"]').forEach(function (link) {
+					link.removeAttribute('download');
+				});
+			}
+			var chapters = document.querySelectorAll('main.flow > section.ch');
+			var more = seriesLine('另外两本漫剧资料也给你打开了：');
+			if (more && chapters.length) {
+				var last = chapters[chapters.length - 1];
+				(last.querySelector('.wrap') || last).appendChild(more);
+			}
+		});
 		if (location.hash === '#' + anchorId) {
 			// Back from sign-up: open the first chapter that was locked. The reader
 			// (reading-edition.js) turns pages on clicks of in-book # links, so use one.
@@ -165,6 +297,7 @@
 		'.jr-unlock-card .jr-cta{display:inline-block;background:#ff7a66;color:#fff;font-weight:700;' +
 		'font-size:15px;padding:12px 24px;border-radius:9999px;text-decoration:none}' +
 		'.jr-unlock-card .jr-signin{color:#1f1b2d;font-size:14px;font-weight:600;text-underline-offset:3px}' +
+		'.jr-unlock-card .jr-series a{color:#1f1b2d;font-weight:600;text-underline-offset:3px}' +
 		'@media print{.jr-unlock-card{display:none}}';
 	document.head.appendChild(style);
 
@@ -200,6 +333,8 @@
 		card.appendChild(h);
 		card.appendChild(p);
 		card.appendChild(ul);
+		var series = seriesLine('注册一次，漫剧三本都能看。另外两本：');
+		if (series) card.appendChild(series);
 		card.appendChild(actions);
 		return card;
 	}
@@ -224,7 +359,7 @@
 					if (section.id) gatedIds[section.id] = true;
 					section.remove();
 				});
-				document.querySelectorAll('main.flow a[href^="#"]').forEach(function (link) {
+				document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 					if (gatedIds[link.getAttribute('href').slice(1)]) link.setAttribute('href', '#' + anchorId);
 				});
 			} else {
@@ -254,6 +389,5 @@
 		});
 	}
 
-	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-	else init();
+	ready(init);
 })();
