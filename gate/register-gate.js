@@ -176,26 +176,37 @@
 	var anchorId = 'jr-unlock-ebook';
 	var from = '/ebooks/' + slug + '/';
 
-	// Channel the reader came from, handed to the sign-up page: this visit's utm_* tags, else the
-	// ones seen earlier in this tab, else the main site's own record from the last 24 hours.
+	// Channel the reader came from, handed to the sign-up page unchanged: this visit's utm_* tags,
+	// else the ones seen earlier in this tab, else the main site's own record from the last 24 hours.
+	var UTM = {
+		utm_source: 'utmSource',
+		utm_medium: 'utmMedium',
+		utm_campaign: 'utmCampaign',
+		utm_content: 'utmContent',
+		utm_term: 'utmTerm'
+	};
 	var channel = (function () {
-		var found = {};
-		function take(source, campaign) {
-			if (found.utm_source || !source) return;
-			found.utm_source = String(source).slice(0, 64);
-			if (campaign) found.utm_campaign = String(campaign).slice(0, 64);
+		var found = '';
+		function take(read) {
+			if (found) return;
+			var tags = new URLSearchParams();
+			Object.keys(UTM).forEach(function (name) {
+				var value = read(name);
+				if (value) tags.set(name, value);
+			});
+			found = tags.toString();
 		}
-		take(query.get('utm_source'), query.get('utm_campaign'));
+		take(function (name) { return query.get(name); });
 		try {
 			var saved = new URLSearchParams(sessionStorage.getItem('jr_ebook_utm') || '');
-			take(saved.get('utm_source'), saved.get('utm_campaign'));
+			take(function (name) { return saved.get(name); });
 			var site = JSON.parse(localStorage.getItem('jr_attribution') || '{}');
-			if (Date.now() - Date.parse(site.timestamp) < 864e5) take(site.utmSource, site.utmCampaign);
-			if (found.utm_source) sessionStorage.setItem('jr_ebook_utm', new URLSearchParams(found).toString());
+			if (Date.now() - Date.parse(site.timestamp) < 864e5) take(function (name) { return site[UTM[name]]; });
+			if (found) sessionStorage.setItem('jr_ebook_utm', found);
 		} catch (e) {
 			// Storage blocked: only this page's own tags are used.
 		}
-		return new URLSearchParams(found).toString();
+		return found;
 	})();
 
 	// GA4 (same property as jracademy.ai, `jr_sites` group as in the main site).
@@ -216,6 +227,19 @@
 		window.gtag('js', new Date());
 		window.gtag('config', 'G-CKXMYNX5QL', { groups: 'jr_sites' });
 	}
+
+	// Links from the book to the main site carry no utm_* (that would replace the reader's own
+	// channel), so count them here. Sign-up buttons have gate_click; files are not pages.
+	document.addEventListener('click', function (event) {
+		var link = event.target.closest && event.target.closest('main.flow a[href], .page a[href]');
+		if (!link || !/^https?:$/.test(link.protocol) || !/(^|\.)jracademy\.ai$/.test(link.hostname)) return;
+		if (link.pathname === location.pathname || /^(\/en)?\/user\/|\.(pdf|zip)$/.test(link.pathname)) return;
+		gtagEvent('ebook_link_click', {
+			book: slug,
+			target: link.pathname,
+			placement: link.closest('.jr-faq') ? 'faq' : 'book'
+		});
+	});
 
 	function authHref(form, entry) {
 		var path =
@@ -250,6 +274,14 @@
 		});
 		return line;
 	}
+
+	// The question page is open to everyone, signed in or not.
+	var faqStyle = document.createElement('style');
+	faqStyle.textContent =
+		'.jr-faq a{color:inherit;text-decoration:underline;text-decoration-color:#e2261c;' +
+		'text-underline-offset:3px;overflow-wrap:anywhere}' +
+		'.jr-faq pre{margin-bottom:16px;white-space:pre-wrap}';
+	document.head.appendChild(faqStyle);
 
 	if (signedIn) {
 		ready(function () {

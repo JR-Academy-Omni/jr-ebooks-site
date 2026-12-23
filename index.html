@@ -2066,11 +2066,12 @@ a { color: inherit; }
   try {
     const landing = new URLSearchParams(location.search);
     const saved = new URLSearchParams(sessionStorage.getItem('jr_ebook_utm') || '');
-    const from = landing.get('utm_source') ? landing : saved;
-    for (const key of ['utm_source', 'utm_campaign']) {
-      if (from.get(key)) channel.set(key, from.get(key).slice(0, 64));
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    const from = keys.some((key) => landing.get(key)) ? landing : saved;
+    for (const key of keys) {
+      if (from.get(key)) channel.set(key, from.get(key));
     }
-    if (channel.get('utm_source')) sessionStorage.setItem('jr_ebook_utm', String(channel));
+    if (String(channel)) sessionStorage.setItem('jr_ebook_utm', String(channel));
   } catch { /* storage blocked: the channel is simply not carried over */ }
   const signUpHref = (href) => (String(channel) ? `${href}&${channel}` : href);
   for (const link of document.querySelectorAll('.book-pdf[data-member-pdf]')) {
