@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base data-ebook-seo href="https://jracademy.ai/ebooks/manus-guide-handbook/" />
+<meta charset="UTF-8" />
+<title>Manus 自主 Agent 实战手册：让 AI 真正动手干活 | JR Academy</title>
+<link rel="stylesheet" href="theme/ebook.css" />
+<link rel="stylesheet" href="theme/flow-a4.css" />
+<!-- ebook-seo:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fffdf7" />
+<meta name="description" content="通用型自主 AI Agent 完全指南 · Cloud Browser 自主浏览 + Code Sandbox 全栈开发 + Design View 可视化 + Wide Research 并行调研，7 章覆盖注册上手 / 核心能力 / 高级技巧 / 定价选型 / 2.0 新架构 / 外部集成，credits 消耗全透明" />
+<meta name="author" content="JR Academy AI 教研组" />
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://jracademy.ai/ebooks/manus-guide-handbook" />
+<meta property="og:type" content="book" />
+<meta property="og:site_name" content="匠人学院·JR Academy" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:title" content="Manus 自主 Agent 实战手册：让 AI 真正动手干活 | JR Academy" />
+<meta property="og:description" content="通用型自主 AI Agent 完全指南 · Cloud Browser 自主浏览 + Code Sandbox 全栈开发 + Design View 可视化 + Wide Research 并行调研，7 章覆盖注册上手 / 核心能力 / 高级技巧 / 定价选型 / 2.0 新架构 / 外部集成，credits 消耗全透明" />
+<meta property="og:url" content="https://jracademy.ai/ebooks/manus-guide-handbook" />
+<meta property="og:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Manus 自主 Agent 实战手册：让 AI 真正动手干活 | JR Academy" />
+<meta name="twitter:description" content="通用型自主 AI Agent 完全指南 · Cloud Browser 自主浏览 + Code Sandbox 全栈开发 + Design View 可视化 + Wide Research 并行调研，7 章覆盖注册上手 / 核心能力 / 高级技巧 / 定价选型 / 2.0 新架构 / 外部集成，credits 消耗全透明" />
+<meta name="twitter:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jracademy.ai/ebooks/manus-guide-handbook#webpage","url":"https://jracademy.ai/ebooks/manus-guide-handbook","name":"Manus 自主 Agent 实战手册：让 AI 真正动手干活 | JR Academy","description":"通用型自主 AI Agent 完全指南 · Cloud Browser 自主浏览 + Code Sandbox 全栈开发 + Design View 可视化 + Wide Research 并行调研，7 章覆盖注册上手 / 核心能力 / 高级技巧 / 定价选型 / 2.0 新架构 / 外部集成，credits 消耗全透明","inLanguage":"zh-CN","mainEntity":{"@id":"https://jracademy.ai/ebooks/manus-guide-handbook#book"},"isPartOf":{"@type":"WebSite","name":"匠人学院·JR Academy","url":"https://jracademy.ai"}},{"@type":"Book","@id":"https://jracademy.ai/ebooks/manus-guide-handbook#book","name":"Manus 自主 Agent 实战手册：让 AI 真正动手干活","abstract":"通用型自主 AI Agent 完全指南 · Cloud Browser 自主浏览 + Code Sandbox 全栈开发 + Design View 可视化 + Wide Research 并行调研，7 章覆盖注册上手 / 核心能力 / 高级技巧 / 定价选型 / 2.0 新架构 / 外部集成，credits 消耗全透明","inLanguage":"zh-CN","url":"https://jracademy.ai/ebooks/manus-guide-handbook","author":{"@type":"Organization","name":"JR Academy AI 教研组"},"publisher":{"@type":"Organization","name":"匠人学院·JR Academy","url":"https://jracademy.ai"},"encoding":{"@type":"MediaObject","contentUrl":"https://jracademy.ai/ebooks/manus-guide-handbook/Manus%20%E8%87%AA%E4%B8%BB%20Agent%20%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C%EF%BC%9A%E8%AE%A9%20AI%20%E7%9C%9F%E6%AD%A3%E5%8A%A8%E6%89%8B%E5%B9%B2%E6%B4%BB%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf","encodingFormat":"application/pdf"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"匠人学院","item":"https://jracademy.ai"},{"@type":"ListItem","position":2,"name":"电子书","item":"https://jracademy.ai/ebooks"},{"@type":"ListItem","position":3,"name":"Manus 自主 Agent 实战手册：让 AI 真正动手干活","item":"https://jracademy.ai/ebooks/manus-guide-handbook"}]}]}</script>
+<style data-ebook-web-layout>
+.ebook-navigation { position:sticky; top:0; z-index:1100; display:flex; align-items:center; justify-content:space-between; gap:12px; box-sizing:border-box; padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left)); min-height:52px; background:#fffdf7; border-bottom:1px solid #deded5; color:#191b22; font:14px/1.4 sans-serif; }
+.ebook-navigation a { display:flex; min-height:48px; align-items:center; color:#1555aa; text-decoration:none; flex-shrink:0; }
+.ebook-navigation span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; min-width:0; }
+.ebook-navigation a:focus-visible { outline:3px solid #1555aa; outline-offset:2px; }
+body.reader-mode .ebook-navigation { position:fixed; top:0; left:0; right:0; }
+@media print { .ebook-navigation { display:none !important; } }
+@media screen and (max-width: 840px) {
+  body { overflow-wrap: anywhere; }
+  body .ghost { right: 0; max-width: 100%; overflow: hidden; }
+  body .marquee { transform: none; }
+  body table { display: block; max-width: 100%; overflow-x: auto; }
+  body .hero-flex > div, body .ch-head > div { min-width: 0; }
+  body .source-list a { overflow-wrap: anywhere; }
+  body .back-logo { max-width: 100%; height: auto; }
+  body .chart { max-width: 100%; overflow-x: auto; }
+  body:has(main.flow) > .page { zoom: var(--ebook-cover-scale, 1); }
+  body main.flow { box-sizing: border-box; width: calc(100% - 24px); max-width: 760px; padding: 24px 18px 150px; overflow-wrap: anywhere; }
+  main.flow p, main.flow li { font-size: 15px; }
+  main.flow .stat-grid, main.flow .duo-path { grid-template-columns: 1fr; }
+  main.flow img { max-width: 100%; object-fit: contain; }
+  main.flow table { display: block; max-width: 100%; overflow-x: auto; }
+  main.flow pre { max-width: 100%; overflow-x: auto; }
+  body .reader-bar { bottom:calc(8px + env(safe-area-inset-bottom)); max-width:calc(100% - 24px); gap:2px; padding:7px 8px; }
+  body .reader-bar .rd-sep { display:none; }
+  body .reader-bar .rd-toggle { white-space:nowrap; flex-shrink:0; }
+  body .reader-bar button, body .reader-bar .rd-toggle { min-width:44px; min-height:44px; touch-action:manipulation; }
+  body a[download] { bottom:calc(18px + env(safe-area-inset-bottom)) !important; min-height:44px; box-sizing:border-box; }
+  body:has(.reader-bar) a[download] { bottom:calc(80px + env(safe-area-inset-bottom)) !important; right: 16px !important; padding: 10px 16px !important; }
+  body.reader-mode .page { transform:translate(-50%,-50%) scale(calc(var(--reader-scale,1) * .8)); }
+  body:has(.ebook-navigation):not(.reader-mode) { padding-bottom:calc(140px + env(safe-area-inset-bottom)); }
+}
+</style>
+<script>
+(() => {
+  const fitCover = () => document.documentElement.style.setProperty('--ebook-cover-scale', String(Math.min(1, (innerWidth - 32) / (210 * 96 / 25.4))));
+  fitCover();
+  addEventListener('resize', fitCover);
+  addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('nav');
+    nav.className = 'ebook-navigation';
+    nav.setAttribute('aria-label', '电子书导航');
+    const back = document.createElement('a');
+    back.href = 'https://jracademy.ai/ebooks';
+    back.textContent = '‹ 书架';
+    const title = document.createElement('span');
+    title.textContent = "Manus 自主 Agent 实战手册：让 AI 真正动手干活";
+    const home = document.createElement('a');
+    home.href = 'https://jracademy.ai';
+    home.textContent = '官网 ↗';
+    nav.append(back, title, home);
+    document.body.prepend(nav);
+  });
+})();
+</script>
+<!-- ebook-seo:end -->
+<link rel="icon" type="image/svg+xml" href="https://jracademy.ai/ebooks/theme/assets/logo/jr-box.svg" />
+<!-- reading-edition:start -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/tokens/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/styles/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reading-edition.css" />
+<script type="application/json" id="reading-edition-info">{"title": "Manus 自主 Agent 实战手册：让 AI 真正动手干活", "description": "通用型自主 AI Agent 完全指南 · Cloud Browser 自主浏览 + Code Sandbox 全栈开发 + Design View 可视化 + Wide Research 并行调研，7 章覆盖注册上手 / 核心能力 / 高级技巧 / 定价选型 / 2.0 新架构 / 外部集成，credits 消耗全透明"}</script>
+<script defer src="https://jracademy.ai/ebooks/theme/reading-edition.js"></script>
+<!-- reading-edition:end -->
+</head>
+<body>
+<img class="jr-wm" src="assets/logo/jr-box.svg" alt="" />
+
+<section class="page cover2 ebook-draft-cover">
+  <div class="cv2-ghost">Manus</div>
+  <div class="cv2-head">
+    <img src="https://jracademy.ai/ebooks/theme/assets/logo/logo-zh-full.svg" alt="匠人学院" />
+    <span class="cv2-sticker">🤖 2026 实操版</span>
+  </div>
+  <div class="cv2-body">
+    <div class="cv2-kicker">发条消息，它自己去干活</div>
+    <h1 class="cv2-title" style="margin:3mm 0 0"><em>Manus</em> 自主 Agent<br/><span class="cv2-marker">实战手册</span></h1>
+    <div class="cv2-bar"></div>
+    <p class="cv2-sub">通用型自主 AI Agent 平台完全指南。从 5 分钟跑通第一个任务，到 Cloud Browser 自主浏览、Code Sandbox 全栈开发、Design View 可视化、Wide Research 并行调研、Projects + Skills 工作流复用。7 章带实战案例、定价对比、2.0 新架构和外部集成，credits 消耗全透明。</p>
+    <div class="cv2-chips">
+      <span class="chip">🌐 Cloud Browser 自主浏览</span>
+      <span class="chip">💻 Code Sandbox 全栈开发</span>
+      <span class="chip">⚡ Wide Research 并行调研</span>
+    </div>
+    <div class="cv2-diecut">给它一个任务，8 分钟交付报告</div>
+  </div>
+  <span class="cv2-holo">🤖</span>
+  <img class="cv2-mascot" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="牛小匠" />
+  <div class="cv2-domain">jracademy.ai · 在线版随官网更新 /wiki/manus-guide</div>
+  <div class="cv2-strip"><span>学 AI 来匠人 <i>✦</i> Manus 自主 Agent 实战手册 <i>✦</i> JRACADEMY.AI <i>✦</i> 发条消息它自己干活 <i>✦</i> 学 AI 来匠人 <i>✦</i></span></div>
+</section>
+
+<main class="flow">
+<div class="book-toc">
+  <div class="ch-num">CONTENTS</div>
+  <h2>目录（7 章）</h2>
+  <a href="#ch1"><span class="num">01</span>🤖 Manus 是什么：真正自主执行任务的 AI Agent</a>
+  <a href="#ch2"><span class="num">02</span>🚀 注册与上手：5 分钟跑通第一个任务</a>
+  <a href="#ch3"><span class="num">03</span>🧩 核心功能深度拆解：Browser、Code、Design View</a>
+  <a href="#ch4"><span class="num">04</span>⚡ 高级技巧：让 Manus 输出质量翻倍</a>
+  <a href="#ch5"><span class="num">05</span>❓ 常见问题、定价与选型建议</a>
+  <a href="#ch6"><span class="num">06</span>🏗️ Manus 2.0 新架构：Cascade、Cloud Computer 与 Automations</a>
+  <a href="#ch7"><span class="num">07</span>🔌 外部集成实战：MCP Connectors、Zapier 与 API 对接</a>
+</div>
+
+<section class="ch" id="how">
+  <div class="wrap">
+    <h2>📖 这本手册怎么读</h2>
+    <div class="card">
+      <p>这本书和官网 wiki《Manus 自主智能体实战指南》同源（jracademy.ai/wiki/manus-guide，官网那份持续更新）。</p>
+      <p>完全没接触过 Manus 的，第 1 章搞清楚它能干什么、和 ChatGPT/Cursor 有什么本质区别；第 2 章 5 分钟跑通第一个任务。想深挖能力的，第 3 章拆解 Cloud Browser、Code Sandbox、Design View、Wide Research 四大核心。已经在用了想提升效率的，第 4 章讲 Prompt 结构、Projects 知识库、Agent Skills 工作流复用。第 5 章回答"够不够用、安不安全、和竞品怎么选"。第 6 章讲 Manus 2.0 改了什么，第 7 章讲怎么接 Gmail、Notion、GitHub 这些日常工具。</p>
+    </div>
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+      <div><div class="t">💬 试了 Manus 有疑问？扫码进群问</div><div class="d">群里每周分享 AI Agent 实操经验，附真实任务案例和 credits 省钱技巧。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="ch1">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 01</div>
+        <h2>🤖 Manus 是什么：真正自主执行任务的 AI Agent</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+<h3>Manus 一句话介绍</h3>
+<p>Manus 是一个通用型自主 AI Agent 平台，2025 年 3 月由蝴蝶效应（Monica AI 团队）发布，上线当天全网刷屏。它不只是"聊天机器人加强版"——你给它一个任务，它会自己打开浏览器、写代码、查资料、操作文件，一路干到交付结果。</p>
+<figure class="figure"><img src="yt-K27diMbCsuw.jpg" alt="Manus AI 官方介绍" /><div class="figcap">Manus AI 官方介绍</div></figure>
+<p>和 ChatGPT 最大的区别：ChatGPT 只能在对话框里回复文字，Manus 能实际动手。你说"帮我做个竞品分析 PPT"，ChatGPT 给你一段文字建议，Manus 真的去搜信息、打开网页、整理数据、生成 slides、下载给你。</p>
+<h3>核心架构</h3>
+<p>Manus 的工作模式是"Agent + 沙箱"。每次你发布任务，它会启动一个隔离的云端环境：</p>
+<pre>┌──────────────────────────────────────────┐
+│              Manus Agent                  │
+│  (任务规划 → 拆解 → 逐步执行 → 交付)      │
+├──────────────────────────────────────────┤
+│         Cloud Browser (沙箱浏览器)         │  ← 能打开任何网页、登录、操作 DOM
+├──────────────────────────────────────────┤
+│         Code Sandbox (代码沙箱)           │  ← Python / Node.js / 终端命令
+├──────────────────────────────────────────┤
+│         File System (文件系统)             │  ← 读写文件、生成产出物
+└──────────────────────────────────────────┘</pre>
+<p>你能实时看到它在干什么：浏览器打开了哪个网页、终端跑了什么命令、文件系统里多了什么文件。整个过程透明可追踪。</p>
+<p>沙箱里的 Agent 靠什么规划和执行，想看底层思路，可以翻<a href="https://jracademy.ai/wiki/ai-agent-guide">AI Agent 工程手册</a>。</p>
+<h3>和 ChatGPT、Cursor、Lovable 的区别</h3>
+<p>2026 年 AI 工具各有侧重，别搞混：</p>
+<table><tr><th>特性</th><th>Manus</th><th>ChatGPT</th><th>Cursor</th><th>Lovable</th></tr><tr><td>本质</td><td>自主执行 Agent</td><td>对话 AI</td><td>AI 代码编辑器</td><td>AI 全栈 App Builder</td></tr><tr><td>有没有沙箱</td><td>✅ 浏览器 + 终端</td><td>❌ 只有对话</td><td>❌ 操作本地文件</td><td>✅ 但只做 Web App</td></tr><tr><td>能上网搜索</td><td>✅ 实时浏览</td><td>✅ 有限搜索</td><td>❌</td><td>❌</td></tr><tr><td>能写代码</td><td>✅ 多语言</td><td>✅ 但不能执行</td><td>✅ 核心能力</td><td>✅ 但限 React</td></tr><tr><td>能操作网页</td><td>✅ 点击/填写/截图</td><td>❌</td><td>❌</td><td>❌</td></tr><tr><td>能部署应用</td><td>✅ 一键部署</td><td>❌</td><td>❌</td><td>✅</td></tr><tr><td>适合场景</td><td>复杂多步任务</td><td>问答/文案</td><td>写代码</td><td>做 Web 产品</td></tr></table>
+<p>实际怎么选：</p>
+<ul><li><strong>复杂调研 + 数据处理 + 多步操作</strong> → Manus。比如"分析 10 个竞品的定价策略，生成对比表格和 PPT"</li><li><strong>纯写代码、重构已有项目</strong> → Cursor / Claude Code。已有代码库就用 IDE</li><li><strong>从零做一个 Web App</strong> → Lovable / Bolt.new。它们的模板和 UI 组件更完善</li><li><strong>快速问答、文案润色</strong> → ChatGPT / Claude。简单任务用不着 Agent</li></ul>
+<h3>Manus 擅长什么</h3>
+<p>Manus 的甜区是那些"人做起来要开 10 个 Tab 反复切换"的任务：</p>
+<pre># Manus 典型使用场景
+scenarios = {
+    "市场调研": "搜索 + 整理 + 生成报告，全自动",
+    "数据分析": "读 CSV/Excel → 清洗 → 可视化 → 导出",
+    "全栈开发": "设计 + 写前后端 + 部署，一条命令",
+    "内容制作": "搜索素材 + 写文案 + 排版 + 导出 PDF/PPT",
+    "自动化流程": "定时爬数据 + 分析 + 发通知",
+}</pre>
+<p>一个实际案例：有人让 Manus "调研 2026 年澳洲房产市场，按州做对比分析"。Manus 自己打开 Domain、CoreLogic、ABS 等网站，抓取数据，生成了一份带图表的 PDF 报告——全程 8 分钟，人只需要发一条消息。</p>
+<h3>谁在用 Manus</h3>
+<p>Manus 的用户画像比较广：</p>
+<ul><li><strong>开发者</strong>：快速原型、数据处理脚本、部署 side project</li><li><strong>产品经理</strong>：竞品分析、市场调研、PRD 起草</li><li><strong>运营 / 市场</strong>：内容批量制作、数据整理、社交媒体素材</li><li><strong>学生 / 研究者</strong>：文献调研、数据可视化、论文辅助</li></ul>
+<p>如果你的工作涉及"查信息 → 处理 → 产出"的循环，Manus 基本都能帮上忙。</p>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/learn/prompt-master" target="_blank" rel="noopener">🧑‍💻 光看不动手没用：Prompt Master / LLM Lab / Vibe Coding 三个浏览器内实验室，边读边跑 <span>→</span></a></section>
+
+<section class="ch" id="ch2">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 02</div>
+        <h2>🚀 注册与上手：5 分钟跑通第一个任务</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-hero.png" alt="" />
+    </div>
+<h3>注册 Manus</h3>
+<p>Manus 目前有免费方案（每日 300 credits 刷新），不再需要排队邀请码。打开 <a href="https://manus.im">manus.im</a> 直接注册：</p>
+
+<ol><li>访问 manus.im → 点击 "Get Started"</li><li>用 Google 账号或邮箱注册</li><li>进入 Dashboard，你已经有 300 免费 credits 可用</li></ol>
+<pre># 注册前确认你的网络环境
+# Manus 服务器在海外，国内直连可能慢
+# 建议：稳定的网络环境 + Chrome 浏览器</pre>
+<h3>界面布局</h3>
+<p>Manus 的工作界面分三个区域：</p>
+<pre>┌─────────────────────────────────────────────────────┐
+│  左侧：对话面板          │  右侧：Agent 工作区        │
+│  ┌────────────────┐     │  ┌──────────────────────┐ │
+│  │ 你的输入 / 历史 │     │  │ Cloud Browser        │ │
+│  │                │     │  │ (实时显示浏览器操作)   │ │
+│  │ Agent 状态更新  │     │  │                      │ │
+│  │                │     │  ├──────────────────────┤ │
+│  │ 交付结果/文件   │     │  │ Terminal / 文件系统   │ │
+│  └────────────────┘     │  └──────────────────────┘ │
+└─────────────────────────────────────────────────────┘</pre>
+<ul><li><strong>左侧对话面板</strong>：输入任务、看 Agent 的思考过程和状态更新</li><li><strong>右侧 Cloud Browser</strong>：实时显示 Agent 在浏览器里的操作——打开了什么网页、点击了什么按钮</li><li><strong>Terminal / 文件</strong>：切换查看 Agent 跑的命令和生成的文件</li></ul>
+<h3>两种交互模式</h3>
+<p>Manus 有两种模式，别选错：</p>
+<table><tr><th>模式</th><th>适合场景</th><th>Credits 消耗</th></tr><tr><td>Chat Mode</td><td>快速问答、简单翻译、闲聊</td><td>极低（~2-5 credits）</td></tr><tr><td>Agent Mode</td><td>需要搜索、写代码、操作文件的复杂任务</td><td>较高（50-500+ credits）</td></tr></table>
+<p>默认是 Agent Mode。如果你只是想聊两句，切到 Chat Mode 省 credits。</p>
+<h3>第一个任务：竞品分析</h3>
+<p>来试一个典型任务——让 Manus 做一份竞品分析报告：</p>
+<pre>帮我分析 3 个澳洲在线教育平台（JR Academy, 匠人学院竞品）：
+1. 搜索 Codecademy、Udemy、Coursera 的澳洲业务
+2. 对比课程类型、价格、目标用户
+3. 生成一个 Markdown 格式的对比表格
+4. 给出 3 条差异化建议</pre>
+<p>发送后你会看到：</p>
+<ol><li><strong>规划阶段</strong>：Manus 列出执行步骤（"我会先搜索每个平台的信息..."）</li><li><strong>执行阶段</strong>：Cloud Browser 开始打开网页，你能实时看到它在浏览哪些页面</li><li><strong>整理阶段</strong>：回到终端处理数据、生成文件</li><li><strong>交付阶段</strong>：左侧对话面板出现最终报告 + 可下载文件</li></ol>
+<p>整个过程 3-5 分钟，消耗约 80-150 credits。</p>
+<p>竞品分析跑通后，想弄明白 Agent 为什么这样拆步骤，<a href="https://jracademy.ai/wiki/ai-agent-guide">AI Agent 工程手册</a>里有更系统的讲解。</p>
+<h3>理解 Credits 系统</h3>
+<p>Manus 的计费单位是 credits，不同操作消耗不同：</p>
+<pre># Credits 消耗参考（近似值）
+credit_cost = {
+    "简单问答 (Chat Mode)":     "2-5 credits",
+    "单次网页搜索":              "10-15 credits",
+    "内容生成 + 调研":           "50-100 credits",
+    "全栈应用构建":              "200-500 credits",
+    "大规模数据分析":            "500-900 credits",
+}
+
+# Free 方案：每天刷新 300 credits
+# 够用来做 2-3 个中等复杂度任务
+# 或 1 个重度任务（如完整 App 开发）</pre>
+<p>省 credits 的关键：<strong>把需求说清楚</strong>。模糊的指令会让 Agent 多次试错，白白烧 credits。</p>
+<h3>任务结果怎么拿</h3>
+<p>任务完成后，Manus 会在对话面板里给你结果。如果有文件产出（PDF、代码、Excel 等）：</p>
+<ol><li>直接在对话里点击下载</li><li>或者在文件面板查看所有产出物</li><li>代码类产出可以一键部署（Manus 支持直接部署到公网）</li></ol>
+<p>一个 pro tip：如果任务做到一半方向不对，随时在对话框里打断并重新指示。Manus 会根据新指令调整，不用重新开始。</p>
+<h3>常见新手坑</h3>
+<table><tr><th>问题</th><th>解决</th></tr><tr><td>Agent 卡在加载页面</td><td>遇到 CAPTCHA 或登录墙了，换个数据源或手动提供信息</td></tr><tr><td>Credits 一下子烧完</td><td>任务描述太模糊，Agent 在试错。写清楚每一步预期</td></tr><tr><td>结果不够深入</td><td>要求"至少分析 5 个来源"或"每个要点附带数据佐证"</td></tr><tr><td>服务器繁忙</td><td>高峰时段常见，换个时间或升级付费方案</td></tr></table>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/blog" target="_blank" rel="noopener">📰 跟上行业节奏：匠人每天 5 条经过核源的 AI 日报，每周一份大事盘点 <span>→</span></a></section>
+
+<section class="ch" id="ch3">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 03</div>
+        <h2>🧩 核心功能深度拆解：Browser、Code、Design View</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+<h3>Cloud Browser：自主浏览网页</h3>
+<p>Manus 最强的能力是 Cloud Browser——一个运行在云端的真实浏览器，Agent 可以像人一样操作它：</p>
+
+<p>它能做的事：</p>
+<ul><li>打开任意 URL、在搜索引擎搜索</li><li>点击按钮、填写表单、选择下拉菜单</li><li>滚动页面、截图、提取文本</li><li>在多个 Tab 之间切换</li><li>处理 JavaScript 动态渲染的页面（SPA 也能抓）</li></ul>
+<pre># 利用 Cloud Browser 的典型任务
+tasks_using_browser = [
+    "去 LinkedIn 搜索某公司的员工信息",
+    "打开 Google Trends 查询关键词趋势",
+    "从政府网站下载公开数据集",
+    "在电商网站比价（Amazon vs eBay）",
+    "截取竞品网站的设计截图做分析",
+]</pre>
+<p>Cloud Browser 的局限：遇到 CAPTCHA、双因素登录、或强反爬网站时会卡住。这时 Manus 通常会告诉你它无法访问，然后尝试换一个来源。</p>
+<h3>Code Sandbox：全栈开发环境</h3>
+<p>Manus 内置了一个完整的开发环境，支持：</p>
+<ul><li><strong>Python</strong>：数据分析（pandas, matplotlib）、爬虫（requests, BeautifulSoup）、机器学习</li><li><strong>Node.js / JavaScript</strong>：前端应用（React, Vue）、后端 API（Express, Fastify）</li><li><strong>终端命令</strong>：安装包、操作文件、运行脚本</li><li><strong>数据库</strong>：可以起 SQLite，复杂场景连外部数据库</li></ul>
+<p>一个实际案例——让 Manus 做数据分析：</p>
+<pre>分析这份 CSV 文件（上传附件）：
+1. 清洗数据（去除空行、统一日期格式）
+2. 按月份聚合销售额
+3. 画一张折线图 + 柱状图组合
+4. 找出增长最快的 3 个产品类别
+5. 生成 PDF 报告</pre>
+<p>Manus 会在 Code Sandbox 里：</p>
+<pre>import pandas as pd
+import matplotlib.pyplot as plt
+
+# Agent 实际运行的代码（你能在终端面板里看到）
+df = pd.read_csv('sales_data.csv')
+df['date'] = pd.to_datetime(df['date'])
+monthly = df.groupby(df['date'].dt.to_period('M'))['revenue'].sum()
+
+fig, ax1 = plt.subplots(figsize=(12, 6))
+ax1.bar(monthly.index.astype(str), monthly.values, alpha=0.3)
+ax1.plot(monthly.index.astype(str), monthly.values, 'r-o')
+plt.savefig('monthly_revenue.png', dpi=150, bbox_inches='tight')</pre>
+<p>所有中间文件和最终产出都能下载。</p>
+<p>浏览器、代码沙箱这些能力在 Agent 里怎么组合起来，<a href="https://jracademy.ai/wiki/ai-agent-guide">AI Agent 工程手册</a>能帮你建立整体概念。</p>
+<h3>Design View：可视化设计</h3>
+<p>2025 年底 Manus 推出 Design View——一个类似 Figma 的可视化界面，Agent 可以在里面直接设计 UI：</p>
+<figure class="figure"><img src="yt-hxNJBw_bNag.jpg" alt="Manus Design View" /><div class="figcap">Manus Design View</div></figure>
+<p>适合这类任务：</p>
+<ul><li>"设计一个 Landing Page"——Agent 会在 Design View 里排版、选色、放组件</li><li>"做 5 张社交媒体海报"——自动生成多尺寸图片</li><li>"把这个 wireframe 变成高保真设计"——上传草图，Agent 补全细节</li></ul>
+<p>Design View 的产出可以直接导出为 HTML/CSS 代码或 PNG 图片。</p>
+<h3>Wide Research：并行深度调研</h3>
+<p>对于大规模调研任务，Manus 有 Wide Research 模式——同时派出多个 AI sub-agent 并行搜索：</p>
+<pre>场景：调研 200 个潜在客户的联系方式
+
+传统模式（单线程）：
+  搜索公司 A → 搜索公司 B → ... → 搜索公司 N
+  预计时间：3-4 小时
+
+Wide Research 模式（并行）：
+  ┌→ Sub-agent 1: 搜索公司 1-20
+  ├→ Sub-agent 2: 搜索公司 21-40
+  ├→ Sub-agent 3: 搜索公司 41-60
+  └→ ...
+  预计时间：15-30 分钟</pre>
+<p>触发方式：任务里涉及大量重复性搜索时，Manus 会自动切换到 Wide Research 模式。也可以在 prompt 里明确说"请使用并行搜索"。</p>
+<h3>Projects：知识库 + 自定义指令</h3>
+<p>Manus 的 Projects 功能让你为特定场景创建持久化配置：</p>
+<pre># Project 结构示例
+my_project:
+  master_instruction: |
+    你是 JR Academy 的内容运营助手。
+    品牌调性：专业但不死板，面向华人留学生。
+    输出语言：中文为主，技术名词保留英文。
+  knowledge_base:
+    - brand_guidelines.pdf
+    - product_catalog.xlsx
+    - tone_of_voice_examples.md
+  agent_skills:
+    - competitive_analysis
+    - content_generation</pre>
+<p>设置好 Project 后，每次新对话自动加载这些上下文——不用每次重复描述你是谁、要什么风格。</p>
+<h3>定时任务（Scheduled Tasks）</h3>
+<p>Manus 支持设置定时任务，让 Agent 按计划自动执行：</p>
+<ul><li>每天早上抓取行业新闻 → 整理成日报</li><li>每周一分析竞品网站变更</li><li>每月生成销售数据可视化报告</li></ul>
+<p>Free 方案限 2 个定时任务，付费方案不限。</p>
+<h3>一键部署</h3>
+<p>写完代码，Manus 可以直接部署为公开可访问的网站：</p>
+<pre>帮我做一个简单的 TODO App：
+- React + Tailwind CSS
+- 支持添加、删除、标记完成
+- 部署到公网让我能访问</pre>
+<p>Manus 写完代码后会给你一个公开 URL，直接可以分享。适合快速原型验证，但不建议用于生产环境（没有自定义域名、数据持久化等）。</p>
+    <div class="sales-card-lead">前三章把 Manus 的底层逻辑和核心能力摸清楚了。接下来是真正让输出质量翻倍的部分——怎么写 Prompt、怎么建长期记忆、怎么把重复工作流变成一键命令。</div>
+    <div class="sales-card"><img src="assets/contact/sales-cards/amelia.jpg" alt="Amelia · 匠人学院 IT 顾问" /></div>
+  </div>
+</section>
+
+<section class="ch" id="ch4">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 04</div>
+        <h2>⚡ 高级技巧：让 Manus 输出质量翻倍</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+<h3>Prompt 写法决定一切</h3>
+<p>Manus 和普通 ChatGPT 最大的区别是：它真的会按你的指令去执行。指令越精确，结果越好；指令越模糊，credits 越浪费。</p>
+<figure class="figure"><img src="yt-3mdNmNLcWYQ.jpg" alt="Manus 实战全功能演示" /><div class="figcap">Manus 实战全功能演示</div></figure>
+<h4>五段式 Prompt 结构</h4>
+<p>给 Manus 写复杂任务时，用这个结构：</p>
+<pre>## 角色
+你是一个 [具体角色]，擅长 [具体能力]
+
+## 背景
+- 当前情况：[context]
+- 已有信息：[已知条件]
+
+## 任务步骤
+1. 第一步：[具体操作 + 预期产出]
+2. 第二步：[具体操作 + 预期产出]
+3. ...
+
+## 输出要求
+- 格式：[Markdown / PDF / Excel / 代码]
+- 语言：[中文 / 英文]
+- 字数/规模：[具体数字]
+
+## 约束条件
+- 不要 [明确排除项]
+- 必须 [质量底线]</pre>
+<h4>好 vs 坏 prompt 对比</h4>
+<pre>❌ 坏：帮我做个竞品分析
+   → Agent 不知道分析哪些竞品、从哪些维度、要什么格式
+   → 消耗 200+ credits，结果可能不是你要的
+
+✅ 好：分析 Notion、Obsidian、Logseq 三个笔记工具：
+   1. 分别搜索官网查定价（个人版 vs 团队版）
+   2. 从 G2.com 和 Reddit 收集用户评价（各 3-5 条）
+   3. 对比：离线支持、API 开放性、中文体验、社区活跃度
+   4. 输出 Markdown 表格 + 500 字总结推荐
+   → 方向明确，Agent 直奔主题，~100 credits 搞定</pre>
+<h3>Projects：建立长期记忆</h3>
+<p>每次新对话 Manus 都会"失忆"。Projects 解决这个问题——为特定场景创建持久化的上下文：</p>
+<pre># 创建 Project 的步骤：
+# 1. 左侧菜单 → Projects → New Project
+# 2. 设置 Master Instruction（自动加载到每次对话）
+# 3. 上传 Knowledge Base 文件
+# 4. 保存
+
+# Master Instruction 示例：
+master_instruction: |
+  你为 JR Academy（匠人学院）工作，是技术内容运营。
+  
+  品牌规范：
+  - 语言：中文为主，技术名词保留英文原文
+  - 调性：专业但亲切，面向澳洲华人 IT 学员
+  - 禁用：AI 味浓的词（赋能、深入浅出、全方位）
+  
+  输出规范：
+  - 文章 1500-3000 字
+  - 必须有代码示例
+  - 必须有对比表格</pre>
+<p>上传到 Knowledge Base 的文件（品牌手册、产品文档、设计规范）会被每次对话自动引用，不用重复上传。</p>
+<h3>Agent Skills：把工作流变成一键命令</h3>
+<p>做完一次任务后，如果这个流程以后还会用，把它存成 Skill：</p>
+<pre># 在对话里对 Manus 说：
+"把刚才的工作流保存为 Skill，名字叫 weekly-competitor-report"
+
+# Manus 会生成一个 SKILL.md 文件，包含：
+# - 触发条件
+# - 执行步骤
+# - 需要的输入参数
+# - 预期输出格式
+
+# 以后直接用：
+/weekly-competitor-report Notion,Obsidian,Logseq</pre>
+<p>实用 Skill 示例：</p>
+<table><tr><th>Skill 名</th><th>功能</th><th>触发方式</th></tr><tr><td><code>daily-news-digest</code></td><td>搜索行业新闻 → 整理成摘要</td><td><code>/daily-news-digest AI教育</code></td></tr><tr><td><code>code-review</code></td><td>分析 GitHub PR → 生成评审意见</td><td><code>/code-review [PR URL]</code></td></tr><tr><td><code>market-sizing</code></td><td>TAM/SAM/SOM 市场规模估算</td><td><code>/market-sizing 在线编程教育 澳洲</code></td></tr><tr><td><code>landing-page</code></td><td>生成 Landing Page + 部署</td><td><code>/landing-page 产品描述</code></td></tr></table>
+<p>Skill 把流程固化下来，想知道这类 Agent 工作流背后是怎么设计的，可以看<a href="https://jracademy.ai/wiki/ai-agent-guide">AI Agent 工程手册</a>。</p>
+<h3>Wide Research：100 个 Agent 并行干活</h3>
+<p>普通 Agent 是单线程——搜索 A、再搜 B、再搜 C。Wide Research 模式同时派出一群 sub-agent：</p>
+<pre># Wide Research 适用场景
+wide_research_cases = {
+    "大规模人才搜索": "同时搜 200 个候选人的 LinkedIn",
+    "批量竞品监控": "并行抓取 50 个竞品网站的定价变动",
+    "市场调研": "同时研究 30 个城市的房产数据",
+    "学术文献": "并行阅读 100 篇论文摘要并分类",
+}
+
+# 触发方式：在 prompt 里明确说
+# "请使用 Wide Research 模式，并行搜索以下 N 个目标..."
+# 或者任务自然涉及 10+ 个独立搜索目标时自动触发</pre>
+<p>Wide Research 的关键优势：每个 sub-agent 有独立的 context window。传统 AI 搜索 10 个东西后，前面的信息开始模糊；Wide Research 的每个子代理只负责 1-2 个目标，信息不会丢。</p>
+<h3>实战案例：从零部署一个 SaaS</h3>
+<p>让我们看一个开发者常见场景——用 Manus 做一个完整的 SaaS 原型：</p>
+<pre>帮我做一个「AI 面试模拟器」Web App：
+
+功能需求：
+1. 用户输入目标职位（如"Junior Frontend Developer"）
+2. AI 生成 5 个面试问题
+3. 用户输入答案，AI 给出评分和改进建议
+4. 历史记录页面
+
+技术要求：
+- React + Tailwind CSS 前端
+- Node.js + Express 后端
+- SQLite 数据库
+- 调用 Claude API 生成面试题和评分
+
+部署要求：
+- 部署到公网，给我访问链接
+- 代码可导出</pre>
+<p>Manus 的执行过程（约 15-20 分钟）：</p>
+<ol><li>规划架构（前后端分离、API 设计）</li><li>在 Code Sandbox 里创建项目结构</li><li>写前端页面（React 组件、路由、样式）</li><li>写后端 API（Express routes、数据库 schema）</li><li>集成 AI 接口</li><li>本地测试通过</li><li>一键部署、返回公开 URL</li></ol>
+<h3>省 Credits 的实战技巧</h3>
+<pre>tips_save_credits = [
+    "Chat Mode 做前期沟通，确认方向后再切 Agent Mode",
+    "上传参考文件而不是让 Agent 去搜索（搜索消耗高）",
+    "一次说清所有要求，避免'再加一个...再改一下...'",
+    "复杂任务拆成 2-3 个小任务分别执行（单次过长容易超时重试）",
+    "用 Projects + Skills 避免重复描述背景信息",
+    "评分完成的任务（4-5 星）——高评分有概率触发 credit 返还",
+]</pre>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>📚 27 本 AI 工具实战手册，免费</h4>
+    <p>Cursor、Claude Code、Dify、n8n、CrewAI…每个工具一本中文实战手册，5-10 章带代码，不用注册不要钱。本书提到的工具基本都有对应深读。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/wiki" target="_blank" rel="noopener">去翻手册 →</a>
+</aside>
+
+<section class="ch" id="ch5">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 05</div>
+        <h2>❓ 常见问题、定价与选型建议</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-coffee-pointing.png" alt="" />
+    </div>
+<h3>定价全景</h3>
+<p>Manus 用 credit 制计费，2026 年最新方案：</p>
+
+<table><tr><th>方案</th><th>月费</th><th>Credits</th><th>并发任务</th><th>定时任务</th><th>适合谁</th></tr><tr><td>Free</td><td>$0</td><td>300/天刷新</td><td>1</td><td>2</td><td>体验、轻度使用</td></tr><tr><td>Pro 基础</td><td>$20/月</td><td>4,000/月 + 300/天</td><td>3</td><td>不限</td><td>个人开发者</td></tr><tr><td>Pro 进阶</td><td>$40/月</td><td>8,000/月 + 300/天</td><td>5</td><td>不限</td><td>重度用户</td></tr><tr><td>Extended</td><td>$200/月</td><td>40,000/月 + 300/天</td><td>10</td><td>不限</td><td>团队/企业</td></tr><tr><td>Team</td><td>$39/座/月</td><td>按座位</td><td>共享</td><td>不限</td><td>5人+ 团队</td></tr></table>
+<p>年付打 83 折。月度 credits 不滚存，额外购买的 credits 在订阅有效期内保留。</p>
+<h4>到底够不够用？</h4>
+<pre># Free 方案（300 credits/天）能做什么
+daily_budget = {
+    "Chat 问答 5 次":           75,   # 15 × 5
+    "轻量调研 1 次":            100,
+    "简单代码生成 1 次":         80,
+    "剩余":                     45,
+}
+# 结论：每天能做 1-2 个小任务，体验功能够了
+# 做完整 App 或大规模调研 → 必须付费
+
+# Pro 基础（4000 + 300×30 = 13,000 credits/月）
+monthly_budget = {
+    "日常调研 (100/次 × 20天)":    2000,
+    "代码项目 (300/次 × 10次)":    3000,
+    "大型任务 (800/次 × 5次)":     4000,
+    "Chat 日常 (50/天 × 30天)":    1500,
+    "缓冲":                        2500,
+}
+# 结论：大多数个人开发者够用</pre>
+<h3>常见问题</h3>
+<h4>Manus 和 ChatGPT Deep Research 有什么区别？</h4>
+<p>两者都能做调研，但方式完全不同：</p>
+<ul><li><strong>ChatGPT Deep Research</strong>：在后台搜索后给你一份文字报告，你看不到过程</li><li><strong>Manus Agent Mode</strong>：你能实时看到它打开了哪些网页、读了什么内容、怎么整理的</li></ul>
+<p>Manus 的优势是透明度 + 产出格式丰富（不只是文字，还有 Excel、PPT、网站）。ChatGPT 的优势是更快、集成在 ChatGPT 生态里。</p>
+<h4>Credits 用完了任务做到一半怎么办？</h4>
+<p>任务会中断，已完成的部分可以下载。不会额外扣费。建议：大型任务前先在 Chat Mode 确认 Manus 的执行计划，估算是否够 credits。</p>
+<h4>能不能用自己的 API Key？</h4>
+<p>不能。Manus 的定价已经包含了底层模型（Claude 3.5 Sonnet、Qwen 等）的调用费用。你不需要也不能替换模型。</p>
+<h4>数据安全问题</h4>
+<p>这是绕不开的话题。Manus 由蝴蝶效应（中国团队）创建，后迁至新加坡：</p>
+<pre>安全事实清单：
+✅ 服务器在海外（新加坡/美国）
+✅ 每次任务用隔离的 Firecracker microVM
+✅ 任务完成后 VM 销毁
+⚠️ 公司核心技术来自中国团队
+⚠️ 2026 年 Meta 收购案被中国以国安理由否决
+⚠️ 数据跨境合规仍有争议</pre>
+<p>实操建议：</p>
+<ul><li>不要上传公司核心代码或客户隐私数据</li><li>调研类任务（搜索公开信息）无顾虑</li><li>敏感项目用 Cursor / Claude Code（代码在本地）</li><li>商业合同、财务数据等不要给 Manus 处理</li></ul>
+<h4>服务器经常"busy"打不开？</h4>
+<p>真实问题。高峰时段（北美和亚洲白天重叠时间）服务器负载高，可能排队。应对：</p>
+<ol><li>避开高峰（UTC 0:00-6:00 相对空闲）</li><li>升级付费方案（优先队列）</li><li>非紧急任务用定时功能错峰执行</li></ol>
+<h4>Agent 做出来的 App 能上生产吗？</h4>
+<p><strong>不建议</strong>。Manus 适合做原型验证，但生产级应用需要：</p>
+<ul><li>自定义域名 → Manus 部署的是临时域名</li><li>数据持久化 → Manus 的数据库随 VM 销毁</li><li>安全审计 → Agent 生成的代码未经 security review</li><li>监控 / 日志 → 没有</li></ul>
+<p>正确用法：Manus 生成原型 → 验证想法 → 导出代码 → 在正式环境（Vercel / AWS / 自有服务器）重新部署。</p>
+<h3>和竞品怎么选</h3>
+<h4>我是开发者，应该用 Manus 还是 Cursor？</h4>
+<pre>判断流程：
+├─ 你有现成代码库要改？ → Cursor / Claude Code
+├─ 你从零开始做新项目？
+│  ├─ 纯 Web App → Lovable / Bolt.new（模板多、部署快）
+│  └─ 涉及调研 + 代码 + 文档 → Manus
+├─ 你主要做调研和分析？ → Manus
+└─ 你只是想快速问问题？ → ChatGPT / Claude</pre>
+<h4>Manus vs Devin（都是自主 Agent）？</h4>
+<table><tr><th>维度</th><th>Manus</th><th>Devin</th></tr><tr><td>价格</td><td>$20-200/月</td><td>$500/月（Core）</td></tr><tr><td>定位</td><td>通用 Agent（调研 + 代码 + 内容）</td><td>专注写代码</td></tr><tr><td>代码质量</td><td>原型级</td><td>接近生产级</td></tr><tr><td>非代码任务</td><td>强（调研、PPT、数据分析）</td><td>弱</td></tr><tr><td>适合谁</td><td>全栈 / PM / 运营</td><td>后端工程师</td></tr></table>
+<p>简单说：Manus 是"啥都能干一点的多面手"，Devin 是"只写代码但写得更专业"。</p>
+<h3>Manus 适合你吗？决策清单</h3>
+<pre># 适合用 Manus 的信号
+should_use_manus = [
+    "工作涉及大量'搜索 → 整理 → 输出'的循环",
+    "经常需要做竞品分析、市场调研",
+    "想快速验证产品 idea（不关心代码质量）",
+    "需要批量处理数据（CSV → 可视化 → 报告）",
+    "团队里没有开发者但需要简单工具",
+]
+
+# 不适合用 Manus 的信号
+should_not_use_manus = [
+    "你的核心工作是在已有代码库上开发 → 用 Cursor",
+    "你需要生产级代码质量 → 用 Claude Code / Devin",
+    "你处理的数据高度敏感 → 本地方案更安全",
+    "你预算紧张且任务量大 → credit 制不划算",
+    "你需要实时交互（如 pair programming）→ 用 IDE",
+]</pre>
+<h3>学习资源</h3>
+<table><tr><th>资源</th><th>链接</th><th>说明</th></tr><tr><td>官方文档</td><td>manus.im/docs</td><td>功能说明、API 参考</td></tr><tr><td>官方博客</td><td>manus.im/blog</td><td>更新日志、使用技巧</td></tr><tr><td>YouTube 教程</td><td>搜 "Manus AI tutorial 2026"</td><td>社区实战视频</td></tr><tr><td>Reddit 社区</td><td>r/ManusAI</td><td>用户交流、问题求助</td></tr><tr><td>Skill 市场</td><td>manus.im/features/agent-skills</td><td>别人做好的工作流</td></tr></table>
+<p>最后一条建议：先用 Free 方案跑 3-5 个你的真实工作场景，看看 Manus 的产出质量是否达到你的标准。满意了再考虑付费——别被营销视频里的完美 demo 忽悠了，实际体验因任务复杂度差异很大。</p>
+<p>试完 Free 方案，想自己判断一个 Agent 靠不靠谱，<a href="https://jracademy.ai/wiki/ai-agent-guide">AI Agent 工程手册</a>能给你打下判断的基础。</p>
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+      <div><div class="t">💬 想把 Manus 接进自己的工作流？扫码进群问</div><div class="d">群里每周分享 AI Agent 实操经验，附真实任务案例和 credits 省钱技巧。</div></div>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🎬 还没准备好 cohort？先上入门自学课</h4>
+    <p>AI Engineer 入门（RAG 方向）：4 周 52 小时视频 + 25 个浏览器内 Lab + AI Tutor 即时答疑，自己掌握节奏，是 Bootcamp 的官方前置课。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/program-course/ai-engineer-rag" target="_blank" rel="noopener">看课程介绍 →</a>
+</aside>
+
+<section class="ch" id="ch6">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 06</div>
+        <h2>🏗️ Manus 2.0 新架构：Cascade、Cloud Computer 与 Automations</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+<p>2026 年 9 月 28 日，Manus 发布了自成立以来最大的架构升级 Manus 2.0。核心变化不是界面改版，而是底层 agent 运行方式的重构——从"单次任务执行"演进为"长期运行、事件驱动的自主 agent 平台"。</p>
+<h3>Cascade：新 Agent 核心</h3>
+<p>Manus 2.0 的引擎叫 <strong>Cascade</strong>，是一个三层解耦架构：</p>
+<pre>┌─────────────────────────────────────────┐
+│          Coordination Layer             │  ← Cascade harness
+│   (任务调度 / context 管理 / 重试逻辑)    │
+├─────────────────────────────────────────┤
+│           Execution Layer               │  ← 浏览器 / 代码 / 文件 / API
+│   (按需加载工具，不用的工具不占 context)   │
+├─────────────────────────────────────────┤
+│         Collaboration Layer             │  ← 2.0 新增
+│   (多 agent 共享 context + 任务交接)      │
+└─────────────────────────────────────────┘</pre>
+<p>和旧架构相比，Cascade 最大的变化是<strong>执行层按需加载</strong>——任务开始时只加载必要的工具，遇到需要浏览网页了再加载 Browser，需要写代码了再加载 Code Sandbox。按 Manus 官方的测试数据：</p>
+<table><tr><th>指标</th><th>Manus 1.x</th><th>Manus 2.0 (Cascade)</th></tr><tr><td>Token 消耗</td><td>基准</td><td>-23.2%</td></tr><tr><td>完成时间</td><td>基准</td><td>-28.2%</td></tr><tr><td>成本</td><td>基准</td><td>-32%</td></tr></table>
+<p>对用户的直接影响：<strong>同样的 credits，Manus 2.0 能跑的任务量比以前多约 1/3</strong>。</p>
+<p>Cascade 还引入了<strong>多 agent 协作层</strong>：复杂任务可以拆给多个命名 agent，每个 agent 只负责自己的阶段，通过定义好的 handoff schema 传递上下文。你在界面里能看到当前是哪个 sub-agent 在跑、它产出了什么、下一步交给谁。</p>
+<p>三层架构、多 agent 交接这些词，在<a href="https://jracademy.ai/wiki/ai-agent-guide">AI Agent 工程手册</a>里有更系统的梳理，读完再回头看更新会顺很多。</p>
+<h3>Cloud Computer：长期运行的云端机器</h3>
+<p>Manus 1.x 的沙箱是"用完即销毁"的——关掉浏览器，任务状态就消失了。<strong>Cloud Computer</strong> 改变了这个限制：</p>
+<pre>传统沙箱（Manus 1.x）：
+  你发任务 → Agent 跑 → 你关 Tab → 状态清空
+
+Cloud Computer（Manus 2.0）：
+  你发任务 → Agent 跑 → 你关 Tab → 任务继续在云端跑
+                                   → 完成后通知你
+                                   → 下次打开 Tab 状态还在</pre>
+<p>Cloud Computer 的典型使用场景：</p>
+<pre># 场景一：长时间数据处理
+# 让 Manus 爬取 10,000 个页面并清洗数据
+# 传统方式：你要开着浏览器等 2-3 小时
+# Cloud Computer：发任务、关 Tab、几小时后收通知
+
+# 场景二：24/7 自动化服务
+# "每隔 1 小时检查竞品网站的定价变动"
+# → 不依赖你的本地电脑，服务器持续跑
+
+# 场景三：多人协作
+# 一个 Cloud Computer 运行一个共享工作流
+# 团队成员都能访问同一个运行状态</pre>
+<p>Cloud Computer 目前在 Pro 及以上套餐可用，按使用时长计费（官网有最新价格，credits 以外额外付费）。</p>
+<h3>Automations：事件触发 Agent 任务</h3>
+<p>Manus 2.0 把"定时任务"升级成了"<strong>事件驱动的 Automations</strong>"。区别在于：</p>
+<pre>旧版 Scheduled Tasks：
+  每天 9:00 → 执行任务 A
+
+Automations（2.0）：
+  新邮件到达 Gmail → 执行任务 B
+  Slack 频道收到消息 → 执行任务 C
+  Notion 文档更新 → 执行任务 D
+  广告 ROI 下跌超 20% → 执行任务 E
+  日历事件开始前 1 小时 → 执行任务 F</pre>
+<p>设置 Automation 的流程（界面操作）：</p>
+<pre>1. 进入 Manus 设置 → Automations → New Automation
+2. 选择触发器（Trigger）：
+   - Schedule（时间）：每天 / 每周 / Cron 表达式
+   - Event（事件）：连接 Gmail / Slack / Notion 等
+3. 定义任务（Action）：你平时怎么写 prompt，这里就怎么写
+4. 保存 → Manus 在后台监听触发器</pre>
+<p><strong>实战：当有新 GitHub PR 创建时自动生成代码审查报告</strong></p>
+<pre>Trigger：GitHub webhook → PR opened
+Action：
+  你是资深代码审查工程师。
+  
+  对这个 PR 做以下分析：
+  1. 读取 PR 的 diff（从 {pr_url} 获取）
+  2. 检查：命名规范、安全漏洞、边界条件、测试覆盖
+  3. 生成 Markdown 格式的审查意见
+  4. 把结果发到 #{channel} Slack 频道
+
+Output：直接 POST 到 Slack</pre>
+<p>Pro 套餐支持 20 个并发任务 + 20 个 Scheduled Tasks，足够大多数团队使用。</p>
+<h3>Manus Studio：桌面端 + 本地文件访问</h3>
+<p>Manus 2.0 的桌面 App 更名为 <strong>Manus Studio</strong>，支持 macOS（Apple Silicon）和 Windows 11。</p>
+<p>最重要的新能力是 <strong>My Computer</strong>——让 Manus 访问你本地指定文件夹：</p>
+<pre># 配置步骤（桌面 App）：
+# Settings → My Computer → 选择授权文件夹
+
+# 授权后，Manus 可以：
+# - 读取本地 .pdf / .xlsx / .docx / 代码文件
+# - 把任务产出直接写入本地目录
+# - 运行你本地安装的命令行工具
+
+# 实例 prompt：
+"分析我桌面 Reports 文件夹里上个月的所有销售 CSV，
+ 生成趋势分析报告，直接保存到同一目录。"</pre>
+<p>Manus Studio 还包含：</p>
+<ul><li><strong>Video Editor 模式</strong>：从自然语言描述生成和编辑视频</li><li><strong>Game Dev 模式</strong>：用对话方式开发 Web 小游戏（底层跑 Godot 引擎）</li><li><strong>Remote Control</strong>：手机 App 监控和管理桌面端正在跑的任务</li></ul>
+<h3>Manus Flex：带自己的 API Key</h3>
+<p><strong>Manus Flex</strong>（2026 年 9 月 Beta 上线）解决了一个常见痛点：公司已经有 Anthropic / OpenAI / Google 的企业 API 合约，不想再单独为 Manus 付模型费。</p>
+<pre># Manus Flex 支持的模型提供商（Beta）
+providers:
+  - Anthropic (Claude 系列)
+  - OpenAI (GPT 系列)
+  - Google AI Studio (Gemini 系列)
+
+# 费用分配：
+# - 模型推理：走你自己的 API Key，由对应服务商计费
+# - 其他功能（图像生成、视频、Cloud Computer、Web 托管）：
+#   仍然消耗 Manus credits</pre>
+<p>适合谁：</p>
+<ul><li>已有企业 AI 预算和合约的公司</li><li>需要用特定模型版本（比如只能用 Claude 合规版本）</li><li>想对模型费用做更精细的核算</li></ul>
+<p>Manus Flex 目前还是 Beta，部分高级功能（如 Wide Research 的部分模式）还在适配中。</p>
+<h3>升级小结</h3>
+<table><tr><th>功能</th><th>2.0 之前</th><th>Manus 2.0</th></tr><tr><td>Agent 效率</td><td>基准</td><td>更快 28%、更省 32%</td></tr><tr><td>任务持续性</td><td>关 Tab 就停</td><td>Cloud Computer 持续跑</td></tr><tr><td>触发方式</td><td>仅定时</td><td>定时 + 事件驱动</td></tr><tr><td>本地文件</td><td>仅上传</td><td>My Computer 双向读写</td></tr><tr><td>模型选择</td><td>Manus 内置</td><td>可插自有 API Key</td></tr></table>
+<p>如果你已经用 Manus 一段时间，最值得马上试的升级是 <strong>Automations 事件触发</strong>——把你现在手动触发的重复工作流，改成"事件发生 → 自动跑"，这才是 Manus 2.0 对效率提升最大的一块。</p>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🧪 10 分钟测出你的 AI Engineer 缺口</h4>
+    <p>官网的 77 项能力自测（五大支柱逐项点选），已有 2,300+ 人做过。测完直接看出你该补哪根柱子，免费不用注册。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/learn/ai-engineer" target="_blank" rel="noopener">去做测试 →</a>
+</aside>
+
+<section class="ch" id="ch7">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 07</div>
+        <h2>🔌 外部集成实战：MCP Connectors、Zapier 与 API 对接</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-pen-book.png" alt="" />
+    </div>
+<p>Manus 自带的浏览和代码能力已经很强，但真正让它融入团队工作流的是<strong>外部集成</strong>——让 Manus 直接读写你们已经在用的工具，而不是靠复制粘贴传递信息。</p>
+<h3>什么是 MCP Connectors</h3>
+<p>MCP（Model Context Protocol）是 Anthropic 推动的开放标准，定义了 AI Agent 如何安全地连接外部工具和数据。Manus 在此基础上提供了两类连接方式：</p>
+<pre>Manus 集成体系
+├── 预置 MCP Connectors（官方维护）
+│   ├── Gmail / Google Calendar / Google Drive
+│   ├── Notion / Slack / GitHub
+│   ├── HubSpot / Stripe / Airtable / Shopify
+│   ├── Canva / Zoom / Similarweb / Supabase
+│   └── Hugging Face / Meta Ads / Instagram / ...
+├── 自定义 MCP Server（你自己搭）
+│   └── 适合内部系统、私有 API
+└── Zapier（通过 Zapier 连接其他 5000+ 应用）</pre>
+<p>预置 Connectors 全部走 OAuth 2.0——Manus 不存你的密码，每个应用的权限你自己控制。</p>
+<h3>配置 Connector：三步搞定</h3>
+<p>以连接 Notion 为例：</p>
+<pre>步骤 1：选择 Connector
+  Manus 设置 → Integrations → Connectors
+  搜索 "Notion" → 点击 Connect
+
+步骤 2：OAuth 认证
+  跳转到 Notion 授权页
+  选择哪些 Workspace 页面允许 Manus 访问
+  点击 Allow Access
+
+步骤 3：在 Prompt 里提及即可
+  "读取我 Notion 里的 Q4 计划文档，
+   把每个 OKR 的完成进度整理成表格"
+  → Manus 自动识别需要用 Notion connector，调用对应工具</pre>
+<p><strong>关键提示</strong>：不需要在 prompt 里写"请用 Notion connector"，Manus 会根据任务自动判断用哪个集成。</p>
+<h3>常用 Connector 实战场景</h3>
+<h4>Gmail + Google Calendar：会议前自动准备</h4>
+<pre>Trigger（Automation 事件触发）：
+  日历事件开始前 30 分钟
+
+Action：
+  1. 读取这个会议的 Google Calendar 事件详情
+  2. 搜索 Gmail 里最近 2 周与该会议参与者的往来邮件
+  3. 整理背景信息、待确认事项、上次对话结论
+  4. 生成一份简洁的「会议前简报」（Markdown 格式）
+  5. 发到 Slack #meetings 频道
+
+效果：每次开会前，团队频道自动有准备材料，不用手动整理</pre>
+<h4>GitHub + Slack：PR 自动代码审查通知</h4>
+<pre># 工作流示意（通过 Zapier 配置）
+trigger = "GitHub: PR opened"
+action = """
+  你是高级工程师，对这个 PR 做快速审查：
+  PR URL: {pr_html_url}
+  
+  检查项：
+  - 是否有明显的安全漏洞（SQL 注入、XSS、硬编码密钥）
+  - 是否有未处理的边界条件
+  - 命名是否清晰
+  - 是否需要添加测试
+  
+  输出：3-5 条审查意见（每条 1-2 句话），用 Slack 消息格式
+  发到：{slack_channel}
+"""</pre>
+<h4>HubSpot + Gmail：销售跟进自动化</h4>
+<pre>场景：潜在客户在网站填了 Demo 申请表
+
+Automation 触发：HubSpot → 新 Contact 创建
+Action：
+  1. 读取 HubSpot 里这个 Contact 的信息（公司、职位、来源）
+  2. 搜索 Google 了解这家公司背景
+  3. 个性化生成一封跟进邮件（提到对方公司的具体情况）
+  4. 草稿保存到 Gmail（不直接发，让销售 review）
+  5. Slack 通知销售：「新 Demo 申请，邮件草稿已准备好」
+
+优点：每封跟进邮件都有针对性，而不是通用模板</pre>
+<h4>Notion：团队知识库 AI 助手</h4>
+<pre># 把 Notion 整个 Workspace 接入后，可以做的事：
+
+task_examples = [
+    "总结上个月所有会议记录里的待办事项，哪些还没有 Owner",
+    "把这个竞品分析 PDF（上传附件）的关键点整理到 Notion 对应的竞品页面",
+    "根据我们 Notion 里的产品 Roadmap，生成一份给投资人看的产品进展报告",
+    "搜索 Notion 里所有和 '用户增长' 相关的文档，整理成一个索引页面",
+]</pre>
+<h3>Zapier：5000+ 应用的桥梁</h3>
+<p>Manus 官方 Connector 覆盖不到的应用，通过 Zapier 接入：</p>
+<pre>Zapier 能连的常见应用：
+  CRM：Salesforce / Pipedrive / Zoho
+  项目管理：Asana / Jira / Linear / Monday.com
+  电商：WooCommerce / BigCommerce
+  表单：Typeform / Google Forms
+  支付：PayPal / Square
+  ... 以及 5000+ 个应用</pre>
+<p><strong>Zapier + Manus 双向工作方式</strong>：</p>
+<pre>方向一：外部事件 → 触发 Manus 任务
+  Typeform 收到新表单 → Zapier → 创建 Manus 任务 → 生成个性化报告
+
+方向二：Manus 完成后 → 触发下游操作
+  Manus 生成报告 → Zapier → 保存到 Google Drive + 发 Slack 通知 + 更新 CRM</pre>
+<p>Zapier 配置示例（通过 Manus 的 Zapier 集成）：</p>
+<pre># Zap 配置逻辑
+trigger:
+  app: Typeform
+  event: New Entry
+
+action_1:
+  app: Manus
+  event: Create Task
+  task_prompt: |
+    根据以下问卷回答为 {name} 生成个性化学习计划：
+    当前水平：{current_level}
+    目标：{goal}
+    可用时间：{hours_per_week} 小时/周
+
+action_2:
+  app: Gmail
+  event: Send Email
+  to: "{email}"
+  subject: "你的个性化学习计划来了"
+  body: "{manus_output}"</pre>
+<h3>Manus API：编程接入</h3>
+<p>需要把 Manus 嵌入自己的产品或工作流代码里？用 <strong>Manus API</strong>：</p>
+<pre>import requests
+
+MANUS_API_KEY = "your_api_key"  # 从 Manus 设置页面生成
+
+def run_manus_task(prompt: str, context_files: list = None) -&gt; str:
+    """提交任务并等待结果"""
+    headers = {
+        "Authorization": f"Bearer {MANUS_API_KEY}",
+        "Content-Type": "application/json"
+    }
+    
+    # 创建任务
+    response = requests.post(
+        "https://api.manus.im/v1/tasks",
+        headers=headers,
+        json={
+            "prompt": prompt,
+            "files": context_files or [],
+            "mode": "agent"  # 或 "chat" 用于简单问答
+        }
+    )
+    task_id = response.json()["task_id"]
+    
+    # 轮询结果（实际用 webhook 更好）
+    import time
+    while True:
+        status = requests.get(
+            f"https://api.manus.im/v1/tasks/{task_id}",
+            headers=headers
+        ).json()
+        
+        if status["state"] == "completed":
+            return status["output"]["text"]
+        elif status["state"] == "failed":
+            raise Exception(status["error"])
+        
+        time.sleep(5)
+
+# 使用示例
+result = run_manus_task(
+    "分析这份销售数据 CSV，找出增长最快的 3 个城市",
+    context_files=["sales_q4_2026.csv"]
+)
+print(result)</pre>
+<p><strong>实际项目推荐用 Webhook 而不是轮询</strong>：</p>
+<pre># 创建任务时指定 webhook
+requests.post(
+    "https://api.manus.im/v1/tasks",
+    headers=headers,
+    json={
+        "prompt": "...",
+        "webhook_url": "https://your-server.com/manus-callback",
+        "webhook_events": ["task.completed", "task.failed"]
+    }
+)
+
+# 你的 webhook 处理器（Flask 示例）
+@app.route("/manus-callback", methods=["POST"])
+def handle_manus_webhook():
+    data = request.json
+    if data["event"] == "task.completed":
+        output = data["task"]["output"]["text"]
+        # 处理结果：存数据库、发通知、触发下一步...
+    return "OK", 200</pre>
+<h3>自定义 MCP Server：接私有系统</h3>
+<p>有内部数据库或私有 API，官方没有现成 Connector？自己搭 MCP Server：</p>
+<pre># 最简单的自定义 MCP Server（用 mcp Python SDK）
+# pip install mcp
+
+from mcp.server import Server
+from mcp.server.stdio import stdio_server
+from mcp.types import Tool, TextContent
+
+app = Server("my-internal-crm")
+
+@app.list_tools()
+async def list_tools():
+    return [
+        Tool(
+            name="get_customer",
+            description="从内部 CRM 查询客户信息",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "customer_id": {"type": "string"}
+                }
+            }
+        )
+    ]
+
+@app.call_tool()
+async def call_tool(name: str, arguments: dict):
+    if name == "get_customer":
+        # 调用你的内部 API
+        customer = internal_crm_api.get(arguments["customer_id"])
+        return [TextContent(type="text", text=str(customer))]
+
+# 运行后，在 Manus 设置里填入 Server URL 即可
+if __name__ == "__main__":
+    stdio_server(app)</pre>
+<p>想把 MCP 协议本身弄清楚，可以翻<a href="https://jracademy.ai/wiki/ai-agent-guide/section/frameworks/mcp-guide">MCP 协议终极指南</a>，从头系统地看一遍。</p>
+<h3>集成选型指南</h3>
+<table><tr><th>场景</th><th>推荐方式</th></tr><tr><td>连接主流 SaaS（Gmail/Notion/GitHub）</td><td>预置 MCP Connector</td></tr><tr><td>连接小众或垂直 SaaS</td><td>Zapier</td></tr><tr><td>嵌入自己产品的流程</td><td>Manus API</td></tr><tr><td>连接内部系统 / 私有数据库</td><td>自定义 MCP Server</td></tr><tr><td>临时任务，不需要自动化</td><td>直接在 prompt 里粘贴数据</td></tr></table>
+<p><strong>核心原则</strong>：先用预置 Connector 能搞定的就别自己搭，直接连接省去了认证和维护成本；只有官方没覆盖、或者你需要完全控制权限粒度时，才考虑自建。</p>
+<h3>安全注意事项</h3>
+<pre>✅ MCP Connector 权限控制原则：
+   - 只授予 Manus 完成任务的最小权限
+   - 比如 GitHub 只给 read-only 而不是 write
+   - Gmail 只给特定标签而不是全部邮件
+   - 定期在各应用的 OAuth 管理页面 revoke 不再使用的授权
+
+✅ Manus API Key 管理：
+   - 不要把 API Key 写进代码仓库
+   - 用环境变量或密钥管理服务存储
+   - 生产环境和测试环境用不同的 Key
+
+❌ 高风险操作需要人工 review：
+   - Manus 草稿邮件（别让它自动发，让人先看）
+   - 写入生产数据库（先写测试环境）
+   - 社交媒体发帖（先预览）</pre>
+<p>集成接好之后，Manus 才从"你的 AI 助手"变成"团队工作流的一部分"——这是从效率工具到自动化平台的关键跨越。</p>
+    <div class="sales-card-lead">七章读完，Manus 能干什么、怎么用最省、安不安全——该知道的都知道了。下一步是怎么把 AI Agent 用出来的这些经验，变成职场竞争力。</div>
+    <div class="sales-card"><img src="assets/contact/sales-cards/rain.jpg" alt="Rain · 匠人学院求职顾问" /></div>
+  </div>
+</section>
+
+</main>
+
+<section class="page back-cover">
+  <div class="logo"><img src="assets/logo/logo-zh-white.png" alt="匠人学院" /></div>
+  <h2>学会了 Manus，怎么把这变成工作优势？</h2>
+  <p style="max-width: 78%;">这本手册的在线版在 jracademy.ai/wiki/manus-guide，随官网更新。匠人学院还有 20+ 本同款 AI 工具指南（Claude Code、Cursor、Windsurf、Dify、CrewAI、Kiro、Cline、Aider、Bolt.new、v0、Lovable…）和 AI Engineer 方向的项目制课程——想知道 AI Agent 实际项目经验怎么包装、怎么写进简历、怎么让面试官记住你，来聊聊。</p>
+
+  <div class="sales-card" style="width: 88%;"><img src="assets/contact/sales-cards/angela.jpg" alt="Angela · IT Career Consultant · 匠人学院" /></div>
+
+  <div class="contact-bar" style="width: 88%;">
+    <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+    <div class="cb-body">
+      <div class="cb-title">扫码进社群，AI Agent 实操答疑</div>
+      <div class="cb-desc">把这本 PDF 转给还在纠结要不要试 Manus 的同学和同事。</div>
+    </div>
+    <div class="cb-brand"><img src="assets/logo/jr-box.svg" alt="JR" /><span class="cb-url">jracademy.ai</span></div>
+  </div>
+
+  <p class="caption" style="color: rgba(255,255,255,0.5);">© JR Academy · 学 AI 来匠人 · 内容源自 jracademy.ai/wiki《Manus 自主智能体实战指南》· 欢迎转发</p>
+</section>
+
+<script defer src="theme/reader.js"></script>
+<a href="Manus%20%E8%87%AA%E4%B8%BB%20Agent%20%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C%EF%BC%9A%E8%AE%A9%20AI%20%E7%9C%9F%E6%AD%A3%E5%8A%A8%E6%89%8B%E5%B9%B2%E6%B4%BB%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf" download style="position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:8px;background:#0D0F12;color:#fff;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(13,15,18,.35);text-decoration:none;font-family:Inter,'PingFang SC',sans-serif;">⬇️ 下载 PDF 版</a>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "slug": "manus-guide-handbook",
+  "title": "Manus 自主 Agent 实战手册：让 AI 真正动手干活",
+  "subtitle": "通用型自主 AI Agent 完全指南 · Cloud Browser 自主浏览 + Code Sandbox 全栈开发 + Design View 可视化 + Wide Research 并行调研，7 章覆盖注册上手 / 核心能力 / 高级技巧 / 定价选型 / 2.0 新架构 / 外部集成，credits 消耗全透明",
+  "track": "T1",
+  "style": "handbook",
+  "mode": "flow",
+  "status": "draft",
+  "contact": {
+    "qr": "qr-amelia.png",
+    "salesCard": "amelia.jpg"
+  },
+  "sources": [
+    "jr-wiki/src/content/wiki/manus-guide/01-what-is-manus.md",
+    "jr-wiki/src/content/wiki/manus-guide/02-getting-started.md",
+    "jr-wiki/src/content/wiki/manus-guide/03-core-features.md",
+    "jr-wiki/src/content/wiki/manus-guide/04-advanced-tips.md",
+    "jr-wiki/src/content/wiki/manus-guide/05-faq.md",
+    "jr-wiki/src/content/wiki/manus-guide/06-manus-2-new-architecture.md",
+    "jr-wiki/src/content/wiki/manus-guide/07-mcp-connectors-integrations.md"
+  ]
+}
