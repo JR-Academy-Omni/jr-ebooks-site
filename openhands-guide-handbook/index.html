@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base data-ebook-seo href="https://jracademy.ai/ebooks/openhands-guide-handbook/" />
+<meta charset="UTF-8" />
+<title>OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent | JR Academy</title>
+<link rel="stylesheet" href="theme/ebook.css" />
+<link rel="stylesheet" href="theme/flow-a4.css" />
+<!-- ebook-seo:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fffdf7" />
+<meta name="description" content="MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型，7 章覆盖 CodeAct Agent 核心架构、三种部署方式、GitHub Resolver 自动修 Issue、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 成本追踪，从装好到团队落地完整指南" />
+<meta name="author" content="JR Academy AI 教研组" />
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://jracademy.ai/ebooks/openhands-guide-handbook" />
+<meta property="og:type" content="book" />
+<meta property="og:site_name" content="匠人学院·JR Academy" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:title" content="OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent | JR Academy" />
+<meta property="og:description" content="MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型，7 章覆盖 CodeAct Agent 核心架构、三种部署方式、GitHub Resolver 自动修 Issue、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 成本追踪，从装好到团队落地完整指南" />
+<meta property="og:url" content="https://jracademy.ai/ebooks/openhands-guide-handbook" />
+<meta property="og:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent | JR Academy" />
+<meta name="twitter:description" content="MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型，7 章覆盖 CodeAct Agent 核心架构、三种部署方式、GitHub Resolver 自动修 Issue、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 成本追踪，从装好到团队落地完整指南" />
+<meta name="twitter:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jracademy.ai/ebooks/openhands-guide-handbook#webpage","url":"https://jracademy.ai/ebooks/openhands-guide-handbook","name":"OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent | JR Academy","description":"MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型，7 章覆盖 CodeAct Agent 核心架构、三种部署方式、GitHub Resolver 自动修 Issue、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 成本追踪，从装好到团队落地完整指南","inLanguage":"zh-CN","mainEntity":{"@id":"https://jracademy.ai/ebooks/openhands-guide-handbook#book"},"isPartOf":{"@type":"WebSite","name":"匠人学院·JR Academy","url":"https://jracademy.ai"}},{"@type":"Book","@id":"https://jracademy.ai/ebooks/openhands-guide-handbook#book","name":"OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent","abstract":"MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型，7 章覆盖 CodeAct Agent 核心架构、三种部署方式、GitHub Resolver 自动修 Issue、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 成本追踪，从装好到团队落地完整指南","inLanguage":"zh-CN","url":"https://jracademy.ai/ebooks/openhands-guide-handbook","author":{"@type":"Organization","name":"JR Academy AI 教研组"},"publisher":{"@type":"Organization","name":"匠人学院·JR Academy","url":"https://jracademy.ai"},"encoding":{"@type":"MediaObject","contentUrl":"https://jracademy.ai/ebooks/openhands-guide-handbook/OpenHands%20%E4%B8%AD%E6%96%87%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C%EF%BC%9A%E5%85%8D%E8%B4%B9%E5%BC%80%E6%BA%90%E7%9A%84%20AI%20%E8%87%AA%E4%B8%BB%E7%BC%96%E7%A8%8B%20Agent%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf","encodingFormat":"application/pdf"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"匠人学院","item":"https://jracademy.ai"},{"@type":"ListItem","position":2,"name":"电子书","item":"https://jracademy.ai/ebooks"},{"@type":"ListItem","position":3,"name":"OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent","item":"https://jracademy.ai/ebooks/openhands-guide-handbook"}]}]}</script>
+<style data-ebook-web-layout>
+.ebook-navigation { position:sticky; top:0; z-index:1100; display:flex; align-items:center; justify-content:space-between; gap:12px; box-sizing:border-box; padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left)); min-height:52px; background:#fffdf7; border-bottom:1px solid #deded5; color:#191b22; font:14px/1.4 sans-serif; }
+.ebook-navigation a { display:flex; min-height:48px; align-items:center; color:#1555aa; text-decoration:none; flex-shrink:0; }
+.ebook-navigation span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; min-width:0; }
+.ebook-navigation a:focus-visible { outline:3px solid #1555aa; outline-offset:2px; }
+body.reader-mode .ebook-navigation { position:fixed; top:0; left:0; right:0; }
+@media print { .ebook-navigation { display:none !important; } }
+@media screen and (max-width: 840px) {
+  body { overflow-wrap: anywhere; }
+  body .ghost { right: 0; max-width: 100%; overflow: hidden; }
+  body .marquee { transform: none; }
+  body table { display: block; max-width: 100%; overflow-x: auto; }
+  body .hero-flex > div, body .ch-head > div { min-width: 0; }
+  body .source-list a { overflow-wrap: anywhere; }
+  body .back-logo { max-width: 100%; height: auto; }
+  body .chart { max-width: 100%; overflow-x: auto; }
+  body:has(main.flow) > .page { zoom: var(--ebook-cover-scale, 1); }
+  body main.flow { box-sizing: border-box; width: calc(100% - 24px); max-width: 760px; padding: 24px 18px 150px; overflow-wrap: anywhere; }
+  main.flow p, main.flow li { font-size: 15px; }
+  main.flow .stat-grid, main.flow .duo-path { grid-template-columns: 1fr; }
+  main.flow img { max-width: 100%; object-fit: contain; }
+  main.flow table { display: block; max-width: 100%; overflow-x: auto; }
+  main.flow pre { max-width: 100%; overflow-x: auto; }
+  body .reader-bar { bottom:calc(8px + env(safe-area-inset-bottom)); max-width:calc(100% - 24px); gap:2px; padding:7px 8px; }
+  body .reader-bar .rd-sep { display:none; }
+  body .reader-bar .rd-toggle { white-space:nowrap; flex-shrink:0; }
+  body .reader-bar button, body .reader-bar .rd-toggle { min-width:44px; min-height:44px; touch-action:manipulation; }
+  body a[download] { bottom:calc(18px + env(safe-area-inset-bottom)) !important; min-height:44px; box-sizing:border-box; }
+  body:has(.reader-bar) a[download] { bottom:calc(80px + env(safe-area-inset-bottom)) !important; right: 16px !important; padding: 10px 16px !important; }
+  body.reader-mode .page { transform:translate(-50%,-50%) scale(calc(var(--reader-scale,1) * .8)); }
+  body:has(.ebook-navigation):not(.reader-mode) { padding-bottom:calc(140px + env(safe-area-inset-bottom)); }
+}
+</style>
+<script>
+(() => {
+  const fitCover = () => document.documentElement.style.setProperty('--ebook-cover-scale', String(Math.min(1, (innerWidth - 32) / (210 * 96 / 25.4))));
+  fitCover();
+  addEventListener('resize', fitCover);
+  addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('nav');
+    nav.className = 'ebook-navigation';
+    nav.setAttribute('aria-label', '电子书导航');
+    const back = document.createElement('a');
+    back.href = 'https://jracademy.ai/ebooks';
+    back.textContent = '‹ 书架';
+    const title = document.createElement('span');
+    title.textContent = "OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent";
+    const home = document.createElement('a');
+    home.href = 'https://jracademy.ai';
+    home.textContent = '官网 ↗';
+    nav.append(back, title, home);
+    document.body.prepend(nav);
+  });
+})();
+</script>
+<!-- ebook-seo:end -->
+<link rel="icon" type="image/svg+xml" href="https://jracademy.ai/ebooks/theme/assets/logo/jr-box.svg" />
+<!-- reading-edition:start -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/tokens/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/styles/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reading-edition.css" />
+<script type="application/json" id="reading-edition-info">{"title": "OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent", "description": "MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型，7 章覆盖 CodeAct Agent 核心架构、三种部署方式、GitHub Resolver 自动修 Issue、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 成本追踪，从装好到团队落地完整指南"}</script>
+<script defer src="https://jracademy.ai/ebooks/theme/reading-edition.js"></script>
+<!-- reading-edition:end -->
+</head>
+<body>
+<img class="jr-wm" src="assets/logo/jr-box.svg" alt="" />
+
+<section class="page cover2 ebook-draft-cover">
+  <div class="cv2-ghost">OpenHands</div>
+  <div class="cv2-head">
+    <img src="https://jracademy.ai/ebooks/theme/assets/logo/logo-zh-full.svg" alt="匠人学院" />
+    <span class="cv2-sticker">🤖 2026 实操版</span>
+  </div>
+  <div class="cv2-body">
+    <div class="cv2-kicker">MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型</div>
+    <h1 class="cv2-title" style="margin:3mm 0 0"><em>OpenHands</em> 中文实战手册<br/><span class="cv2-marker">免费开源 AI 自主编程 Agent</span></h1>
+    <div class="cv2-bar"></div>
+    <p class="cv2-sub">7 章覆盖 OpenHands 核心架构、三种部署方式（Docker/CLI/Cloud）、五大 Agent 能力（终端/文件/浏览器/Jupyter/GitHub Resolver）、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 定时任务与成本追踪，命令和配置全可复制。</p>
+    <div class="cv2-chips">
+      <span class="chip">🔓 MIT 完全免费</span>
+      <span class="chip">🐳 Docker 沙箱隔离</span>
+      <span class="chip">⚡ Headless CI 集成</span>
+    </div>
+    <div class="cv2-diecut">给它一个任务，它会规划、写代码、跑测试、提 PR</div>
+  </div>
+  <span class="cv2-holo">🙌</span>
+  <img class="cv2-mascot" src="assets/illustrations/niuxiaojiang-hero.png" alt="牛小匠" />
+  <div class="cv2-domain">jracademy.ai · 在线版随官网更新 /wiki/openhands-guide</div>
+  <div class="cv2-strip"><span>学 AI 来匠人 <i>✦</i> OpenHands 中文手册 <i>✦</i> JRACADEMY.AI <i>✦</i> 开源 AI 编程 Agent <i>✦</i> 学 AI 来匠人 <i>✦</i></span></div>
+</section>
+
+<main class="flow">
+<div class="book-toc">
+  <div class="ch-num">CONTENTS</div>
+  <h2>目录（7 章）</h2>
+  <a href="#ch1"><span class="num">01</span>🤖 OpenHands 是什么：免费开源的 AI 编程 Agent</a>
+  <a href="#ch2"><span class="num">02</span>🚀 快速上手：部署你的第一个 AI Agent</a>
+  <a href="#ch3"><span class="num">03</span>⚙️ 核心功能深度解析：CodeAct / 终端 / 浏览器 / GitHub Resolver</a>
+  <a href="#ch4"><span class="num">04</span>🎯 进阶玩法：多模型、CI 集成与团队协作</a>
+  <a href="#ch5"><span class="num">05</span>💡 常见问题、定价与选型建议</a>
+  <a href="#ch6"><span class="num">06</span>🗺️ Planning Mode 实战：先规划，再执行</a>
+  <a href="#ch7"><span class="num">07</span>⏱️ Automations 与成本追踪：让 Agent 定期自动跑</a>
+</div>
+
+<section class="ch" id="how">
+  <div class="wrap">
+    <h2>📖 这本手册怎么读</h2>
+    <div class="card">
+      <p>这本书和官网 wiki《OpenHands 实战指南》同源（jracademy.ai/wiki/openhands-guide，免费、不用注册，官网那份持续更新）。没用过 OpenHands 的，第 1 章搞清楚它和 Cursor、Claude Code、Devin 的本质区别，第 2 章选一种部署方式 5 分钟跑通第一个任务；核心是第 3 章的 CodeAct Agent 五大能力（尤其是 GitHub Resolver，一次配置永久省心）；想省成本或接入 CI 的，第 4 章的多模型配置和 Headless 模式必看；定价表和选型决策树在第 5 章，帮你判断什么时候选 OpenHands、什么时候选其他工具。改动大、怕它走错方向的，看第 6 章；想让它定时自己跑、又想知道花了多少钱的，看第 7 章。</p>
+    </div>
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+      <div><div class="t">💬 想用 AI Agent 自动化你的开发流程？扫码进群问</div><div class="d">群里每周分享 OpenHands、Cline、Claude Code、Cursor 真实对比和使用技巧，有问题直接问。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="ch1">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 01</div>
+        <h2>🤖 OpenHands 是什么：免费开源的 AI 编程 Agent</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+<h3>一句话介绍</h3>
+<p>OpenHands 是一个完全开源（MIT 协议）的 AI 软件工程 Agent 平台，前身叫 OpenDevin。它不是编辑器插件，不是自动补全——它是一个能独立规划任务、写代码、跑命令、调试 bug、提交 PR 的<strong>自主编程代理</strong>。</p>
+<figure class="figure"><img src="oh-features.png" alt="OpenHands Web 界面" /><div class="figcap">OpenHands Web 界面</div></figure>
+<p>GitHub 上 72K+ star，SWE-Bench Verified 得分 77.6%（和 Devin 同一梯队），ICLR 2025 论文级别的项目。关键是：<strong>完全免费，自己部署，随便用</strong>。</p>
+<h3>它跟编辑器 AI 助手有什么本质区别</h3>
+<p>你用 Cursor、Windsurf 或 Copilot 时，AI 是你的副驾驶——你给指令，它帮你补代码、改文件，最终还是你在开车。</p>
+<p>OpenHands 不一样。你给它一个任务描述，它会：</p>
+<ol><li>自己规划步骤（Planning）</li><li>自己写代码、建文件</li><li>自己开终端跑命令装依赖</li><li>自己打开浏览器查文档</li><li>跑测试，发现报错自己修</li><li>最后给你提一个 PR</li></ol>
+<p>整个过程你可以盯着看，也可以走开喝杯咖啡回来检查结果。</p>
+<h3>架构：Agent + Sandbox + Runtime</h3>
+<pre>┌──────────────────────────────────────────────┐
+│              OpenHands Platform              │
+├────────────┬────────────┬───────────────────┤
+│   Agent    │   LLM API  │   Event Stream    │
+│ (CodeAct)  │ (任意模型)  │  (Action/Observe) │
+├────────────┴────────────┴───────────────────┤
+│           Docker Sandbox (隔离执行)           │
+│  ┌──────┐  ┌──────────┐  ┌──────────────┐  │
+│  │ Bash │  │  Browser  │  │   Jupyter    │  │
+│  │终端   │  │  浏览器    │  │   Python     │  │
+│  └──────┘  └──────────┘  └──────────────┘  │
+└──────────────────────────────────────────────┘</pre>
+<p>核心设计思路：Agent 在本地跑（低延迟、密钥不出机器），但<strong>所有代码执行都在 Docker 容器里隔离</strong>。哪怕 Agent 犯了错误跑了 <code>rm -rf /</code>，也只影响容器内部，你的主机安全得很。</p>
+<h3>和竞品的核心对比</h3>
+<table><tr><th>维度</th><th>OpenHands</th><th>Devin</th><th>Cursor</th><th>Claude Code</th></tr><tr><td>定位</td><td>自主编程 Agent 平台</td><td>自主编程 Agent (SaaS)</td><td>AI 编辑器</td><td>终端 AI Agent</td></tr><tr><td>开源</td><td>MIT，完全免费</td><td>闭源，$20/月起</td><td>闭源，$20/月</td><td>闭源，按 token 计费</td></tr><tr><td>模型</td><td>任意（Claude/GPT/Gemini/本地）</td><td>锁定厂商模型</td><td>多模型</td><td>仅 Claude</td></tr><tr><td>隔离性</td><td>Docker 沙箱</td><td>云端 VM</td><td>无（在你 IDE 里跑）</td><td>无（在终端直接跑）</td></tr><tr><td>浏览器</td><td>内置</td><td>内置</td><td>无</td><td>无</td></tr><tr><td>GitHub 集成</td><td>原生（Resolver Action）</td><td>原生</td><td>无</td><td>基础</td></tr><tr><td>最佳场景</td><td>自动修 Issue、批量重构、CI 集成</td><td>全托管任务</td><td>日常编码</td><td>大型重构</td></tr></table>
+<p>我的观点：如果你每天写代码选 Cursor，复杂推理选 Claude Code，自动化批处理和 CI 集成选 OpenHands。三者不冲突，可以组合使用。</p>
+<h3>谁在用</h3>
+<p>AMD、Apple、Google、Amazon、Netflix、NVIDIA——这些公司的开发者都在贡献或使用 OpenHands。All-Hands-AI 团队拿了 1880 万美元 A 轮融资，CMU 教授 Graham Neubig 是联合创始人。</p>
+<p>这不是个人玩具项目，是有严肃工程团队和学术背景支撑的产品。</p>
+  </div>
+</section>
+
+<section class="ch" id="ch2">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 02</div>
+        <h2>🚀 快速上手：部署你的第一个 AI Agent</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+<h3>三条路，选一条</h3>
+<p>OpenHands 提供三种使用方式，按你的需求选：</p>
+<table><tr><th>方式</th><th>适合谁</th><th>需要什么</th></tr><tr><td>Docker（推荐）</td><td>想要完整功能 + Web GUI</td><td>Docker Desktop + API Key</td></tr><tr><td>CLI（pip 安装）</td><td>喜欢终端工作流的开发者</td><td>Python 3.12+ + API Key</td></tr><tr><td>Cloud 版</td><td>不想折腾环境</td><td>GitHub 账号</td></tr></table>
+<h3>方式一：Docker 部署（5 分钟）</h3>
+<p>这是官方推荐的方式，带完整 Web GUI 和 Docker 沙箱隔离。</p>
+<p><strong>前置条件：</strong></p>
+<ul><li>Docker Desktop 已安装并启动</li><li>一个 LLM API Key（推荐 Anthropic Claude 或 OpenAI）</li><li>至少 4GB 可用内存</li></ul>
+<pre>docker run -it --rm --pull=always \
+  -e AGENT_SERVER_IMAGE_REPOSITORY=ghcr.io/openhands/agent-server \
+  -e AGENT_SERVER_IMAGE_TAG=1.19.1-python \
+  -e LOG_ALL_EVENTS=true \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v ~/.openhands:/.openhands \
+  -p 3000:3000 \
+  --add-host host.docker.internal:host-gateway \
+  --name openhands-app \
+  docker.openhands.dev/openhands/openhands:1.7</pre>
+<p>启动后打开浏览器访问 <code>http://localhost:3000</code>，首次会弹出设置面板让你填：</p>
+<ol><li>LLM Provider（选 Anthropic / OpenAI / Google 等）</li><li>Model（推荐 <code>claude-sonnet-4-20250514</code> 或 <code>gpt-4o</code>）</li><li>API Key</li></ol>
+<p>填完就能开始用了。</p>
+<figure class="figure"><img src="openhands-provider-cli.png" alt="OpenHands CLI 模型选择" /><div class="figcap">OpenHands CLI 模型选择</div></figure>
+<h3>方式二：CLI 安装（终端党最爱）</h3>
+<p>不想开浏览器？CLI 模式一样强大：</p>
+<pre># 用 uv 安装（最快）
+uv tool install openhands --python 3.12
+
+# 或者用 pip
+pip install openhands-ai
+
+# 或者一行脚本
+curl -fsSL https://install.openhands.dev/install.sh | sh</pre>
+<p>安装完直接跑：</p>
+<pre># 交互模式——像跟同事对话一样
+openhands
+
+# 直接给任务
+openhands -t "给 src/auth.py 写单元测试，覆盖所有边界情况"
+
+# 从文件读任务描述
+openhands -f task.md
+
+# YOLO 模式——自动批准所有操作（⚠️ 谨慎使用）
+openhands --always-approve -t "升级所有依赖到最新版"</pre>
+<p>首次运行会要求配置 LLM，设置保存在 <code>~/.openhands/agent_settings.json</code>。</p>
+<h3>方式三：Cloud 版（零配置）</h3>
+<p>访问 <a href="https://app.openhands.dev">app.openhands.dev</a>，用 GitHub 登录，免费版每天 10 次对话。不用装 Docker，不用管环境，打开就用。</p>
+<p>适合：快速试用、偶尔用一下、机器配置不够跑 Docker 的情况。</p>
+<h3>跑通第一个任务</h3>
+<p>假设你有一个 Node.js 项目需要加一个 API endpoint。在 OpenHands GUI 里输入：</p>
+<pre>在 src/routes/ 下创建一个 GET /api/health endpoint，
+返回 { status: "ok", timestamp: Date.now() }。
+加上对应的单元测试。</pre>
+<p>OpenHands 会自动：</p>
+<ol><li>读你的项目结构</li><li>找到路由文件的组织方式</li><li>创建新文件</li><li>写测试</li><li>跑 <code>npm test</code> 确认通过</li></ol>
+<p>你在界面上能实时看到它的每一步操作——终端命令、文件编辑、测试输出全部可见。</p>
+<h3>挂载本地项目</h3>
+<p>Docker 模式下想让 OpenHands 操作你本地的代码？用 <code>SANDBOX_VOLUMES</code> 环境变量：</p>
+<pre>docker run -it --rm --pull=always \
+  -e SANDBOX_VOLUMES="/path/to/your/project:/workspace:rw" \
+  -e AGENT_SERVER_IMAGE_REPOSITORY=ghcr.io/openhands/agent-server \
+  -e AGENT_SERVER_IMAGE_TAG=1.19.1-python \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v ~/.openhands:/.openhands \
+  -p 3000:3000 \
+  --add-host host.docker.internal:host-gateway \
+  --name openhands-app \
+  docker.openhands.dev/openhands/openhands:1.7</pre>
+<p>CLI 模式更简单：</p>
+<pre>cd /path/to/your/project
+openhands serve --mount-cwd</pre>
+<h3>验证安装成功</h3>
+<p>跑一个简单任务测试所有组件是否正常：</p>
+<pre>openhands -t "在当前目录创建一个 hello.py，打印 Hello from OpenHands，然后运行它"</pre>
+<p>如果你看到它成功创建文件并输出 <code>Hello from OpenHands</code>，恭喜——你的 AI Agent 就位了。</p>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/blog" target="_blank" rel="noopener">📰 跟上行业节奏：匠人每天 5 条经过核源的 AI 日报，每周一份大事盘点 <span>→</span></a></section>
+
+<section class="ch" id="ch3">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 03</div>
+        <h2>⚙️ 核心功能深度解析</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+<h3>CodeAct Agent：OpenHands 的大脑</h3>
+<p>OpenHands 的默认 Agent 叫 <strong>CodeAct</strong>——它通过 function calling 和环境交互。每一步它可以做四件事：</p>
+<ol><li><strong>对话</strong> — 问你问题或汇报进度</li><li><strong>跑命令</strong> — 在 Docker 沙箱里执行 bash</li><li><strong>编辑文件</strong> — 创建、修改、删除代码</li><li><strong>操作浏览器</strong> — 打开网页、点击按钮、填表单</li></ol>
+<p>这不是简单的"生成代码然后粘贴"。它是一个真正的 Agent Loop：</p>
+<pre>你的指令 → Agent 思考 → 执行 Action → 观察结果 → 继续思考 → 下一个 Action → ... → 完成</pre>
+<figure class="figure"><img src="terminal-tab.png" alt="OpenHands 终端执行界面" /><div class="figcap">OpenHands 终端执行界面</div></figure>
+<h3>五大核心能力</h3>
+<h4>1. 终端执行（CmdRunAction）</h4>
+<p>OpenHands 有完整的 bash 终端访问权限——在 Docker 沙箱里。这意味着它可以：</p>
+<pre># 安装依赖
+npm install express zod
+
+# 跑测试
+pytest tests/ -v
+
+# 查看日志
+tail -f /var/log/app.log
+
+# Git 操作
+git checkout -b feature/add-auth
+git add . &amp;&amp; git commit -m "feat: add JWT authentication"</pre>
+<p>它跑完命令会看到输出，报错了会自动分析原因并尝试修复。这个"跑→看→修"的循环是它能自主解决复杂问题的关键。</p>
+<h4>2. 文件编辑（FileEditAction）</h4>
+<p>不是生成整个文件然后覆盖——OpenHands 做的是精确编辑。它能定位到具体行号，做最小化修改：</p>
+<pre># Agent 的编辑操作示例（你不需要写这些，它自己做）
+FileEditAction(
+    path="src/auth/middleware.py",
+    command="str_replace",
+    old_str="def verify_token(token):",
+    new_str="def verify_token(token: str) -> dict:"
+)</pre>
+<p>改完文件后它会验证语法正确，能跑通。</p>
+<h4>3. 浏览器自动化（BrowseURLAction）</h4>
+<p>这是 OpenHands 独有的能力——大多数编码工具做不到。Agent 可以：</p>
+<ul><li>打开文档页面查 API 用法</li><li>访问你的本地开发服务器验证功能</li><li>在网页上填表单测试 UI</li><li>截图看渲染效果</li></ul>
+<pre># Agent 内部执行（自动进行）
+BrowseURLAction(url="http://localhost:3000/api/health")
+# → Observation: {"status": "ok", "timestamp": 1714600000}</pre>
+<h4>4. Jupyter/Python 执行（IPythonRunCellAction）</h4>
+<p>需要做数据分析、跑 Python 脚本、测试算法？Agent 有内置的 IPython 环境：</p>
+<pre>import pandas as pd
+df = pd.read_csv("data/users.csv")
+print(f"Total users: {len(df)}")
+print(f"Active users: {len(df[df['status'] == 'active'])}")</pre>
+<p>适合数据处理、快速验证逻辑、调试 Python 代码。</p>
+<h4>5. GitHub 自动修 Issue（Resolver）</h4>
+<p>这是实际生产中最实用的功能。设置一次，之后给 Issue 加个标签就能自动修：</p>
+<pre># .github/workflows/openhands-resolver.yml
+name: OpenHands Issue Resolver
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+jobs:
+  resolve:
+    if: github.event.label.name == 'fix-me' ||
+        contains(github.event.comment.body, '@openhands-agent')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: All-Hands-AI/openhands-resolver@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          llm-api-key: ${{ secrets.LLM_API_KEY }}
+          llm-model: anthropic/claude-sonnet-4-20250514</pre>
+<p>工作流：</p>
+<ol><li>团队成员发现 bug → 创建 Issue 描述问题</li><li>加上 <code>fix-me</code> 标签</li><li>OpenHands 自动阅读 Issue、分析代码、写修复</li><li>提交 Draft PR</li><li>人工 Review → Merge</li></ol>
+<h3>上下文压缩（Condenser）</h3>
+<p>长任务对话会很快撑爆 token 窗口。OpenHands 的 Condenser 机制解决这个问题：</p>
+<pre># config.toml
+[condenser]
+type = "llm"           # 用 LLM 总结历史
+max_size = 80          # 超过 80 条事件触发压缩</pre>
+<table><tr><th>压缩策略</th><th>说明</th><th>适合场景</th></tr><tr><td><code>noop</code></td><td>不压缩</td><td>短任务</td></tr><tr><td><code>observation_masking</code></td><td>隐藏旧的输出</td><td>中等任务</td></tr><tr><td><code>recent</code></td><td>只保留最近 N 条</td><td>快速但会忘记早期上下文</td></tr><tr><td><code>llm</code></td><td>用便宜模型总结中间历史</td><td>长任务（推荐）</td></tr><tr><td><code>amortized</code></td><td>分摊压缩，边跑边压</td><td>超长任务</td></tr></table>
+<h3>卡住检测</h3>
+<p>Agent 重复做同样的操作超过 4 次？系统会自动终止并报告，防止无限烧 token。你可以通过 <code>MAX_ITERATIONS</code> 设置硬上限：</p>
+<pre>[core]
+max_iterations = 50    # 最多 50 步操作就停下</pre>
+<p>这在无人值守（headless/CI）场景下特别重要——不设上限的话，一个复杂 bug 可能让 Agent 死循环几十分钟。</p>
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-rain.png" alt="Rain · 匠人学院微信" />
+      <div><div class="t">🔧 在项目里用上 OpenHands GitHub Resolver？</div><div class="d">把上面那段 YAML 加进你的仓库，下次有 bug 直接打标签，Agent 自动修好提 PR。进群聊怎么配更丝滑。</div></div>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>📚 27 本 AI 工具实战手册，免费</h4>
+    <p>Cursor、Claude Code、Dify、n8n、CrewAI…每个工具一本中文实战手册，5-10 章带代码，不用注册不要钱。本书提到的工具基本都有对应深读。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/wiki" target="_blank" rel="noopener">去翻手册 →</a>
+</aside>
+
+<section class="ch" id="ch4">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 04</div>
+        <h2>🎯 进阶玩法：多模型、CI 集成与团队协作</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+<h3>多模型配置：省钱又灵活</h3>
+<p>OpenHands 通过 LiteLLM 支持几乎所有 LLM 提供商。核心思路：<strong>主任务用强模型，子任务用便宜模型</strong>。</p>
+<pre># config.toml — 多模型配置示例
+[llm]
+model = "anthropic/claude-sonnet-4-20250514"
+api_key = "sk-ant-xxx"
+temperature = 0.0
+
+[llm.cheap]
+model = "openai/gpt-4o-mini"
+api_key = "sk-xxx"
+
+[llm.local]
+model = "openai/qwen3-coder:30b"
+api_key = "dummy"
+base_url = "http://host.docker.internal:11434/v1"
+
+# 指定不同 Agent 用不同模型
+[agent.RepoExplorerAgent]
+llm_config = "cheap"</pre>
+<p>这样主 Agent 用 Claude Sonnet 做复杂推理，代码搜索子任务用 GPT-4o-mini 省钱。</p>
+<h3>接入本地模型（Ollama）</h3>
+<p>不想付 API 费用？本地跑也行：</p>
+<pre># 1. 启动 Ollama，设置足够大的上下文窗口
+OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_HOST=0.0.0.0:11434 ollama serve
+
+# 2. 拉模型（推荐 Qwen3-Coder 或 Devstral）
+ollama pull qwen3-coder:30b
+
+# 3. config.toml 配置
+# model = "openai/qwen3-coder:30b"
+# base_url = "http://host.docker.internal:11434/v1"
+# api_key = "dummy"</pre>
+<p>⚠️ 踩坑点：Ollama 默认 context 只有 4096 token，OpenHands 需要至少 32K。不设 <code>OLLAMA_CONTEXT_LENGTH</code> 会导致各种诡异报错。</p>
+<figure class="figure"><img src="changes-tab.png" alt="OpenHands 代码修改视图" /><div class="figcap">OpenHands 代码修改视图</div></figure>
+<h3>Headless 模式：集成到 CI/CD</h3>
+<p>这是 OpenHands 区别于所有 IDE 工具的杀手级功能——<strong>它能在无人值守的环境里跑</strong>。</p>
+<pre># 在 CI 管道里自动执行任务
+openhands --headless -t "分析最近 3 个 commit 的代码质量，输出报告"
+
+# JSON 输出，方便解析
+openhands --headless --json -t "检查是否有安全漏洞" > report.json
+
+# 设置预算上限（CI 里必须加）
+openhands --headless --max-iterations 30 -t "修复 lint 错误"</pre>
+<p>实战案例——自动修 lint 的 GitHub Action：</p>
+<pre>name: Auto-fix Lint
+on:
+  push:
+    branches: [main]
+
+jobs:
+  lint-fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run OpenHands to fix lint
+        run: |
+          pip install openhands-ai
+          openhands --headless --always-approve \
+            --max-iterations 20 \
+            -t "运行 eslint，修复所有 auto-fixable 问题，提交修改"
+        env:
+          LLM_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LLM_MODEL: anthropic/claude-sonnet-4-20250514</pre>
+<h3>MicroAgent 和扩展生态</h3>
+<p>OpenHands 有一个扩展仓库（<code>github.com/OpenHands/extensions</code>），包含 38 个 Skills 和 9 个 Plugins：</p>
+<p><strong>常用 Skills：</strong></p>
+<ul><li><code>code-review</code> — 自动代码审查</li><li><code>docker</code> — Docker 容器管理</li><li><code>kubernetes</code> — K8s 操作</li><li><code>security</code> — 安全扫描</li><li><code>release-notes</code> — 自动生成发版说明</li><li><code>frontend-design</code> — 前端设计建议</li></ul>
+<p><strong>自定义 MicroAgent：</strong></p>
+<p>在项目根目录创建 <code>.openhands_instructions</code> 文件，给 Agent 定制指令：</p>
+<pre># 项目规范
+
+- 使用 TypeScript strict 模式
+- 所有函数必须有 JSDoc 注释
+- 测试覆盖率不得低于 80%
+- commit message 遵循 Conventional Commits
+- 不使用 any 类型</pre>
+<p>Agent 每次启动都会读这个文件，按照你的规范行事。</p>
+<h3>安全最佳实践</h3>
+<h4>确认模式</h4>
+<pre>[security]
+confirmation_mode = true     # 每步操作都要你确认
+# 或
+security_analyzer = "llm"    # 用 LLM 判断操作是否安全</pre>
+<p>三档选择：</p>
+<ul><li><strong>确认模式</strong>：每步手动批准（最安全，适合新手）</li><li><strong>LLM 审查</strong>：自动用另一个 LLM 判断操作安全性（推荐）</li><li><strong>全自动</strong>：<code>--always-approve</code>（仅在你完全信任场景时使用）</li></ul>
+<h4>Docker 隔离要点</h4>
+<pre># ✅ 只挂载项目目录
+-e SANDBOX_VOLUMES="/home/user/project:/workspace:rw"
+
+# ❌ 永远不要挂载这些
+# /home/user/.ssh
+# /home/user/.aws
+# /etc/passwd
+# /var/run/docker.sock（除非是 Docker-in-Docker 场景）</pre>
+<h4>Token 预算控制</h4>
+<p>CI 环境里<strong>必须</strong>设置硬上限：</p>
+<pre>[core]
+max_iterations = 50          # 最多 50 步
+
+[llm]
+num_retries = 3              # API 重试上限
+retry_min_wait = 5           # 重试间隔（秒）
+retry_max_wait = 60</pre>
+<p>没有上限的 Agent 在遇到解不了的问题时会反复尝试，一晚上能烧掉几十美元 API 费。</p>
+<h3>团队协作模式（Cloud）</h3>
+<p>OpenHands Cloud 的 Team 版本支持：</p>
+<ul><li>多用户共享项目</li><li>RBAC 权限控制</li><li>集中计费和用量报表</li><li>Slack 集成——在 Slack 里 @Agent 就能触发任务</li><li>Jira/Linear 集成——Issue 自动同步</li></ul>
+<p>对于 5 人以上的团队，Cloud Team（$500/月）比每人各自配置 API Key 更划算，也更可控。</p>
+  </div>
+</section>
+
+<section class="ch" id="ch5">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 05</div>
+        <h2>💡 常见问题、定价与选型建议</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-coffee-pointing.png" alt="" />
+    </div>
+<h3>定价一览</h3>
+<table><tr><th>方案</th><th>价格</th><th>包含什么</th></tr><tr><td>自部署</td><td><strong>免费</strong></td><td>完整功能，自带 API Key</td></tr><tr><td>Cloud 免费版</td><td>$0/月</td><td>每天 10 次对话，自带 Key</td></tr><tr><td>Cloud Pro</td><td>$20/月</td><td>含 $20 额度，无加价转发</td></tr><tr><td>Cloud Team</td><td>$500/月</td><td>多用户、RBAC、集中计费</td></tr><tr><td>Enterprise</td><td>定制</td><td>私有部署、SSO、优先支持</td></tr></table>
+<p>关键点：<strong>自部署完全免费</strong>，你只需要付 LLM API 的钱。按 Claude Sonnet 的定价，一个中等复杂的任务（约 50K token）成本大概 $0.15-0.30。一天修 10 个 bug 也就几美元。</p>
+<figure class="figure"><img src="browser-tab.png" alt="OpenHands 内置浏览器视图" /><div class="figcap">OpenHands 内置浏览器视图</div></figure>
+<h3>和竞品的定价对比</h3>
+<pre>OpenHands 自部署:  $0/月 + API 费用（约 $30-100/月重度使用）
+OpenHands Pro:     $20/月 + API 费用
+Devin Core:        $20/月 + $2.25/ACU（用量难预测）
+Cursor Pro:        $20/月（500 次快速请求）
+Claude Code:       按 token 计费（重度 $100-200/月）
+Windsurf Pro:      $20/月（500 credits）</pre>
+<p>OpenHands 的优势：<strong>模型自由选择 + 零加价</strong>。你用最新的 Claude Sonnet 4 或最便宜的 GPT-4o-mini，都是直连原价，中间没有平台加成。</p>
+<h3>常见问题</h3>
+<h4>Docker 启动报错 "Cannot connect to Docker daemon"</h4>
+<pre># macOS: 确认 Docker Desktop 在运行
+open -a Docker
+
+# Linux: 确认 docker service 启动
+sudo systemctl start docker
+
+# 权限问题
+sudo usermod -aG docker $USER
+# 然后重新登录终端</pre>
+<h4>Agent 陷入死循环怎么办？</h4>
+<p>OpenHands 内置卡住检测（4 次重复操作后自动停止），但你也可以主动干预：</p>
+<ol><li><strong>Web GUI</strong>：点击 Stop 按钮</li><li><strong>CLI</strong>：按 <code>Ctrl+C</code></li><li><strong>预防</strong>：设置 <code>max_iterations = 30</code>（默认无上限）</li></ol>
+<p>经验法则：如果一个任务 30 步还没搞定，大概率是任务描述不够清晰或超出了当前模型的能力。拆分成更小的子任务再试。</p>
+<h4>Ollama 本地模型各种报错</h4>
+<p>最常见的三个坑：</p>
+<pre># 坑 1: context 太小
+# 解决: 启动时设置
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve
+
+# 坑 2: Docker 里访问不到 Ollama
+# 解决: 用 host.docker.internal 而不是 localhost
+base_url = "http://host.docker.internal:11434/v1"
+
+# 坑 3: 模型能力不足
+# 解决: 换更大的模型，至少 30B 参数
+ollama pull qwen3-coder:30b</pre>
+<h4>能操作我本地的文件吗？</h4>
+<p>能，但你需要显式挂载。OpenHands 默认在隔离沙箱里工作，不会碰你本地文件系统。挂载方式：</p>
+<pre># Docker 模式
+-e SANDBOX_VOLUMES="/你的项目路径:/workspace:rw"
+
+# CLI 模式
+openhands serve --mount-cwd</pre>
+<h4>支持 Windows 吗？</h4>
+<p>支持，通过 WSL2。原生 Windows 不行（需要 Docker Linux 容器支持）：</p>
+<pre># 1. 启用 WSL2
+wsl --install
+
+# 2. 在 WSL2 里安装 Docker
+# 3. 在 WSL2 里跑 OpenHands</pre>
+<h4>它会不会把我的代码发到外面？</h4>
+<p>取决于你的配置：</p>
+<ul><li><strong>自部署 + 自己的 API Key</strong>：代码只发到你选的 LLM 提供商（跟你直接调 API 一样）</li><li><strong>Cloud 版</strong>：代码经过 OpenHands 服务器</li><li><strong>本地模型（Ollama）</strong>：代码完全不出你的机器</li></ul>
+<p>对代码保密性要求高的项目，推荐自部署 + Ollama 本地模型方案。</p>
+<h3>选型决策树</h3>
+<pre>你需要什么？
+│
+├─ 日常写代码，想要 AI 实时帮助
+│   → Cursor 或 Windsurf（IDE 体验最好）
+│
+├─ 复杂架构级改动，需要深度推理
+│   → Claude Code（推理能力最强）
+│
+├─ 自动化修 Issue、跑 CI、无人值守任务
+│   → OpenHands（唯一能 headless 跑的）
+│
+├─ 完全托管，不想碰任何配置
+│   → Devin（全 SaaS，但贵且闭源）
+│
+└─ 团队统一管理，可控预算
+    → OpenHands Cloud Team</pre>
+<p>我的建议：<strong>不要只选一个</strong>。最强组合是 Cursor（日常编码）+ Claude Code（复杂推理）+ OpenHands（自动化和 CI 集成）。三者解决不同层面的问题，互不冲突。</p>
+<h3>什么场景 OpenHands 表现最好</h3>
+<ul><li>✅ 明确的 bug 修复（有 Issue 描述 + 复现步骤）</li><li>✅ 批量重构（统一改命名风格、升级 API）</li><li>✅ 写测试（给现有代码补单测）</li><li>✅ CI 里的自动检查和修复</li><li>✅ 文档生成</li></ul>
+<h3>什么场景还不够好</h3>
+<ul><li>❌ 需要创造性设计的全新功能（Agent 擅长执行，不擅长设计）</li><li>❌ 需要深入理解业务逻辑的复杂改动（缺少业务上下文）</li><li>❌ 前端像素级还原（浏览器虽然能打开但精确度有限）</li><li>❌ 跨多个仓库的协调改动（单项目最合适）</li></ul>
+<h3>学习资源</h3>
+<ul><li>官方文档：<code>docs.openhands.dev</code></li><li>GitHub：<code>github.com/OpenHands/OpenHands</code>（72K+ star）</li><li>扩展市场：<code>github.com/OpenHands/extensions</code>（47 个扩展）</li><li>社区 Slack：<code>dub.sh/openhands</code></li><li>ICLR 2025 论文：搜索 "OpenDevin: An Open Platform for AI Software Developers as Generalist Agents"</li></ul>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/learn/prompt-master" target="_blank" rel="noopener">🧑‍💻 光看不动手没用：Prompt Master / LLM Lab / Vibe Coding 三个浏览器内实验室，边读边跑 <span>→</span></a></section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🧪 10 分钟测出你的 AI Engineer 缺口</h4>
+    <p>官网的 77 项能力自测（五大支柱逐项点选），已有 2,300+ 人做过。测完直接看出你该补哪根柱子，免费不用注册。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/learn/ai-engineer" target="_blank" rel="noopener">去做测试 →</a>
+</aside>
+
+<section class="ch" id="ch6">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 06</div>
+        <h2>🗺️ Planning Mode 实战：先规划，再执行</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+<h3>为什么需要"先规划"</h3>
+<p>把一个模糊的需求直接丢给 OpenHands——比如"重构用户认证模块"——它会立刻开始动文件，等你发现方向不对时，可能已经改了十几个文件。</p>
+<p>Planning Mode 解决的就是这个问题。<strong>2026 年 3 月（v1.6.0）</strong>，OpenHands 引入了独立的 Planning Agent，把工作流拆成两步：</p>
+<pre>Plan Mode → 生成 PLAN.md → 你审核确认 → Code Mode → 按计划执行</pre>
+<p>类比真实团队协作：相当于你先写 Design Doc，Review 通过后再开始开发，而不是边写边猜。</p>
+<h3>如何开启</h3>
+<p>在 OpenHands Web GUI 右上角有模式切换：<strong>Plan ↔ Code</strong>。</p>
+<p>默认是 Code Mode（直接执行）。切换到 Plan Mode 后：</p>
+<ol><li>输入你的任务描述</li><li>Planning Agent 读取项目代码库（只读，不修改任何文件）</li><li>如果任务描述有模糊点，它会先<strong>提问澄清</strong></li><li>生成 <code>PLAN.md</code> 保存在工作区</li><li>你确认计划后，切回 Code Mode 按计划执行</li></ol>
+<div class="callout">Plan Mode 目前支持 Cloud 版和 Docker v1.7+ 的 GUI，CLI 暂不支持。</div>
+<h3>PLAN.md 的结构</h3>
+<p>以"给注册流程加邮箱验证"为例，Planning Agent 生成的计划大致如下：</p>
+<pre># 计划：用户注册邮箱验证
+
+## 目标
+用户注册后收到验证邮件，24 小时内点击链接完成验证，否则账号禁用。
+
+## 当前状态
+- `src/auth/register.ts`：已有注册逻辑，无邮箱验证步骤
+- `src/models/User.ts`：缺少 `emailVerified`、`verificationToken` 字段
+- 已有 SendGrid 依赖（`package.json`）
+
+## 变更计划
+
+### 步骤 1：数据库迁移
+修改 `prisma/schema.prisma`，User 表新增三个字段：
+- `emailVerified Boolean @default(false)`
+- `verificationToken String?`
+- `tokenExpiry DateTime?`
+
+### 步骤 2：邮件服务
+新建 `src/services/email.ts`，封装 `sendVerificationEmail(to, token)` 函数
+
+### 步骤 3：注册流程
+修改 `src/auth/register.ts`：
+1. 注册后生成随机 token
+2. 存入 DB，设 24h 过期
+3. 调邮件服务发验证链接
+
+新增 `GET /auth/verify?token=xxx` endpoint
+
+### 步骤 4：测试
+- 单元测试：token 生成逻辑、邮件服务 mock
+- 集成测试：完整注册 → 验证流程
+
+## 不改的部分
+- 登录流程
+- 密码重置
+- 第三方 OAuth 登录
+- 前端 UI（仅后端逻辑改动）</pre>
+<p>这份计划让你能在代码动之前就判断：它要改的文件对不对？有没有漏掉什么？有没有边界情况没考虑到？</p>
+<h3>什么情况用 Plan Mode，什么情况直接 Code</h3>
+<table><tr><th>适合 Plan Mode</th><th>直接 Code Mode 更快</th></tr><tr><td>改动跨 5 个以上文件</td><td>小改动（加一个函数、改一行配置）</td></tr><tr><td>涉及数据库迁移</td><td>你自己知道要改什么</td></tr><tr><td>你对代码库不熟</td><td>明确的 bug 修复（有清晰的复现步骤）</td></tr><tr><td>有架构决策需要确认</td><td>写单元测试</td></tr><tr><td>需求本身模糊、有分支选择</td><td>生成样板代码</td></tr></table>
+<p><strong>经验法则：如果你自己都不确定要改哪些文件，先 Plan。</strong></p>
+<h3>写出好的 Plan 提示</h3>
+<p>Planning Agent 的输出质量完全取决于你的输入。同样的任务，描述方式不同，计划质量差异很大。</p>
+<p><strong>差的提示：</strong></p>
+<pre>重构认证系统</pre>
+<p>Planning Agent 面对这种描述只能猜，计划会很泛泛。</p>
+<p><strong>好的提示：</strong></p>
+<pre>我要把用户认证从 JWT 换成 server-side session + Redis。
+
+现状：
+- 用 jsonwebtoken 生成 JWT，存在客户端 localStorage
+- /api/auth/login、/api/auth/logout、/api/auth/refresh 三个接口
+
+目标：
+- 换成 express-session + Redis，session 存服务端
+- 保持这三个接口的请求/响应格式不变（前端不改）
+- 加 session 过期时间 24h
+
+不动的部分：
+- Google/GitHub OAuth 登录逻辑
+- 密码加密方式
+- 用户数据模型
+
+先分析改动范围，写出 PLAN.md，确认后我们再开始改代码。</pre>
+<p><strong>有效提示包含：当前状态 + 目标状态 + 明确的边界（不改什么）。</strong></p>
+<h3>审核计划，拒绝"听话但走错路的 AI"</h3>
+<p>PLAN.md 生成后，重点检查这几项：</p>
+<pre>审核 checklist：
+✅ 改动文件列表是否完整、有没有漏的
+✅ 步骤顺序是否合理（比如先迁移 DB 再改业务逻辑）
+✅ "不改的部分"有没有正确识别边界
+✅ 测试策略是否覆盖主要场景
+❌ 有没有过度设计（计划一个简单功能却要引入新框架）
+❌ 有没有不必要的破坏性改动</pre>
+<p>发现问题？直接在 Plan Mode 里说出修改意见，Planning Agent 会更新计划。满意后再切 Code Mode。</p>
+<p>这个 Review 环节是 Planning Mode 最核心的价值——<strong>人做架构判断，AI 做执行</strong>，而不是把决策也甩给 AI。</p>
+<h3>已知限制</h3>
+<ul><li>计划生成后只能整体重新生成，不支持局部编辑</li><li>超大型 monorepo（50+ 个目录）分析阶段可能需要 2-3 分钟</li><li>如果任务本身需要运行代码才能判断方案（比如性能优化），Plan Mode 帮助有限——这类任务更适合直接 Code Mode + 实验驱动</li></ul>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🎬 还没准备好 cohort？先上入门自学课</h4>
+    <p>AI Engineer 入门（RAG 方向）：4 周 52 小时视频 + 25 个浏览器内 Lab + AI Tutor 即时答疑，自己掌握节奏，是 Bootcamp 的官方前置课。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/program-course/ai-engineer-rag" target="_blank" rel="noopener">看课程介绍 →</a>
+</aside>
+
+<section class="ch" id="ch7">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 07</div>
+        <h2>⏱️ Automations 与成本追踪：让 Agent 定期自动跑</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+<h3>从"用的时候才开"到"自动跑"</h3>
+<p>OpenHands 默认是交互式工具——你打开浏览器，输任务，等结果。但很多场景不需要人在旁边：</p>
+<ul><li>每天早上扫描新 Issue，自动打标签分类</li><li>每次 PR 被 Review 后，检查是否有漏写测试</li><li>每周一生成代码健康度报告</li><li>每晚对暂存代码跑安全扫描</li></ul>
+<p>这就是 <strong>Automations</strong> 的用途：把一次性任务变成定期运行的工作流，你不在电脑旁也能跑。</p>
+<h3>创建定时自动化（Cron 触发）</h3>
+<p>在 OpenHands Cloud（<a href="https://app.openhands.dev">app.openhands.dev</a>），进入 <strong>Automations</strong> → <strong>New Automation</strong>。</p>
+<p><strong>示例：每天早上自动整理新 Issue</strong></p>
+<pre>名称：Daily Issue Triage
+触发：定时（Cron）
+Cron 表达式：0 9 * * 1-5      # 工作日 09:00 UTC
+任务描述：
+  扫描这个 GitHub repo 里所有 state=open 且没有 label 的 Issue，
+  根据标题和描述内容给每个 Issue 打上对应标签：
+  - bug：描述中有报错信息或"不正常""失败""报错"
+  - feature：描述中有"希望""支持""增加"等
+  - docs：涉及文档、注释、说明
+  只打标签，不关闭 Issue，不回复评论。
+  
+模型：claude-haiku-4-5        # 例行任务用便宜模型
+Max iterations：30</pre>
+<p>保存后，Automations 面板会显示下次触发时间和历史运行记录。</p>
+<h3>事件驱动触发（Webhook）</h3>
+<p>除定时外，还可以响应 GitHub 事件。进入 Automation 设置 → Trigger → <strong>Webhook</strong>，复制生成的 Webhook URL，然后在 GitHub 仓库的 Settings → Webhooks 里注册：</p>
+<pre>Payload URL：https://api.openhands.dev/webhooks/automation/{your-id}
+Content type：application/json
+触发事件：Pull requests（选 review_requested）</pre>
+<p><strong>示例：PR Review 请求后自动检查测试覆盖</strong></p>
+<pre>触发：Webhook（PR review_requested 事件）
+任务描述：
+  检查这个 PR 的 diff 里改动的函数，确认每个改动的函数
+  都有对应的单元测试。
+  
+  如果发现有函数改动但没有对应测试更新，
+  在 PR 评论里列出缺少测试的函数名（格式：文件名:函数名），
+  并说明测试应该覆盖的场景。
+  
+  如果所有改动都有对应测试，不需要发评论。
+  
+模型：claude-sonnet-4         # 代码审查需要更强的推理
+Max iterations：20</pre>
+<p>这个 Automation 每次有人发起 Review 请求时自动触发，不需要人工运行。</p>
+<h3>Activity Log：每次跑了多少钱，一目了然</h3>
+<p><strong>v1.11（2026 年 8 月）</strong>加了一个长期缺失的功能：<strong>Activity Log 里直接显示每次对话的 LLM 费用</strong>。</p>
+<p>进入 Activity Log 页面，每行记录包含：</p>
+<pre>日期时间          | 任务名               | 状态 | 模型              | Token用量 | 费用
+2026-08-13 09:00 | Daily Issue Triage   | ✅   | claude-haiku-4-5  | 42K       | $0.04
+2026-08-12 09:01 | Daily Issue Triage   | ✅   | claude-haiku-4-5  | 38K       | $0.04
+2026-08-11 15:30 | 手动任务             | ✅   | claude-sonnet-4   | 156K      | $0.62
+2026-08-11 14:02 | PR Review Checker    | ❌超时| claude-sonnet-4  | 89K       | $0.36</pre>
+<p>右上角点 <strong>Export CSV</strong> 可以导出，放进 Excel 做月度成本分析。</p>
+<h3>成本控制：按任务等级选模型</h3>
+<p>最有效的省钱策略：<strong>不同任务用不同等级的模型</strong>。</p>
+<pre># config.toml — 多模型配置
+[llm]
+# 主任务：复杂推理、代码架构分析
+model = "anthropic/claude-sonnet-4-20250514"
+api_key = "sk-ant-xxx"
+
+[llm.routine]
+# 例行任务：Issue 分类、格式检查、文档生成
+model = "anthropic/claude-haiku-4-5-20251001"
+api_key = "sk-ant-xxx"
+
+[llm.local]
+# 敏感代码：本地运行，API 费用为零
+model = "openai/qwen3-coder:30b"
+api_key = "dummy"
+base_url = "http://host.docker.internal:11434/v1"</pre>
+<p><strong>参考成本估算：</strong></p>
+<table><tr><th>使用场景</th><th>推荐模型</th><th>每次任务</th><th>月成本估算</th></tr><tr><td>复杂功能开发（每天 5 次）</td><td>Sonnet 4</td><td>$0.30-0.80</td><td>$45-120</td></tr><tr><td>Issue 分类自动化（每天 1 次）</td><td>Haiku 4.5</td><td>$0.03-0.08</td><td>$1-3</td></tr><tr><td>PR 测试检查（每天 10 次 PR）</td><td>Haiku 4.5</td><td>$0.05-0.15</td><td>$15-45</td></tr><tr><td>本地模型（全部）</td><td>Qwen3-Coder 30B</td><td>$0</td><td>只算电费</td></tr></table>
+<h3>Activity Log 异常排查</h3>
+<p>Activity Log 里找 token 用量异常高的记录（单次超过 200K token），通常来自以下原因：</p>
+<p><strong>原因 1：任务描述太模糊，Agent 反复尝试</strong></p>
+<pre># 差：
+openhands -t "修一下那个 bug"
+
+# 好：
+openhands -t "修复 src/auth.ts 第 42 行的空指针异常，
+复现步骤：调用 login() 时 user 对象没有 email 字段时抛错。
+修复方案：加 optional chaining，user?.email"</pre>
+<p><strong>原因 2：没有设置迭代上限</strong></p>
+<pre># config.toml — 必加，尤其是 Automation 场景
+[core]
+max_iterations = 50      # 50 步还没搞定，就停下来
+
+[condenser]
+type = "llm"
+max_size = 80            # 超过 80 条事件，用便宜模型压缩历史</pre>
+<p><strong>原因 3：大文件被完整塞进上下文</strong></p>
+<p>OpenHands 读大文件（&gt;1000 行）时会全量传入上下文。如果你的项目有超大文件，在任务描述里明确告诉它只看哪些部分：</p>
+<pre>只看 src/api/routes.ts 里 /auth/* 相关的路由，不用读整个文件</pre>
+<h3>Automations 的适用场景与局限</h3>
+<p><strong>最适合自动化的任务：</strong></p>
+<ul><li>有明确判断标准的检查（测试覆盖、lint 错误、依赖更新）</li><li>格式化和分类工作（Issue 标签、PR 描述补全）</li><li>定期报告生成（代码统计、dependency audit）</li><li>重复性的、规则清晰的代码改动（批量 API 版本升级）</li></ul>
+<p><strong>不适合自动化的任务：</strong></p>
+<ul><li>需要理解业务背景的功能开发（Agent 没有你的产品知识）</li><li>涉及多团队协调的改动</li><li>任何会直接 merge 到 main 的操作（Automation 产出应该是 Draft PR，人工 Review 后再 merge）</li></ul>
+<p><strong>一个安全原则：Automation 只产 PR，不 merge。</strong> 让 Agent 负责"写建议"，人负责"做决策"。</p>
+    <div class="sales-card-lead">七章读完，装好、跑通、定时自动跑、钱花在哪，都过了一遍。下一步是把它真正用进团队和 CI。</div>
+    <div class="sales-card"><img src="assets/contact/sales-cards/amelia.jpg" alt="Amelia · 匠人学院 IT 顾问" /></div>
+  </div>
+</section>
+
+</main>
+
+<section class="page back-cover">
+  <div class="logo"><img src="assets/logo/logo-zh-white.png" alt="匠人学院" /></div>
+  <h2>学会了 OpenHands，怎么把这变成工作机会？</h2>
+  <p style="max-width: 78%;">这本手册的在线版在 jracademy.ai/wiki/openhands-guide，随官网更新。匠人学院还有 20+ 本同款 AI 工具指南（Claude Code、Cursor、Windsurf、Cline、CrewAI、Dify、Kiro、Aider、v0、Lovable…）和 AI Engineer 方向的项目制课程——想知道 OpenHands 搭起来的自动化 CI 流程怎么写进简历、怎么让面试官眼前一亮，来聊聊。</p>
+
+  <div class="sales-card" style="width: 88%;"><img src="assets/contact/sales-cards/angela.jpg" alt="Angela · IT Career Consultant · 匠人学院" /></div>
+
+  <div class="contact-bar" style="width: 88%;">
+    <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+    <div class="cb-body">
+      <div class="cb-title">扫码进社群，AI 编程工具实操答疑</div>
+      <div class="cb-desc">把这本 PDF 转给还在纠结要不要试 OpenHands 的同学和同事。</div>
+    </div>
+    <div class="cb-brand"><img src="assets/logo/jr-box.svg" alt="JR" /><span class="cb-url">jracademy.ai</span></div>
+  </div>
+
+  <p class="caption" style="color: rgba(255,255,255,0.5);">© JR Academy · 学 AI 来匠人 · 内容源自 jracademy.ai/wiki《OpenHands 实战指南》· 欢迎转发</p>
+</section>
+
+<script defer src="theme/reader.js"></script>
+<a href="OpenHands%20%E4%B8%AD%E6%96%87%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C%EF%BC%9A%E5%85%8D%E8%B4%B9%E5%BC%80%E6%BA%90%E7%9A%84%20AI%20%E8%87%AA%E4%B8%BB%E7%BC%96%E7%A8%8B%20Agent%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf" download style="position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:8px;background:#0D0F12;color:#fff;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(13,15,18,.35);text-decoration:none;font-family:Inter,'PingFang SC',sans-serif;">⬇️ 下载 PDF 版</a>
+</body>
+</html>

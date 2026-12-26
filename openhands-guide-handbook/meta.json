@@ -1,0 +1,22 @@
+{
+  "slug": "openhands-guide-handbook",
+  "title": "OpenHands 中文实战手册：免费开源的 AI 自主编程 Agent",
+  "subtitle": "MIT 开源 · 72K+ star · Docker 沙箱隔离 · 不锁模型，7 章覆盖 CodeAct Agent 核心架构、三种部署方式、GitHub Resolver 自动修 Issue、多模型省钱配置、Headless CI 集成、Planning Mode、Automations 成本追踪，从装好到团队落地完整指南",
+  "track": "T1",
+  "style": "handbook",
+  "mode": "flow",
+  "status": "draft",
+  "contact": {
+    "qr": "qr-amelia.png",
+    "salesCard": "amelia.jpg"
+  },
+  "sources": [
+    "jr-wiki/src/content/wiki/openhands-guide/01-what-is-openhands.md",
+    "jr-wiki/src/content/wiki/openhands-guide/02-getting-started.md",
+    "jr-wiki/src/content/wiki/openhands-guide/03-core-features.md",
+    "jr-wiki/src/content/wiki/openhands-guide/04-advanced-tips.md",
+    "jr-wiki/src/content/wiki/openhands-guide/05-faq.md",
+    "jr-wiki/src/content/wiki/openhands-guide/06-planning-mode.md",
+    "jr-wiki/src/content/wiki/openhands-guide/07-automations-cost-tracking.md"
+  ]
+}
