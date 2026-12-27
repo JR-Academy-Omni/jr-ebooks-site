@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base data-ebook-seo href="https://jracademy.ai/ebooks/aider-guide-handbook/" />
+<meta charset="UTF-8" />
+<title>Aider 中文实战手册：开源终端 AI 结对编程 | JR Academy</title>
+<link rel="stylesheet" href="theme/ebook.css" />
+<link rel="stylesheet" href="theme/flow-a4.css" />
+<!-- ebook-seo:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fffdf7" />
+<meta name="description" content="开源免费 · 100+ 模型随便切，7 章覆盖 Aider 核心架构、四大聊天模式、Repo Map 原理、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 与自动 Lint/Test 循环" />
+<meta name="author" content="JR Academy AI 教研组" />
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://jracademy.ai/ebooks/aider-guide-handbook" />
+<meta property="og:type" content="book" />
+<meta property="og:site_name" content="匠人学院·JR Academy" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:title" content="Aider 中文实战手册：开源终端 AI 结对编程 | JR Academy" />
+<meta property="og:description" content="开源免费 · 100+ 模型随便切，7 章覆盖 Aider 核心架构、四大聊天模式、Repo Map 原理、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 与自动 Lint/Test 循环" />
+<meta property="og:url" content="https://jracademy.ai/ebooks/aider-guide-handbook" />
+<meta property="og:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Aider 中文实战手册：开源终端 AI 结对编程 | JR Academy" />
+<meta name="twitter:description" content="开源免费 · 100+ 模型随便切，7 章覆盖 Aider 核心架构、四大聊天模式、Repo Map 原理、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 与自动 Lint/Test 循环" />
+<meta name="twitter:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jracademy.ai/ebooks/aider-guide-handbook#webpage","url":"https://jracademy.ai/ebooks/aider-guide-handbook","name":"Aider 中文实战手册：开源终端 AI 结对编程 | JR Academy","description":"开源免费 · 100+ 模型随便切，7 章覆盖 Aider 核心架构、四大聊天模式、Repo Map 原理、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 与自动 Lint/Test 循环","inLanguage":"zh-CN","mainEntity":{"@id":"https://jracademy.ai/ebooks/aider-guide-handbook#book"},"isPartOf":{"@type":"WebSite","name":"匠人学院·JR Academy","url":"https://jracademy.ai"}},{"@type":"Book","@id":"https://jracademy.ai/ebooks/aider-guide-handbook#book","name":"Aider 中文实战手册：开源终端 AI 结对编程","abstract":"开源免费 · 100+ 模型随便切，7 章覆盖 Aider 核心架构、四大聊天模式、Repo Map 原理、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 与自动 Lint/Test 循环","inLanguage":"zh-CN","url":"https://jracademy.ai/ebooks/aider-guide-handbook","author":{"@type":"Organization","name":"JR Academy AI 教研组"},"publisher":{"@type":"Organization","name":"匠人学院·JR Academy","url":"https://jracademy.ai"},"encoding":{"@type":"MediaObject","contentUrl":"https://jracademy.ai/ebooks/aider-guide-handbook/Aider%20%E4%B8%AD%E6%96%87%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C%EF%BC%9A%E5%BC%80%E6%BA%90%E7%BB%88%E7%AB%AF%20AI%20%E7%BB%93%E5%AF%B9%E7%BC%96%E7%A8%8B%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf","encodingFormat":"application/pdf"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"匠人学院","item":"https://jracademy.ai"},{"@type":"ListItem","position":2,"name":"电子书","item":"https://jracademy.ai/ebooks"},{"@type":"ListItem","position":3,"name":"Aider 中文实战手册：开源终端 AI 结对编程","item":"https://jracademy.ai/ebooks/aider-guide-handbook"}]}]}</script>
+<style data-ebook-web-layout>
+.ebook-navigation { position:sticky; top:0; z-index:1100; display:flex; align-items:center; justify-content:space-between; gap:12px; box-sizing:border-box; padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left)); min-height:52px; background:#fffdf7; border-bottom:1px solid #deded5; color:#191b22; font:14px/1.4 sans-serif; }
+.ebook-navigation a { display:flex; min-height:48px; align-items:center; color:#1555aa; text-decoration:none; flex-shrink:0; }
+.ebook-navigation span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; min-width:0; }
+.ebook-navigation a:focus-visible { outline:3px solid #1555aa; outline-offset:2px; }
+body.reader-mode .ebook-navigation { position:fixed; top:0; left:0; right:0; }
+@media print { .ebook-navigation { display:none !important; } }
+@media screen and (max-width: 840px) {
+  body { overflow-wrap: anywhere; }
+  body .ghost { right: 0; max-width: 100%; overflow: hidden; }
+  body .marquee { transform: none; }
+  body table { display: block; max-width: 100%; overflow-x: auto; }
+  body .hero-flex > div, body .ch-head > div { min-width: 0; }
+  body .source-list a { overflow-wrap: anywhere; }
+  body .back-logo { max-width: 100%; height: auto; }
+  body .chart { max-width: 100%; overflow-x: auto; }
+  body:has(main.flow) > .page { zoom: var(--ebook-cover-scale, 1); }
+  body main.flow { box-sizing: border-box; width: calc(100% - 24px); max-width: 760px; padding: 24px 18px 150px; overflow-wrap: anywhere; }
+  main.flow p, main.flow li { font-size: 15px; }
+  main.flow .stat-grid, main.flow .duo-path { grid-template-columns: 1fr; }
+  main.flow img { max-width: 100%; object-fit: contain; }
+  main.flow table { display: block; max-width: 100%; overflow-x: auto; }
+  main.flow pre { max-width: 100%; overflow-x: auto; }
+  body .reader-bar { bottom:calc(8px + env(safe-area-inset-bottom)); max-width:calc(100% - 24px); gap:2px; padding:7px 8px; }
+  body .reader-bar .rd-sep { display:none; }
+  body .reader-bar .rd-toggle { white-space:nowrap; flex-shrink:0; }
+  body .reader-bar button, body .reader-bar .rd-toggle { min-width:44px; min-height:44px; touch-action:manipulation; }
+  body a[download] { bottom:calc(18px + env(safe-area-inset-bottom)) !important; min-height:44px; box-sizing:border-box; }
+  body:has(.reader-bar) a[download] { bottom:calc(80px + env(safe-area-inset-bottom)) !important; right: 16px !important; padding: 10px 16px !important; }
+  body.reader-mode .page { transform:translate(-50%,-50%) scale(calc(var(--reader-scale,1) * .8)); }
+  body:has(.ebook-navigation):not(.reader-mode) { padding-bottom:calc(140px + env(safe-area-inset-bottom)); }
+}
+</style>
+<script>
+(() => {
+  const fitCover = () => document.documentElement.style.setProperty('--ebook-cover-scale', String(Math.min(1, (innerWidth - 32) / (210 * 96 / 25.4))));
+  fitCover();
+  addEventListener('resize', fitCover);
+  addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('nav');
+    nav.className = 'ebook-navigation';
+    nav.setAttribute('aria-label', '电子书导航');
+    const back = document.createElement('a');
+    back.href = 'https://jracademy.ai/ebooks';
+    back.textContent = '‹ 书架';
+    const title = document.createElement('span');
+    title.textContent = "Aider 中文实战手册：开源终端 AI 结对编程";
+    const home = document.createElement('a');
+    home.href = 'https://jracademy.ai';
+    home.textContent = '官网 ↗';
+    nav.append(back, title, home);
+    document.body.prepend(nav);
+  });
+})();
+</script>
+<!-- ebook-seo:end -->
+<link rel="icon" type="image/svg+xml" href="https://jracademy.ai/ebooks/theme/assets/logo/jr-box.svg" />
+<!-- reading-edition:start -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/tokens/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/styles/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reading-edition.css" />
+<script type="application/json" id="reading-edition-info">{"title": "Aider 中文实战手册：开源终端 AI 结对编程", "description": "开源免费 · 100+ 模型随便切，7 章覆盖 Aider 核心架构、四大聊天模式、Repo Map 原理、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 与自动 Lint/Test 循环"}</script>
+<script defer src="https://jracademy.ai/ebooks/theme/reading-edition.js"></script>
+<!-- reading-edition:end -->
+</head>
+<body>
+<img class="jr-wm" src="assets/logo/jr-box.svg" alt="" />
+
+<section class="page cover2 ebook-draft-cover">
+  <div class="cv2-ghost">Aider</div>
+  <div class="cv2-head">
+    <img src="https://jracademy.ai/ebooks/theme/assets/logo/logo-zh-full.svg" alt="匠人学院" />
+    <span class="cv2-sticker">🤖 2026 实操版</span>
+  </div>
+  <div class="cv2-body">
+    <div class="cv2-kicker">开源免费 · 100+ 模型随便切 · 终端里的 AI 结对编程搭档</div>
+    <h1 class="cv2-title" style="margin:3mm 0 0"><em>Aider</em><br/><span class="cv2-marker">中文实战手册</span></h1>
+    <div class="cv2-bar"></div>
+    <p class="cv2-sub">7 章覆盖 Aider 核心架构、10 分钟快速上手、四大聊天模式、Repo Map 原理、Git 集成、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 和自动 Lint/Test 循环，命令和配置全可复制。</p>
+    <div class="cv2-chips">
+      <span class="chip">🤖 Architect 双模型</span>
+      <span class="chip">🗺️ Repo Map 全局地图</span>
+      <span class="chip">💰 费用透明可控</span>
+    </div>
+    <div class="cv2-diecut">工具免费，模型你选，成本你控</div>
+  </div>
+  <span class="cv2-holo">⌨️</span>
+  <img class="cv2-mascot" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="牛小匠" />
+  <div class="cv2-domain">jracademy.ai · 在线版随官网更新 /wiki/aider-guide</div>
+  <div class="cv2-strip"><span>学 AI 来匠人 <i>✦</i> Aider 中文手册 <i>✦</i> JRACADEMY.AI <i>✦</i> 开源 AI 结对编程 <i>✦</i> 学 AI 来匠人 <i>✦</i></span></div>
+</section>
+
+<main class="flow">
+<div class="book-toc">
+  <div class="ch-num">CONTENTS</div>
+  <h2>目录（7 章）</h2>
+  <a href="#ch1"><span class="num">01</span>🤖 Aider 是什么：终端里的 AI 结对编程搭档</a>
+  <a href="#ch2"><span class="num">02</span>🚀 安装配置：10 分钟跑起来你的第一个 Aider 项目</a>
+  <a href="#ch3"><span class="num">03</span>⚙️ 核心功能：四大模式、Repo Map 和 Git 集成</a>
+  <a href="#ch4"><span class="num">04</span>🎯 进阶技巧：Architect Mode、成本优化和实战工作流</a>
+  <a href="#ch5"><span class="num">05</span>💡 常见问题、定价与选型建议</a>
+  <a href="#ch6"><span class="num">06</span>👀 Watch Mode：在 IDE 里写 AI 注释，让 Aider 自动改代码</a>
+  <a href="#ch7"><span class="num">07</span>🔁 自动 Lint/Test 循环：让 Aider 发现错误、修复错误、再验证</a>
+</div>
+
+<section class="ch" id="how">
+  <div class="wrap">
+    <h2>📖 这本手册怎么读</h2>
+    <div class="card">
+      <p>这本书和官网 wiki《Aider AI 结对编程指南》同源（jracademy.ai/wiki/aider-guide，免费、不用注册，官网那份持续更新）。完全没用过 Aider 的，第 1 章搞清楚它和 Cursor、Claude Code 的区别，第 2 章 10 分钟装好配好跑起第一个项目；日常使用的核心是第 3 章的四大聊天模式和 Repo Map；想节省成本或做大型重构的，第 4 章的 Architect Mode 和成本优化必看；选型对比和常见坑在第 5 章，定价表和决策树帮你判断适不适合用 Aider。</p>
+    </div>
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+      <div><div class="t">💬 想在终端里用 AI 写代码？扫码进群问</div><div class="d">群里每周分享 Aider、Cursor、Claude Code、Windsurf 真实对比和使用技巧，有问题直接问。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="ch1">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 01</div>
+        <h2>🤖 Aider 是什么：终端里的 AI 结对编程搭档</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+<h3>Aider 一句话介绍</h3>
+<p>Aider 是一个开源的终端 AI 结对编程工具，由 Paul Gauthier 创建，GitHub 44k+ stars，Apache 2.0 协议。它的核心理念很简单：<strong>在终端里跟 AI 聊天，AI 直接改你的代码，每次改动自动 git commit</strong>。</p>
+<figure class="figure"><img src="screenshot.png" alt="Aider 终端界面" /><div class="figcap">Aider 终端界面</div></figure>
+<p>和其他 AI 编程工具不同，Aider 不绑定任何一家模型厂商。你可以接 Claude、GPT、Gemini、DeepSeek、甚至本地跑的 Ollama 模型——换个 API key 就行，模型随便切。这意味着你永远有选择权，不被任何平台锁定。</p>
+<h3>核心架构</h3>
+<p>Aider 的工作方式可以用三层来理解：</p>
+<pre>┌──────────────────────────────────┐
+│         Chat Interface           │  ← 终端对话 / 浏览器 UI
+├──────────────────────────────────┤
+│     Repo Map (tree-sitter AST)   │  ← 代码库全局地图
+├──────────────────────────────────┤
+│      Git Integration Layer       │  ← 自动 commit / diff / undo
+└──────────────────────────────────┘</pre>
+<ul><li><strong>Chat Interface</strong>：你在终端（或浏览器模式）跟 AI 对话，描述需求或 bug，AI 直接生成代码改动</li><li><strong>Repo Map</strong>：Aider 用 tree-sitter 解析整个代码库的 AST，生成一份精简的"地图"——包含所有文件的类名、函数签名、类型定义。这份地图每轮对话都会发给模型，让 AI 知道项目全貌，不只看你手动添加的文件</li><li><strong>Git Layer</strong>：每次 AI 改代码，Aider 自动生成一条语义化的 commit message 并提交。改错了？<code>/undo</code> 一键回滚。所有改动都有 git 历史可追溯</li></ul>
+<h3>和 Cursor、Claude Code 的区别</h3>
+<p>2026 年 AI 编程工具三大流派：GUI IDE（Cursor/Windsurf）、终端 Agent（Claude Code）、终端结对编程（Aider）。</p>
+<table><tr><th>特性</th><th>Aider</th><th>Cursor</th><th>Claude Code</th></tr><tr><td>本质</td><td>开源终端工具</td><td>VS Code fork IDE</td><td>Anthropic 官方终端 Agent</td></tr><tr><td>模型支持</td><td>100+ 模型随便切</td><td>内置几家主流</td><td>只用 Claude</td></tr><tr><td>费用</td><td>免费 + 自付 API</td><td>$0-200/月订阅制</td><td>$20-100/月订阅</td></tr><tr><td>Git 集成</td><td>自动 commit，每步可回滚</td><td>Checkpoint 快照</td><td>自动 commit</td></tr><tr><td>独家能力</td><td>Architect 双模型、Repo Map</td><td>Background Agent、Tab 补全</td><td>Extended Thinking</td></tr><tr><td>Token 效率</td><td>高（diff 格式省 4x token）</td><td>中等</td><td>较高</td></tr><tr><td>上手门槛</td><td>需要终端经验</td><td>零门槛 GUI</td><td>需要终端经验</td></tr></table>
+<p>实际选型建议：</p>
+<ul><li><strong>日常写业务代码</strong>：Cursor 体验最丝滑，GUI + Tab 补全 + 插件生态无敌</li><li><strong>大型重构和复杂推理</strong>：Claude Code 的 Extended Thinking 碾压</li><li><strong>想省钱 + 想自由切模型</strong>：Aider 是唯一选择——工具免费，API 费用透明可控</li><li><strong>最佳组合</strong>：Cursor 写代码 + Aider 做 review 和重构，两者互补</li></ul>
+<pre># 三者定位速查
+# GUI 党 + 预算充足     → Cursor
+# 终端党 + Claude 深度用户 → Claude Code
+# 终端党 + 多模型 + 省钱   → Aider
+# 高阶玩法：Cursor + Aider 双开</pre>
+<h3>谁适合用 Aider</h3>
+<ul><li><strong>终端重度用户</strong>：tmux / zsh / Vim 党，不想离开终端就能让 AI 改代码</li><li><strong>预算敏感的开发者</strong>：工具本身免费，API 费用按需付，月均 $50-200 就能高强度使用</li><li><strong>多模型玩家</strong>：今天用 Claude Sonnet 写代码，明天用 DeepSeek 省钱，后天试 Gemini 的长上下文——一个工具全搞定</li><li><strong>开源贡献者</strong>：Aider 本身就是开源的，社区活跃，PR 欢迎，你可以自己加功能</li><li><strong>CI/CD 集成需求</strong>：终端工具天然适合脚本化，可以嵌入自动化流程</li></ul>
+<p>不太适合：完全不用终端的人（建议先看我们的 <a href="/wiki/cursor-guide">Cursor 指南</a>）；只用一家模型且预算不是问题的人（Claude Code 更省心）。</p>
+  </div>
+</section>
+
+<section class="ch" id="ch2">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 02</div>
+        <h2>🚀 安装配置：10 分钟跑起来你的第一个 Aider 项目</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+<h3>安装 Aider</h3>
+<p>Aider 是 Python 包，要求 Python 3.10-3.12。推荐用官方安装器，一行命令搞定：</p>
+<figure class="figure"><img src="browser.jpg" alt="Aider 浏览器模式界面" /><div class="figcap">Aider 浏览器模式界面</div></figure>
+<pre>
+# 方式一：官方安装器（推荐，自动处理依赖）
+python -m pip install aider-install &amp;&amp; aider-install
+
+# 方式二：pipx（隔离环境，不污染系统 Python）
+pipx install aider-chat
+
+# 方式三：Homebrew（macOS，可能落后上游 1-2 周）
+brew install aider
+
+# 方式四：pip 直接装
+pip install aider-chat</pre>
+<p>验证安装：</p>
+<pre>aider --version
+# aider v0.86.2</pre>
+<h3>配置 API Key</h3>
+<p>Aider 本身免费，但需要你自己的 LLM API key。支持三种配置方式：</p>
+<h4>方式一：环境变量（推荐）</h4>
+<pre>
+# 在 .bashrc / .zshrc 里加：
+export ANTHROPIC_API_KEY=sk-ant-xxx     # Claude
+export OPENAI_API_KEY=sk-xxx            # GPT
+export DEEPSEEK_API_KEY=xxx             # DeepSeek
+export GEMINI_API_KEY=xxx               # Gemini</pre>
+<h4>方式二：命令行参数</h4>
+<pre>
+aider --api-key anthropic=sk-ant-xxx
+aider --api-key openai=sk-xxx</pre>
+<h4>方式三：配置文件</h4>
+<p>在项目根目录或 <code>~</code> 下创建 <code>.aider.conf.yml</code>：</p>
+<pre>
+# .aider.conf.yml
+anthropic-api-key: sk-ant-xxx
+model: sonnet
+auto-commits: true
+dark-mode: true</pre>
+<h3>连接不同模型</h3>
+<p>Aider 支持 100+ 模型，这里列几个最常用的：</p>
+<pre>
+# Claude Sonnet（性价比之王，日常首选）
+aider --model sonnet
+
+# Claude Opus（最强推理，复杂任务用）
+aider --model opus
+
+# GPT-4o
+aider --model gpt-4o
+
+# DeepSeek（便宜，中文好）
+aider --model deepseek
+
+# Google Gemini（超长上下文 200k）
+aider --model gemini/gemini-2.5-pro
+
+# 本地模型（Ollama）
+aider --model ollama/deepseek-coder-v2</pre>
+<p>切模型就是换个参数，不用改任何代码或配置。这是 Aider 最大的灵活性优势。</p>
+<h3>第一个项目实战</h3>
+<p>来，10 分钟做一个 Flask TODO API：</p>
+<pre>
+# 1. 创建项目目录
+mkdir my-todo-api &amp;&amp; cd my-todo-api
+git init
+
+# 2. 启动 Aider（用 Claude Sonnet）
+aider --model sonnet</pre>
+<p>进入 Aider 后，直接用自然语言描述需求：</p>
+<pre>
+&gt; 用 Flask 创建一个 TODO API，要有增删改查四个接口，
+  数据存内存就行。加上基本的错误处理和 JSON 响应。</pre>
+<p>Aider 会自动：一、创建 <code>app.py</code>，写好完整的 Flask 应用；二、创建 <code>requirements.txt</code>，列出依赖；三、自动 <code>git add</code> + <code>git commit</code>，commit message 是 AI 生成的语义化描述。</p>
+<p>你可以继续聊：</p>
+<pre>
+&gt; 加个 /health 健康检查接口，再写几个 pytest 测试用例
+
+&gt; /run pip install -r requirements.txt
+&gt; /run python app.py
+&gt; /test pytest</pre>
+<p>每一步改动都自动 commit，改错了随时 <code>/undo</code>。</p>
+<h3>浏览器模式</h3>
+<p>不想在终端里看代码？Aider 还有浏览器模式：</p>
+<pre>aider --browser --model sonnet</pre>
+<p>会自动打开 <code>http://localhost:8501</code>，在浏览器里有个更友好的聊天界面，左边文件树，右边对话框。功能和终端模式完全一样，只是 UI 更直观。</p>
+<h3>项目级配置</h3>
+<p>在项目根目录放 <code>.aider.conf.yml</code>，团队成员 clone 下来就能用统一配置：</p>
+<pre>
+# .aider.conf.yml — 项目级配置示例
+model: sonnet
+weak-model: haiku
+auto-commits: true
+dark-mode: true
+lint-cmd: "ruff check"
+test-cmd: "pytest -x"
+map-tokens: 2048</pre>
+<table><tr><th>配置项</th><th>作用</th><th>推荐值</th></tr><tr><td><code>model</code></td><td>主模型</td><td><code>sonnet</code>（性价比）或 <code>opus</code>（复杂任务）</td></tr><tr><td><code>weak-model</code></td><td>轻量任务模型（commit msg、摘要）</td><td><code>haiku</code>（最便宜）</td></tr><tr><td><code>auto-commits</code></td><td>是否自动提交</td><td><code>true</code></td></tr><tr><td><code>map-tokens</code></td><td>Repo Map token 预算</td><td><code>2048</code>（中大型项目）</td></tr><tr><td><code>lint-cmd</code></td><td>lint 命令</td><td>按项目配</td></tr><tr><td><code>test-cmd</code></td><td>测试命令</td><td>按项目配</td></tr></table>
+<p>配置文件搜索顺序：<code>~/.aider.conf.yml</code> → 项目 git 根目录 → 当前目录。后面的覆盖前面的，所以项目配置优先级最高。</p>
+  </div>
+</section>
+
+<section class="ch" id="ch2-contact">
+  <div class="wrap">
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-rain.png" alt="Rain · 匠人学院 IT 顾问微信" />
+      <div><div class="t">🛠️ 想把 Aider 用进实际项目？扫码进群</div><div class="d">群里分享 Aider 实战案例：从 Bug 修复到框架迁移，从 Watch 模式联动到 CI/CD 集成。有问题直接问。</div></div>
+    </div>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/learn/prompt-master" target="_blank" rel="noopener">🧑‍💻 光看不动手没用：Prompt Master / LLM Lab / Vibe Coding 三个浏览器内实验室，边读边跑 <span>→</span></a></section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🎬 还没准备好 cohort？先上入门自学课</h4>
+    <p>AI Engineer 入门（RAG 方向）：4 周 52 小时视频 + 25 个浏览器内 Lab + AI Tutor 即时答疑，自己掌握节奏，是 Bootcamp 的官方前置课。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/program-course/ai-engineer-rag" target="_blank" rel="noopener">看课程介绍 →</a>
+</aside>
+
+<section class="ch" id="ch3">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 03</div>
+        <h2>⚙️ 核心功能：四大模式、Repo Map 和 Git 集成</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-pen-book.png" alt="" />
+    </div>
+<h3>四大聊天模式</h3>
+<p>Aider 有四种聊天模式，每种模式决定了 AI 的行为方式。这是 Aider 最核心的设计。</p>
+<figure class="figure"><img src="robot-ast.png" alt="Aider Repo Map 概念" /><div class="figcap">Aider Repo Map 概念</div></figure>
+<h4>Code 模式（默认）</h4>
+<pre>
+aider --model sonnet
+# 进入后默认就是 code 模式</pre>
+<p>AI 直接编辑你的文件。你说"把这个函数改成异步的"，AI 生成 SEARCH/REPLACE 块，Aider 应用到文件里，自动 commit。这是最常用的模式。</p>
+<pre>&gt; 把 getUserById 改成 async，用 await 替换回调</pre>
+<h4>Ask 模式</h4>
+<pre>
+# 在对话中切换
+&gt; /ask 这段代码的时间复杂度是多少？有没有更好的写法？</pre>
+<p>只讨论，不改文件。适合代码审查、理解逻辑、讨论方案。AI 能看到你添加的所有文件和 Repo Map，但不会动任何代码。实战用法：先 <code>/ask</code> 讨论方案，确认思路后切回 <code>/code</code> 执行。</p>
+<h4>Architect 模式（杀手锏）</h4>
+<pre>aider --architect --model opus --editor-model sonnet</pre>
+<p>这是 Aider 的独家功能。两个模型协作：一是 Architect 模型（如 Opus）负责思考方案，输出高层描述"应该怎么改"；二是 Editor 模型（如 Sonnet）负责把方案翻译成具体的代码编辑。为什么这么设计？强模型擅长推理但贵，弱模型擅长格式化输出但便宜。Architect 模式让强模型只负责"想"，便宜模型负责"写"，效果好还省钱。</p>
+<pre>&gt; 重构整个认证模块，把 session-based 改成 JWT，
+  要支持 refresh token 和黑名单机制</pre>
+<p>Architect 模型会先输出一份详细的重构计划，Editor 模型再逐文件生成代码改动。对于跨多文件的大改动特别有效。</p>
+<h4>Help 模式</h4>
+<pre>&gt; /help 怎么配置 lint 自动修复？</pre>
+<p>问 Aider 本身的使用问题。不涉及你的代码。</p>
+<h3>文件管理</h3>
+<p>Aider 需要知道你在"聊"哪些文件：</p>
+<pre>
+# 添加文件到对话（AI 可以读+写）
+&gt; /add src/auth.py src/models/user.py
+
+# 只读添加（AI 能看但不能改，适合参考文件）
+&gt; /read-only src/config.py
+
+# 从对话中移除
+&gt; /drop src/auth.py
+
+# 查看当前对话中的文件
+&gt; /ls
+
+# 用通配符批量添加
+&gt; /add src/components/*.tsx
+&gt; /add tests/
+
+# 添加 URL 内容作为上下文
+&gt; /web https://docs.python.org/3/library/asyncio.html</pre>
+<p>关键概念：<strong>只有 <code>/add</code> 的文件 AI 才能编辑</strong>。但 Repo Map 让 AI 能"看到"整个项目的结构，所以它知道去引用哪些文件、调用哪些函数。</p>
+<h3>Repo Map 工作原理</h3>
+<p>Repo Map 是 Aider 的核心创新。每轮对话，Aider 会发三样东西给模型：</p>
+<pre>
+┌─────────────────────────────────────────────────┐
+│  1. /add 的文件完整内容                            │
+│  2. Repo Map（其余文件的类/函数/类型签名摘要）        │
+│  3. 对话历史                                      │
+└─────────────────────────────────────────────────┘</pre>
+<p>Repo Map 用 tree-sitter 解析所有代码文件的 AST，提取出：类名和方法签名、函数名和参数、类型定义和导出、模块间的引用关系。这样 AI 不需要看完所有代码，只看"地图"就知道项目里有什么、在哪里、怎么调用。</p>
+<p>控制 Repo Map 大小：</p>
+<pre>
+# .aider.conf.yml
+map-tokens: 2048    # 默认值，中型项目够用
+map-tokens: 4096    # 大型项目，给更多上下文
+map-tokens: 0       # 关闭 Repo Map（省 token 但效果变差）</pre>
+<h3>Git 集成</h3>
+<p>Git 是 Aider 的安全网。每次 AI 改代码，Aider 都会：一、应用代码改动到文件；二、自动 <code>git add</code> 改动的文件；三、生成语义化 commit message；四、自动 <code>git commit</code>。</p>
+<pre>
+# 查看最近的 AI commit
+&gt; /git log --oneline -5
+# a1b2c3d feat: add JWT authentication middleware
+# d4e5f6a refactor: extract token validation to utils
+
+# 撤销最近一次 AI 改动
+&gt; /undo
+
+# 查看当前 diff
+&gt; /diff
+
+# 关闭自动提交，手动控制
+aider --no-auto-commits --model sonnet
+&gt; /commit  # 手动提交当前改动</pre>
+<p>这意味着你可以放心让 AI 大胆改——改坏了 <code>/undo</code> 就回来了，比 <code>Ctrl+Z</code> 靠谱得多。</p>
+<h3>常用命令速查</h3>
+<p>Aider 内置 40+ 命令，这些是最常用的：</p>
+<table><tr><th>命令</th><th>作用</th><th>使用频率</th></tr><tr><td><code>/add &lt;file&gt;</code></td><td>添加文件到对话</td><td>⭐⭐⭐</td></tr><tr><td><code>/drop &lt;file&gt;</code></td><td>移除文件</td><td>⭐⭐⭐</td></tr><tr><td><code>/ask &lt;问题&gt;</code></td><td>只问不改</td><td>⭐⭐⭐</td></tr><tr><td><code>/code</code></td><td>切回代码编辑模式</td><td>⭐⭐</td></tr><tr><td><code>/architect</code></td><td>切到 Architect 模式</td><td>⭐⭐</td></tr><tr><td><code>/undo</code></td><td>撤销最近一次 AI commit</td><td>⭐⭐⭐</td></tr><tr><td><code>/diff</code></td><td>查看当前改动</td><td>⭐⭐</td></tr><tr><td><code>/run &lt;cmd&gt;</code></td><td>执行 shell 命令</td><td>⭐⭐⭐</td></tr><tr><td><code>/test &lt;cmd&gt;</code></td><td>跑测试，失败自动让 AI 修</td><td>⭐⭐</td></tr><tr><td><code>/lint</code></td><td>跑 linter，有问题自动修</td><td>⭐⭐</td></tr><tr><td><code>/read-only &lt;file&gt;</code></td><td>只读添加参考文件</td><td>⭐⭐</td></tr><tr><td><code>/web &lt;url&gt;</code></td><td>抓网页内容作为上下文</td><td>⭐</td></tr><tr><td><code>/clear</code></td><td>清空对话历史</td><td>⭐</td></tr><tr><td><code>/tokens</code></td><td>查看当前 token 用量</td><td>⭐</td></tr><tr><td><code>/model &lt;name&gt;</code></td><td>运行时切换模型</td><td>⭐</td></tr></table>
+<p><code>/test</code> 特别强大：它跑测试，如果失败，自动把错误信息喂给 AI 让它修。你可以循环 <code>/test</code> 直到全绿。</p>
+
+    <p class="sales-card-lead">🎯 学会了 Aider，下一步想把这些技能转成工作机会？Amelia 来帮你规划：</p>
+    <div class="sales-card"><img src="assets/contact/sales-cards/amelia.jpg" alt="Amelia · IT 顾问 · 匠人学院" /></div>
+  </div>
+</section>
+
+<section class="ch" id="ch4">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 04</div>
+        <h2>🎯 进阶技巧：Architect Mode、成本优化和实战工作流</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+<h3>Architect Mode 深度解析</h3>
+<p>Architect Mode 是 Aider 的杀手级功能——两个模型协作，一个负责思考，一个负责编码。</p>
+<figure class="figure"><img src="architect.jpg" alt="Aider Architect Mode 基准测试" /><div class="figcap">Aider Architect Mode 基准测试</div></figure>
+<h4>最佳模型搭配</h4>
+<pre>
+# 搭配一：性价比之王
+aider --architect --model sonnet --editor-model sonnet
+
+# 搭配二：复杂任务最强
+aider --architect --model opus --editor-model sonnet
+
+# 搭配三：省钱方案
+aider --architect --model sonnet --editor-model haiku
+
+# 搭配四：DeepSeek 极致省钱
+aider --architect --model deepseek --editor-model deepseek</pre>
+<p>Architect 模型不需要遵守严格的编辑格式，它只输出自然语言方案描述。Editor 模型负责把方案翻译成 SEARCH/REPLACE 块。这样 Architect 模型可以发挥最大的推理能力，不受格式约束。</p>
+<h4>什么时候用 Architect</h4>
+<ul><li>跨 5+ 文件的重构 → 用 Architect</li><li>改一个函数的 bug → 普通 Code 模式够了</li><li>设计新功能的架构 → 先 <code>/ask</code> 讨论，再 Architect 执行</li><li>迁移框架（React Class → Hooks、Express → Fastify）→ 必须 Architect</li></ul>
+<h3>模型选型与 Benchmark</h3>
+<p>Aider 维护了一个公开的 LLM Leaderboard（<code>aider.chat/docs/leaderboards</code>），用 Exercism 编程练习测试各模型的代码编辑能力。</p>
+<h4>2026 年模型推荐</h4>
+<pre>
+# 日常开发（高性价比）
+aider --model sonnet
+# Claude Sonnet：benchmark 得分高，速度快，价格合理
+
+# 复杂推理和大型重构
+aider --model opus
+# Claude Opus：最强推理能力，贵但值
+
+# 预算紧张
+aider --model deepseek
+# DeepSeek：便宜到离谱，中文理解力强，适合简单任务
+
+# 超长上下文（大文件、长对话）
+aider --model gemini/gemini-2.5-pro
+# Gemini：200k context window，处理大文件不截断</pre>
+<h4>三模型槽位系统</h4>
+<table><tr><th>槽位</th><th>用途</th><th>推荐配置</th></tr><tr><td><code>--model</code></td><td>主模型，负责核心编码</td><td><code>sonnet</code> 或 <code>opus</code></td></tr><tr><td><code>--weak-model</code></td><td>轻量任务（commit msg、对话摘要）</td><td><code>haiku</code>（最便宜）</td></tr><tr><td><code>--editor-model</code></td><td>Architect 模式的代码生成</td><td><code>sonnet</code></td></tr></table>
+<pre>
+# .aider.conf.yml — 推荐三模型配置
+model: sonnet
+weak-model: haiku
+editor-model: sonnet</pre>
+<h3>Token 成本优化</h3>
+<p>Aider 的一大优势是费用完全透明——你看得到每轮对话花了多少 token。</p>
+<pre>
+# 对话中随时查看
+&gt; /tokens
+# Tokens: 12,345 sent, 2,456 received
+# Cost: $0.08 this session</pre>
+<h4>省钱技巧</h4>
+<p>一、用 diff 编辑格式。Aider 支持两种编辑格式：<code>whole</code>（把整个文件内容发给模型，简单但费 token）和 <code>diff</code>（只发改动部分，省 4x token）。大多数现代模型都能稳定处理 diff 格式。</p>
+<pre>aider --edit-format diff --model sonnet</pre>
+<p>二、控制 Repo Map 大小。</p>
+<pre>
+# 小项目（&lt;50 文件）
+map-tokens: 1024
+
+# 中型项目（50-200 文件）
+map-tokens: 2048
+
+# 大型项目（200+ 文件）— 需要更多上下文
+map-tokens: 4096</pre>
+<p>三、及时 <code>/drop</code> 不需要的文件。对话中的文件越少，每轮发送的 token 越少。四、<code>/clear</code> 重置长对话。对话超过 20 轮后，历史消息会消耗大量 token，话题已经转移就 <code>/clear</code> 清空重来。五、合理用 <code>weak-model: haiku</code> 处理 commit message 和摘要。</p>
+<h4>月费估算</h4>
+<table><tr><th>使用强度</th><th>日均花费</th><th>月均花费</th><th>典型配置</th></tr><tr><td>轻度（1-2 小时）</td><td>$2-5</td><td>$50-100</td><td>Sonnet + Haiku</td></tr><tr><td>中度（3-5 小时）</td><td>$5-15</td><td>$150-300</td><td>Sonnet + Haiku</td></tr><tr><td>重度（全天）</td><td>$15-40</td><td>$300-600</td><td>Opus + Sonnet</td></tr><tr><td>极致省钱</td><td>$0.5-2</td><td>$15-50</td><td>DeepSeek</td></tr></table>
+<h3>五大实战工作流</h3>
+<h4>工作流一：Bug 修复</h4>
+<pre>
+aider --model sonnet
+&gt; /add src/utils/parser.py
+&gt; /test pytest tests/test_parser.py
+# 测试失败，Aider 自动把错误日志喂给 AI
+# AI 分析错误原因，修复代码，自动 commit
+&gt; /test pytest tests/test_parser.py
+# 全绿 ✅</pre>
+<h4>工作流二：代码审查</h4>
+<pre>
+aider --model opus
+&gt; /add src/api/endpoints.py
+&gt; /ask 审查这段代码：安全性、性能、可读性。列出所有问题并按严重程度排序。
+# AI 给出详细审查报告
+&gt; 按你的建议修复所有 High 级别问题
+# AI 自动修复并 commit</pre>
+<h4>工作流三：添加测试</h4>
+<pre>
+aider --model sonnet
+&gt; /add src/services/payment.py
+&gt; /read-only src/models/order.py
+&gt; 给 payment.py 写完整的单元测试：覆盖正常流程、边界条件、异常处理。用 pytest + mock，mock 外部 API 调用。</pre>
+<h4>工作流四：框架迁移</h4>
+<pre>
+aider --architect --model opus --editor-model sonnet
+&gt; /add src/components/*.jsx
+&gt; 把所有 Class Component 迁移到 Functional Component + Hooks。保持所有功能不变，一个文件一个文件来。</pre>
+<h4>工作流五：文档生成</h4>
+<pre>
+aider --model sonnet
+&gt; /add src/api/**/*.py
+&gt; /ask 分析所有 API 端点，列出路径、方法、参数和返回值
+&gt; 基于这个分析，生成一份 OpenAPI 3.0 规范的 YAML 文件</pre>
+<h3>Watch 模式：和 IDE 联动</h3>
+<p>Aider 可以和任何编辑器配合：</p>
+<pre>aider --watch --model sonnet</pre>
+<p>在 VS Code 或 Vim 里写代码时，加一行 <code># aider: 把这个改成异步</code> 注释，保存文件，Aider 会自动检测到并执行。你甚至不需要切到终端窗口。</p>
+  </div>
+</section>
+
+<section class="ch" id="ch4-contact">
+  <div class="wrap">
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+      <div><div class="t">💸 在乎 AI 工具的使用成本？扫码进群交流</div><div class="d">群里有 Aider、Claude Code、Cursor 的成本对比实测数据，哪个场景用哪个工具最省钱，一起讨论。</div></div>
+    </div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🧪 10 分钟测出你的 AI Engineer 缺口</h4>
+    <p>官网的 77 项能力自测（五大支柱逐项点选），已有 2,300+ 人做过。测完直接看出你该补哪根柱子，免费不用注册。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/learn/ai-engineer" target="_blank" rel="noopener">去做测试 →</a>
+</aside>
+
+<section class="ch" id="ch5">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 05</div>
+        <h2>💡 常见问题、定价与选型建议</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+<h3>常见问题</h3>
+<h4>Aider 改错了代码怎么办？</h4>
+<p><code>/undo</code> 一键回滚。Aider 的每次改动都是一个独立的 git commit，<code>/undo</code> 就是 <code>git revert</code> 最近那条 AI commit。你的手动 commit 不会被动到。</p>
+<figure class="figure"><img src="leaderboard.jpg" alt="Aider 模型排行榜" /><div class="figcap">Aider 模型排行榜</div></figure>
+<pre>
+# 撤销最近一次 AI 改动
+&gt; /undo
+
+# 撤销后觉得不对，还能再回来
+&gt; /git reflog
+&gt; /git checkout &lt;commit-hash&gt; -- &lt;file&gt;
+
+# 如果整轮对话都跑偏了
+&gt; /clear
+&gt; /git stash  # 暂存当前改动</pre>
+<h4>可以用免费模型吗？</h4>
+<p>可以。几种免费方案：一是 Ollama 本地模型，完全免费，效果取决于模型大小和你的硬件；二是 DeepSeek，极其便宜（约 GPT-4o 的 1/50 价格），几乎等于免费；三是 Google Gemini，有免费额度，用完再付费。</p>
+<pre>
+# Ollama 本地模型（完全免费，需要本地 GPU）
+ollama pull deepseek-coder-v2
+aider --model ollama/deepseek-coder-v2
+
+# DeepSeek API（极便宜）
+aider --model deepseek --api-key deepseek=xxx</pre>
+<h4>中文支持如何？</h4>
+<p>Aider 对中文支持良好：可以用中文描述需求、中文写注释；Commit message 可以用中文（AI 会跟随你的语言）；代码变量名建议用英文，中文变量名在某些编译器里有问题。用 DeepSeek 模型时中文理解特别好，毕竟是中国团队训练的。</p>
+<h4>Aider 能处理多大的项目？</h4>
+<p>Repo Map 让 Aider 能有效处理大型项目。实测：小项目（&lt;50 文件）丝滑，Repo Map 能覆盖全部；中型项目（50-500 文件）良好，需要合理 <code>/add</code> 和 <code>/drop</code>；大型项目（500+ 文件）可用，但要增加 <code>map-tokens</code>，且要精准 <code>/add</code> 相关文件；Monorepo 建议在子目录启动 Aider，缩小作用范围。</p>
+<pre>
+# 大型项目启动建议
+cd my-monorepo/packages/backend
+aider --model sonnet --map-tokens 4096</pre>
+<h4>和 Git 分支怎么配合？</h4>
+<pre>
+# 开一个功能分支
+git checkout -b feat/add-auth
+
+# 在分支上启动 Aider
+aider --model sonnet
+
+# AI 的所有 commit 都在这个分支上
+# 做完后正常 PR / merge
+git push -u origin feat/add-auth</pre>
+<h4>Windows 能用吗？</h4>
+<p>能用，但推荐 WSL2。原生 Windows 有时候 tree-sitter 编译会出问题。</p>
+<pre>
+# Windows 推荐方式
+wsl --install
+# 进入 WSL 后正常 pip install
+pip install aider-chat</pre>
+<h3>定价对比（2026 年）</h3>
+<p>Aider 本身免费，费用来自 API 调用。和订阅制工具的对比：</p>
+<table><tr><th>工具</th><th>月费模型</th><th>轻度用户月费</th><th>重度用户月费</th><th>模型自由度</th></tr><tr><td><strong>Aider</strong></td><td>按 API 用量</td><td>$50-100</td><td>$300-600</td><td>100+ 模型随意切</td></tr><tr><td><strong>Cursor</strong></td><td>订阅制</td><td>$0-20</td><td>$60-200</td><td>内置几家</td></tr><tr><td><strong>Claude Code</strong></td><td>订阅制</td><td>$20</td><td>$100</td><td>只有 Claude</td></tr><tr><td><strong>Windsurf</strong></td><td>订阅制</td><td>$0-10</td><td>$60</td><td>内置几家</td></tr></table>
+<p>关键区别：Aider 轻度用户可能比订阅制贵（API 按量付费，偶尔用也有成本）；Aider 重度用户反而可能更便宜（订阅制工具有用量上限，Aider 没有人为限制）；Aider 可以随时切便宜模型降本。</p>
+<h3>选型决策树</h3>
+<pre>
+你需要 AI 编程工具？
+├── 完全不用终端 → Cursor 或 Windsurf
+├── 用终端但只用 Claude → Claude Code
+├── 用终端且想要：
+│   ├── 多模型自由切换 → Aider ✅
+│   ├── 费用完全透明可控 → Aider ✅
+│   ├── 开源可定制 → Aider ✅
+│   └── 最强 AI 推理能力 → Claude Code
+└── 预算情况：
+    ├── 月费 &lt;$20 → Windsurf 免费版 或 DeepSeek + Aider
+    ├── 月费 $20-60 → Cursor Pro 或 Claude Code
+    └── 月费 &gt;$100 → Aider + Opus（无上限）</pre>
+<h3>社区与资源</h3>
+<ul><li><strong>GitHub</strong>：<code>github.com/Aider-AI/aider</code>（44k+ stars，活跃维护）</li><li><strong>官方文档</strong>：<code>aider.chat/docs</code>（最权威的参考）</li><li><strong>Discord</strong>：官方 Discord 社区，提问响应快</li><li><strong>Leaderboard</strong>：<code>aider.chat/docs/leaderboards</code>（选模型必看）</li><li><strong>配置参考</strong>：<code>aider.chat/docs/config</code>（所有配置项文档）</li></ul>
+<pre>
+# 升级到最新版
+pip install --upgrade aider-chat
+
+# 查看当前版本
+aider --version
+
+# 查看所有可用命令
+aider --help</pre>
+<p>Aider 的哲学是：工具免费开源，模型你自己选，费用你自己控。它不会给你一个月度账单然后限制用量，而是把控制权完全交给你。对于中国开发者来说，Aider + DeepSeek 是一个极具性价比的组合——工具免费、API 便宜、中文效果好。如果追求最强效果，Aider + Claude Opus 的 Architect Mode 是目前开源方案里的天花板。</p>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/blog" target="_blank" rel="noopener">📰 跟上行业节奏：匠人每天 5 条经过核源的 AI 日报，每周一份大事盘点 <span>→</span></a></section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>📚 27 本 AI 工具实战手册，免费</h4>
+    <p>Cursor、Claude Code、Dify、n8n、CrewAI…每个工具一本中文实战手册，5-10 章带代码，不用注册不要钱。本书提到的工具基本都有对应深读。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/wiki" target="_blank" rel="noopener">去翻手册 →</a>
+</aside>
+
+<section class="ch" id="ch6">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 06</div>
+        <h2>👀 Watch Mode：在 IDE 里写 AI 注释，让 Aider 自动改代码</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+<h3>什么是 Watch Mode</h3>
+<p>Aider 的 Watch Mode（<code>--watch-files</code>）让你<strong>不需要切换窗口</strong>就能触发 AI 修改代码——你在自己的编辑器（VS Code、Vim、Zed 等）里写一行注释，保存，Aider 自动检测到并执行。</p>
+<p>这和第 4 章提到的"命令行对话式"工作流形成互补：Watch Mode 更适合<strong>知道要改哪里</strong>的场景，你直接在上下文里标注意图，AI 拿到最精准的信息。</p>
+<h3>启动 Watch Mode</h3>
+<pre># 启动时加 --watch-files
+aider --watch-files --model sonnet</pre>
+<p>Aider 启动后会监听整个仓库里所有文件的变化。你在编辑器里保存文件，它就会扫描是否有新的 AI 注释。</p>
+<h3>AI 注释语法</h3>
+<p>Watch Mode 的核心是<strong>三种 AI 注释标记</strong>，支持 <code>#</code>、<code>//</code>、<code>--</code> 等所有主流注释风格：</p>
+<table><tr><th>标记</th><th>作用</th></tr><tr><td><code>AI</code></td><td>只标记，不触发。收集多处注释后统一执行</td></tr><tr><td><code>AI!</code></td><td>触发执行——Aider 收集所有 AI 注释并<strong>修改代码</strong></td></tr><tr><td><code>AI?</code></td><td>触发执行——Aider 收集所有 AI 注释并<strong>回答问题</strong>，不修改代码</td></tr></table>
+<div class="callout">大小写不敏感：<code>ai</code>、<code>ai!</code>、<code>ai?</code> 均有效。</div>
+<h4>示例一：单行修改（最常用）</h4>
+<p>在 Python 文件里：</p>
+<pre>def calculate_discount(price, rate):
+    return price * rate  # AI! 改成：先校验 rate 必须在 0-1 之间，超出范围抛 ValueError</pre>
+<p>保存文件 → Aider 自动检测到 <code>AI!</code> → 修改函数 → 自动 git commit → 移除 AI 注释。</p>
+<h4>示例二：只问不改（<code>AI?</code>）</h4>
+<pre>// 这个函数的时间复杂度是多少？有没有更优化的写法？AI?
+function findDuplicates(arr: number[]): number[] {
+  return arr.filter((item, index) =&gt; arr.indexOf(item) !== index);
+}</pre>
+<p>Aider 分析代码后在终端里回答，<strong>不修改文件</strong>。</p>
+<h4>示例三：多处注释 + 一次触发</h4>
+<p>用 <code>AI</code>（不带感叹号）标记多个地方，最后用一个 <code>AI!</code> 一次性触发：</p>
+<pre># AI 把这个接口加上速率限制
+@app.route("/api/search")
+def search():
+    ...
+
+# AI 这里需要加上认证中间件
+@app.route("/api/admin")
+def admin():
+    ...
+
+# AI! 执行以上所有修改，保持代码风格一致</pre>
+<p>Aider 看到 <code>AI!</code> 后，会把<strong>所有带 <code>AI</code> 标记的注释</strong>一起打包发给 LLM，一次性处理所有修改。</p>
+<h3>跨文件协作</h3>
+<p>Watch Mode 对多文件修改特别有用。你可以在不同文件里分别放 <code>AI</code> 注释，最后在任意文件里放 <code>AI!</code> 触发：</p>
+<pre># src/models/user.py
+class User:
+    # AI 给 User 模型增加 last_login 字段（datetime，可空）
+    pass</pre>
+<pre># src/services/auth.py
+def login(username, password):
+    # AI 登录成功后更新 user.last_login
+    pass</pre>
+<pre># src/api/auth_routes.py
+# AI! 执行以上两处修改，确保数据库迁移文件也同步生成</pre>
+<p>Aider 会收集三个文件里的所有注释，把相关文件加入上下文，统一分析后修改。</p>
+<h3>VS Code 推荐配置</h3>
+<p>在 VS Code 里使用 Watch Mode 的最佳姿势：</p>
+<ol><li><strong>分屏布局</strong>：左侧 VS Code 编辑器，右侧 Terminal 跑 Aider</li><li><strong>自动保存</strong>：开启 <code>files.autoSave: "afterDelay"</code>，改完注释不用手动 Ctrl+S</li><li><strong>Git Lens 或 Source Control</strong>：实时查看 Aider 自动生成的 commit</li></ol>
+<pre>// .vscode/settings.json（建议加入项目）
+{
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000
+}</pre>
+<h3>Watch Mode 和命令行模式的选择</h3>
+<table><tr><th>场景</th><th>推荐模式</th></tr><tr><td>知道要改哪行，意图很具体</td><td>Watch Mode（<code>AI!</code> 注释）</td></tr><tr><td>需要多轮对话确认方案</td><td>命令行 <code>/ask</code> + <code>/code</code></td></tr><tr><td>大型重构，跨 10+ 文件</td><td>Architect Mode（第 4 章）</td></tr><tr><td>只想快速问个问题</td><td>Watch Mode（<code>AI?</code> 注释）</td></tr><tr><td>添加新文件、新模块</td><td>命令行（先 <code>/add</code> 新文件）</td></tr></table>
+<h3>常见问题</h3>
+<p><strong>Q: Aider 没有检测到我的注释怎么办？</strong></p>
+<p>确认启动时用了 <code>--watch-files</code>（不是 <code>--watch</code>，那个标志无效）。另外确认注释里的 <code>AI</code>/<code>AI!</code> 是完整独立的词，不是 <code>TRAIN</code> 这种包含 AI 字母的单词。</p>
+<p><strong>Q: AI 注释被改掉了但结果不对，怎么回滚？</strong></p>
+<p>Aider 每次修改都会自动 git commit，直接 <code>git revert HEAD</code> 或在 Aider 里输入 <code>/undo</code> 即可。</p>
+<p><strong>Q: 可以在 <code>.gitignore</code> 的文件里写 AI 注释吗？</strong></p>
+<p>Watch Mode 只监听 git 追踪的文件。未追踪（untracked）或在 <code>.gitignore</code> 里的文件不会被扫描。先 <code>git add</code> 再写注释。</p>
+  </div>
+</section>
+
+<section class="ch" id="ch7">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 07</div>
+        <h2>🔁 自动 Lint/Test 循环：让 Aider 发现错误、修复错误、再验证</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+<h3>为什么要接 Lint 和 Test</h3>
+<p>Aider 修改代码后，你最怕的是：AI 把语法写错了但你没发现，或者改了一个地方导致其他测试挂了。</p>
+<p>Aider 的 Lint/Test 自动循环解决这个问题：<strong>每次 AI 改完代码，立刻跑 lint 和 test，如果失败，把错误日志直接喂回 AI 让它自己修，直到通过为止。</strong></p>
+<h3>配置方式</h3>
+<h4>命令行参数</h4>
+<pre># 接 pytest（Python）
+aider --test-cmd "pytest tests/" --auto-test --model sonnet
+
+# 接 flake8 + black 双重 lint
+aider --lint-cmd "flake8 ." --model sonnet
+
+# 同时开两个
+aider --lint-cmd "eslint src/" --test-cmd "npm test" --auto-test --model sonnet</pre>
+<h4><code>.aider.conf.yml</code> 持久化配置（推荐）</h4>
+<p>在项目根目录创建 <code>.aider.conf.yml</code>，这样每次启动不用重复输入参数：</p>
+<pre># .aider.conf.yml
+model: sonnet
+weak-model: haiku
+
+# Lint 配置
+lint-cmd: "flake8 --max-line-length=100 ."
+auto-lint: true          # 默认就是 true，可以不写
+
+# Test 配置
+test-cmd: "pytest tests/ -x --tb=short"
+auto-test: true          # 默认是 false，必须显式开启
+
+# 其他推荐配置
+map-tokens: 2048
+auto-commits: true</pre>
+<h3>核心行为</h3>
+<h4>Auto-Lint（默认开启）</h4>
+<p>Aider 内置多语言 lint，默认在每次编辑后自动 lint 修改过的文件（<code>auto-lint: true</code>）。</p>
+<ul><li>Lint 失败 → Aider 把错误内容喂给 LLM → LLM 修复 → 再次 lint → 通过后 commit</li><li>整个循环<strong>无需人工介入</strong></li></ul>
+<p>也可以用自定义 linter 覆盖内置行为：</p>
+<pre># Python：用 ruff（比 flake8 快 10-100x）
+aider --lint-cmd "ruff check ."
+
+# TypeScript：用 tsc + eslint
+aider --lint-cmd "tsc --noEmit &amp;&amp; eslint src/"
+
+# Go
+aider --lint-cmd "go vet ./..."</pre>
+<h4>Auto-Test（默认关闭，需手动开启）</h4>
+<pre># 必须在配置里显式写 auto-test: true，或命令行加 --auto-test
+auto-test: true
+test-cmd: "pytest tests/ -x"</pre>
+<p>行为：Aider 修完代码 → 自动跑 <code>test-cmd</code> → 如果返回非零退出码且有错误输出 → 把错误喂给 LLM 修复 → 循环直到测试全绿。</p>
+<h3>TDD 工作流：先写测试，让 Aider 实现</h3>
+<p>这是 Aider 最强的工作模式之一——用测试驱动 AI 写实现：</p>
+<pre>aider --test-cmd "pytest tests/test_payment.py -x" --auto-test --model sonnet</pre>
+<p><strong>步骤：</strong></p>
+<ol><li>自己写失败的测试（只写测试，不写实现）：</li></ol>
+<pre># tests/test_payment.py
+def test_calculate_refund_partial():
+    order = Order(total=100.0, items=[Item("shirt", 30.0), Item("shoes", 70.0)])
+    refund = calculate_refund(order, return_items=["shirt"])
+    assert refund == 30.0
+
+def test_calculate_refund_full():
+    order = Order(total=100.0, items=[Item("shirt", 30.0)])
+    refund = calculate_refund(order, return_items=["shirt"])
+    assert refund == 100.0</pre>
+<ol start="2"><li>在 Aider 里：</li></ol>
+<pre>&gt; /add src/payment/refund.py tests/test_payment.py
+&gt; 实现 calculate_refund 函数，让所有测试通过</pre>
+<ol start="3"><li>Aider 写实现 → 自动跑测试 → 如果失败自动修 → 直到全绿 → 自动 commit。</li></ol>
+<p>整个过程你只需要描述<strong>意图</strong>（测试），不需要指导 AI 怎么实现。</p>
+<h3>处理格式化器误报</h3>
+<p>如果你用 Black（Python）或 Prettier（JS）这类格式化器，它们在格式化文件后会退出非零代码——这会让 Aider 误以为 lint 失败，触发不必要的修复循环。</p>
+<p><strong>解决方案：写一个 wrapper 脚本运行两次格式化器</strong>，第二次通过说明没有真正的问题：</p>
+<pre>#!/bin/bash
+# lint-wrapper.sh
+black "$@"      # 第一次：格式化（可能非零退出）
+black --check "$@"  # 第二次：只检查（如果已格式化，返回 0；有真正问题返回 1）</pre>
+<pre># .aider.conf.yml
+lint-cmd: "./lint-wrapper.sh ."</pre>
+<p>这样真正的语法错误会被第二次检查捕获，格式化本身不会误触 auto-fix 循环。</p>
+<h3>在 CI/CD 中用 Aider 非交互跑</h3>
+<p>Aider 支持非交互模式，可以接入 GitHub Actions 自动修复 lint 错误：</p>
+<pre># .github/workflows/aider-lint-fix.yml
+name: Auto-fix lint errors
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  autofix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Aider
+        run: pip install aider-chat
+      - name: Run lint fix
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          aider \
+            --lint-cmd "flake8 ." \
+            --lint \
+            --yes-always \
+            --model sonnet \
+            --message "修复所有 lint 错误，不改变功能逻辑"
+      - name: Commit fixes
+        run: |
+          git config user.name "aider-bot"
+          git config user.email "bot@example.com"
+          git add -A &amp;&amp; git diff --staged --quiet || git commit -m "fix: auto lint fixes"
+          git push</pre>
+<div class="callout"><strong>注意</strong>：<code>--lint</code> 标志让 Aider 在修复后退出，不进入交互模式。<code>--yes-always</code> 跳过所有确认提示。</div>
+<h3>完整配置模板</h3>
+<p>适合中大型 Python 项目的 <code>.aider.conf.yml</code>：</p>
+<pre># 模型配置
+model: claude-sonnet-5-5
+weak-model: claude-haiku-5-5
+architect: false
+
+# Lint（Python 项目）
+lint-cmd: "ruff check --fix . &amp;&amp; ruff format --check ."
+auto-lint: true
+
+# 测试
+test-cmd: "pytest tests/ -x --tb=short -q"
+auto-test: true
+
+# 上下文
+map-tokens: 2048
+map-refresh: auto
+
+# Git
+auto-commits: true
+attribute-co-authored-by: true  # commit 里注明 AI 协作
+
+# 交互
+suggest-shell-commands: true
+multiline: false</pre>
+<h3>小结</h3>
+<table><tr><th>功能</th><th>配置键</th><th>默认值</th><th>建议</th></tr><tr><td>自定义 Linter</td><td><code>lint-cmd</code></td><td>内置</td><td>换成 ruff（Python）或 eslint（JS）</td></tr><tr><td>自动 Lint</td><td><code>auto-lint</code></td><td><code>true</code></td><td>保持默认</td></tr><tr><td>测试命令</td><td><code>test-cmd</code></td><td>无</td><td>配上项目的测试命令</td></tr><tr><td>自动 Test</td><td><code>auto-test</code></td><td><code>false</code></td><td><strong>手动开启</strong></td></tr></table>
+<p>把 <code>test-cmd</code> + <code>auto-test: true</code> 加进 <code>.aider.conf.yml</code> 是提升 Aider 可靠性的最高性价比配置——只需 3 行，就能让 AI 在每次修改后自我验证。</p>
+  </div>
+</section>
+
+<section class="ch" id="before-back">
+  <div class="wrap">
+    <p class="sales-card-lead">🚀 用 Aider 建好了项目，想把这段经历变成求职优势？Angela 来聊：</p>
+    <div class="sales-card"><img src="assets/contact/sales-cards/angela.jpg" alt="Angela · IT Career Consultant · 匠人学院" /></div>
+  </div>
+</section>
+</main>
+
+<section class="page back-cover">
+  <div class="logo"><img src="assets/logo/logo-zh-white.png" alt="匠人学院" /></div>
+  <h2>学会了 Aider，怎么把这变成工作机会？</h2>
+  <p style="max-width: 78%;">这本手册的在线版在 jracademy.ai/wiki/aider-guide，随官网更新。匠人学院还有 20+ 本同款 AI 工具指南（Claude Code、Cursor、Windsurf、Dify、CrewAI、Kiro、v0、Lovable、Bolt.new…）和 AI Engineer 方向的项目制课程——想知道 Aider 做出来的项目怎么包装、怎么写进简历、怎么让面试官眼前一亮，来聊聊。</p>
+
+  <div class="sales-card" style="width: 88%;"><img src="assets/contact/sales-cards/angela.jpg" alt="Angela · IT Career Consultant · 匠人学院" /></div>
+
+  <div class="contact-bar" style="width: 88%;">
+    <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+    <div class="cb-body">
+      <div class="cb-title">扫码进社群，AI 编程工具实操答疑</div>
+      <div class="cb-desc">把这本 PDF 转给还在纠结要不要试 Aider 的同学和同事。</div>
+    </div>
+    <div class="cb-brand"><img src="assets/logo/jr-box.svg" alt="JR" /><span class="cb-url">jracademy.ai</span></div>
+  </div>
+
+  <p class="caption" style="color: rgba(255,255,255,0.5);">© JR Academy · 学 AI 来匠人 · 内容源自 jracademy.ai/wiki《Aider AI 结对编程指南》· 欢迎转发</p>
+</section>
+
+<script defer src="theme/reader.js"></script>
+<a href="Aider%20%E4%B8%AD%E6%96%87%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C%EF%BC%9A%E5%BC%80%E6%BA%90%E7%BB%88%E7%AB%AF%20AI%20%E7%BB%93%E5%AF%B9%E7%BC%96%E7%A8%8B%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf" download style="position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:8px;background:#0D0F12;color:#fff;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(13,15,18,.35);text-decoration:none;font-family:Inter,'PingFang SC',sans-serif;">⬇️ 下载 PDF 版</a>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "slug": "aider-guide-handbook",
+  "title": "Aider 中文实战手册：开源终端 AI 结对编程",
+  "subtitle": "开源免费 · 100+ 模型随便切，7 章覆盖 Aider 核心架构、四大聊天模式、Repo Map 原理、Architect 双模型策略、Token 成本优化、五大实战工作流、Watch Mode 与自动 Lint/Test 循环",
+  "track": "T1",
+  "style": "handbook",
+  "mode": "flow",
+  "status": "draft",
+  "contact": {
+    "qr": "qr-amelia.png",
+    "salesCard": "amelia.jpg"
+  },
+  "sources": [
+    "jr-wiki/src/content/wiki/aider-guide/01-what-is-aider.md",
+    "jr-wiki/src/content/wiki/aider-guide/02-getting-started.md",
+    "jr-wiki/src/content/wiki/aider-guide/03-core-features.md",
+    "jr-wiki/src/content/wiki/aider-guide/04-advanced-tips.md",
+    "jr-wiki/src/content/wiki/aider-guide/05-faq.md",
+    "jr-wiki/src/content/wiki/aider-guide/06-watch-mode.md",
+    "jr-wiki/src/content/wiki/aider-guide/07-auto-lint-test.md"
+  ]
+}
