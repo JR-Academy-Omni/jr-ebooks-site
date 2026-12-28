@@ -1,0 +1,43 @@
+{
+  "slug": "group-interview-practice-handbook",
+  "title": "无领导小组讨论实战手册",
+  "subtitle": "5 道题练起来",
+  "audience": "要参加国内群面或澳洲 Assessment Centre 的留学生",
+  "goal": "lead-magnet",
+  "track": "T2",
+  "style": "handbook",
+  "design": "jr-brand",
+  "template": "approved JR cover2 + handbook; theme/ebook.css only",
+  "pages": 28,
+  "status": "published",
+  "verifiedAt": "2026-12-28",
+  "injectPromos": false,
+  "contact": {
+    "qr": "qr-amelia.png",
+    "salesCard": "amelia.jpg",
+    "placement": "page 2 QR; page 28 original Amelia sales card"
+  },
+  "sources": {
+    "unsw": "http://www.unsw.edu.au/content/dam/pdfs/employability/2023-04-employability/2023-04-employability-resources-assessment-centre-guide.pdf",
+    "usyd": "https://www.sydney.edu.au/careers/students/applying-for-jobs/assessment-centres.html",
+    "lse": "https://info.lse.ac.uk/current-students/careers/information-and-resources/application-process/assessment-centres.aspx",
+    "qld": "https://www.qld.gov.au/jobs/graduates/graduate-programs/future-leaders/our-selection-process",
+    "cba": "https://www.commbank.com.au/about-us/careers/graduate-recruitment-program/candid.html",
+    "nsw": "https://files.jobs.nsw.gov.au/i5ortf",
+    "apsc": "https://www.apsc.gov.au/sites/default/files/2026-04/Principles%20for%20candidate%20use%20of%20AI%20in%20recruitment_accessible.pdf",
+    "deloitte": "https://www.deloitte.com/cn/zh/careers/explore-your-fit/students/graduate-faq.html",
+    "job51": "https://wenku.51job.com/article453693/",
+    "boc": "https://www.sohu.com/a/1092987152_120842422",
+    "abc": "https://www.mianlingai.com/blog/abc-bank-interview-guide-2027/",
+    "plos": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191988/",
+    "babble": "https://www.psypost.org/new-study-finds-people-who-speak-more-are-more-likely-to-be-viewed-as-leaders"
+  },
+  "description": "无领导小组讨论怎么练：国内群面和澳洲 Assessment Centre 对照、插不上话怎么办，3 道中文题加 2 道英文题，附讨论示范、点评和互评表。",
+  "tags": [
+    "group-interview",
+    "assessment-centre",
+    "interview",
+    "international-graduate"
+  ],
+  "publishedAt": "2026-12-28"
+}
