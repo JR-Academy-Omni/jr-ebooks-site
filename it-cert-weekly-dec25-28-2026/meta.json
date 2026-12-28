@@ -1,0 +1,39 @@
+{
+  "slug": "it-cert-weekly-dec25-28-2026",
+  "title": "年底 IT 认证收尾 4 天（2026.12.25–28）",
+  "subtitle": "ANS-C01 / SAP 免费券 12/31 截止 · CCNA 与 CISSP 换版 · GH-700 公测 · Security+ V8 · 免费课清单",
+  "track": "T3",
+  "trackLabel": "考证备考",
+  "style": "handbook",
+  "mode": "flow",
+  "publishDate": "2026-12-29",
+  "status": "draft",
+  "contact": [
+    {
+      "role": "amelia",
+      "placement": "how-contact-bar",
+      "asset": "assets/contact/qr-amelia.png"
+    },
+    {
+      "role": "amelia",
+      "placement": "ch3-sales-card",
+      "asset": "assets/contact/sales-cards/amelia.jpg"
+    },
+    {
+      "role": "angela",
+      "placement": "back-cover-sales-card",
+      "asset": "assets/contact/sales-cards/angela.jpg"
+    },
+    {
+      "role": "amelia",
+      "placement": "back-cover-contact-bar",
+      "asset": "assets/contact/qr-amelia.png"
+    }
+  ],
+  "sources": [
+    "jr-wiki/src/content/articles/it-daily-2026-12-25.md",
+    "jr-wiki/src/content/articles/it-daily-2026-12-26.md",
+    "jr-wiki/src/content/articles/it-daily-2026-12-27.md",
+    "jr-wiki/src/content/articles/it-daily-2026-12-28.md"
+  ]
+}
