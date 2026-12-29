@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base data-ebook-seo href="https://jracademy.ai/ebooks/agent-protocols-guide-handbook/" />
+<meta charset="UTF-8" />
+<title>AI 智能体协议指南 | JR Academy</title>
+<link rel="stylesheet" href="theme/ebook.css" />
+<link rel="stylesheet" href="theme/flow-a4.css" />
+<link rel="stylesheet" href="theme/jrf-figure.css" />
+<!-- ebook-seo:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fffdf7" />
+<meta name="description" content="MCP、A2A、AG-UI、A2UI、WebMCP、AP2、x402：每个协议管哪一段、怎么工作、什么时候用，附官方规范链接" />
+<meta name="author" content="JR Academy AI 教研组" />
+<meta name="keywords" content="ai-agent, mcp, a2a, webmcp, agent-protocols" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://jracademy.ai/ebooks/agent-protocols-guide-handbook" />
+<meta property="og:type" content="book" />
+<meta property="og:site_name" content="匠人学院·JR Academy" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:title" content="AI 智能体协议指南 | JR Academy" />
+<meta property="og:description" content="MCP、A2A、AG-UI、A2UI、WebMCP、AP2、x402：每个协议管哪一段、怎么工作、什么时候用，附官方规范链接" />
+<meta property="og:url" content="https://jracademy.ai/ebooks/agent-protocols-guide-handbook" />
+<meta property="og:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI 智能体协议指南 | JR Academy" />
+<meta name="twitter:description" content="MCP、A2A、AG-UI、A2UI、WebMCP、AP2、x402：每个协议管哪一段、怎么工作、什么时候用，附官方规范链接" />
+<meta name="twitter:image" content="https://jracademy.ai/image/free-resources/share-default.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jracademy.ai/ebooks/agent-protocols-guide-handbook#webpage","url":"https://jracademy.ai/ebooks/agent-protocols-guide-handbook","name":"AI 智能体协议指南 | JR Academy","description":"MCP、A2A、AG-UI、A2UI、WebMCP、AP2、x402：每个协议管哪一段、怎么工作、什么时候用，附官方规范链接","inLanguage":"zh-CN","mainEntity":{"@id":"https://jracademy.ai/ebooks/agent-protocols-guide-handbook#book"},"isPartOf":{"@type":"WebSite","name":"匠人学院·JR Academy","url":"https://jracademy.ai"}},{"@type":"Book","@id":"https://jracademy.ai/ebooks/agent-protocols-guide-handbook#book","name":"AI 智能体协议指南","abstract":"MCP、A2A、AG-UI、A2UI、WebMCP、AP2、x402：每个协议管哪一段、怎么工作、什么时候用，附官方规范链接","inLanguage":"zh-CN","url":"https://jracademy.ai/ebooks/agent-protocols-guide-handbook","author":{"@type":"Organization","name":"JR Academy AI 教研组"},"publisher":{"@type":"Organization","name":"匠人学院·JR Academy","url":"https://jracademy.ai"},"encoding":{"@type":"MediaObject","contentUrl":"https://jracademy.ai/ebooks/agent-protocols-guide-handbook/AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E8%AE%AE%E6%8C%87%E5%8D%97%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf","encodingFormat":"application/pdf"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"匠人学院","item":"https://jracademy.ai"},{"@type":"ListItem","position":2,"name":"电子书","item":"https://jracademy.ai/ebooks"},{"@type":"ListItem","position":3,"name":"AI 智能体协议指南","item":"https://jracademy.ai/ebooks/agent-protocols-guide-handbook"}]}]}</script>
+<style data-ebook-web-layout>
+.ebook-navigation { position:sticky; top:0; z-index:1100; display:flex; align-items:center; justify-content:space-between; gap:12px; box-sizing:border-box; padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left)); min-height:52px; background:#fffdf7; border-bottom:1px solid #deded5; color:#191b22; font:14px/1.4 sans-serif; }
+.ebook-navigation a { display:flex; min-height:48px; align-items:center; color:#1555aa; text-decoration:none; flex-shrink:0; }
+.ebook-navigation span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; min-width:0; }
+.ebook-navigation a:focus-visible { outline:3px solid #1555aa; outline-offset:2px; }
+body.reader-mode .ebook-navigation { position:fixed; top:0; left:0; right:0; }
+@media print { .ebook-navigation { display:none !important; } }
+@media screen and (max-width: 840px) {
+  body { overflow-wrap: anywhere; }
+  body .ghost { right: 0; max-width: 100%; overflow: hidden; }
+  body .marquee { transform: none; }
+  body table { display: block; max-width: 100%; overflow-x: auto; }
+  body .hero-flex > div, body .ch-head > div { min-width: 0; }
+  body .source-list a { overflow-wrap: anywhere; }
+  body .back-logo { max-width: 100%; height: auto; }
+  body .chart { max-width: 100%; overflow-x: auto; }
+  body:has(main.flow) > .page { zoom: var(--ebook-cover-scale, 1); }
+  body main.flow { box-sizing: border-box; width: calc(100% - 24px); max-width: 760px; padding: 24px 18px 150px; overflow-wrap: anywhere; }
+  main.flow p, main.flow li { font-size: 15px; }
+  main.flow .stat-grid, main.flow .duo-path { grid-template-columns: 1fr; }
+  main.flow img { max-width: 100%; object-fit: contain; }
+  main.flow table { display: block; max-width: 100%; overflow-x: auto; }
+  main.flow pre { max-width: 100%; overflow-x: auto; }
+  body .reader-bar { bottom:calc(8px + env(safe-area-inset-bottom)); max-width:calc(100% - 24px); gap:2px; padding:7px 8px; }
+  body .reader-bar .rd-sep { display:none; }
+  body .reader-bar .rd-toggle { white-space:nowrap; flex-shrink:0; }
+  body .reader-bar button, body .reader-bar .rd-toggle { min-width:44px; min-height:44px; touch-action:manipulation; }
+  body a[download] { bottom:calc(18px + env(safe-area-inset-bottom)) !important; min-height:44px; box-sizing:border-box; }
+  body:has(.reader-bar) a[download] { bottom:calc(80px + env(safe-area-inset-bottom)) !important; right: 16px !important; padding: 10px 16px !important; }
+  body.reader-mode .page { transform:translate(-50%,-50%) scale(calc(var(--reader-scale,1) * .8)); }
+  body:has(.ebook-navigation):not(.reader-mode) { padding-bottom:calc(140px + env(safe-area-inset-bottom)); }
+}
+</style>
+<script>
+(() => {
+  const fitCover = () => document.documentElement.style.setProperty('--ebook-cover-scale', String(Math.min(1, (innerWidth - 32) / (210 * 96 / 25.4))));
+  fitCover();
+  addEventListener('resize', fitCover);
+  addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('nav');
+    nav.className = 'ebook-navigation';
+    nav.setAttribute('aria-label', '电子书导航');
+    const back = document.createElement('a');
+    back.href = 'https://jracademy.ai/ebooks';
+    back.textContent = '‹ 书架';
+    const title = document.createElement('span');
+    title.textContent = "AI 智能体协议指南";
+    const home = document.createElement('a');
+    home.href = 'https://jracademy.ai';
+    home.textContent = '官网 ↗';
+    nav.append(back, title, home);
+    document.body.prepend(nav);
+  });
+})();
+</script>
+<!-- ebook-seo:end -->
+<link rel="icon" type="image/svg+xml" href="https://jracademy.ai/ebooks/theme/assets/logo/jr-box.svg" />
+<!-- reading-edition:start -->
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/tokens/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/styles/jr-craft.css" />
+<link rel="stylesheet" href="https://jracademy.ai/ebooks/theme/reading-edition.css" />
+<script type="application/json" id="reading-edition-info">{"title": "AI 智能体协议指南", "description": "MCP、A2A、AG-UI、A2UI、WebMCP、AP2、x402：每个协议管哪一段、怎么工作、什么时候用，附官方规范链接"}</script>
+<script defer src="https://jracademy.ai/ebooks/theme/reading-edition.js"></script>
+<!-- reading-edition:end -->
+</head>
+<body>
+<img class="jr-wm" src="assets/logo/jr-box.svg" alt="" />
+
+<section class="page cover2 ebook-draft-cover">
+  <div class="cv2-ghost">MCP</div>
+  <div class="cv2-head">
+    <img src="https://jracademy.ai/ebooks/theme/assets/logo/logo-zh-full.svg" alt="匠人学院" />
+    <span class="cv2-sticker">🔌 9 章协议地图</span>
+  </div>
+  <div class="cv2-body">
+    <div class="cv2-kicker">MCP · A2A · AG-UI · A2UI · WebMCP · AP2 · x402</div>
+    <h1 class="cv2-title" style="margin:3mm 0 0"><em>AI 智能体</em><br/><span class="cv2-marker">协议指南</span></h1>
+    <div class="cv2-bar"></div>
+    <p class="cv2-sub">每个协议管哪一段、怎么工作、什么时候用。9 章讲清接工具、派活、接界面、开放网页、登录授权和付款，每章附官方规范链接。</p>
+    <div class="cv2-chips">
+      <span class="chip">🤝 MCP 和 A2A</span>
+      <span class="chip">🔐 授权与最小权限</span>
+      <span class="chip">💳 智能体付款</span>
+    </div>
+    <div class="cv2-diecut">先分清谁在跟谁说话</div>
+  </div>
+  <span class="cv2-holo">🔌</span>
+  <img class="cv2-mascot" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="牛小匠" />
+  <div class="cv2-domain">jracademy.ai · 在线版随官网更新 /wiki/agent-protocols-guide</div>
+  <div class="cv2-strip"><span>学 AI 来匠人 <i>✦</i> AI 智能体协议指南 <i>✦</i> JRACADEMY.AI <i>✦</i> MCP · A2A · AG-UI <i>✦</i> 学 AI 来匠人 <i>✦</i></span></div>
+</section>
+
+<main class="flow">
+<div class="book-toc">
+  <div class="ch-num">CONTENTS</div>
+  <h2>目录（9 章）</h2>
+  <a href="#ch1"><span class="num">01</span>🗺️ AI 智能体协议有哪些：MCP、A2A、AG-UI、WebMCP、AP2 各管哪一段</a>
+  <a href="#ch2"><span class="num">02</span>🔄 MCP 最新规范改了什么：无状态、扩展机制和升级前要查的事</a>
+  <a href="#ch3"><span class="num">03</span>🧩 MCP Apps 是什么：让工具在对话里显示可以点的界面</a>
+  <a href="#ch4"><span class="num">04</span>🤝 A2A 协议是什么：两个智能体怎么互相派活</a>
+  <a href="#ch5"><span class="num">05</span>🖥️ AG-UI 和 A2UI 有什么区别：智能体怎么把过程和界面传给前端</a>
+  <a href="#ch6"><span class="num">06</span>🌐 WebMCP 是什么：网页把自己的功能直接交给浏览器里的智能体</a>
+  <a href="#ch7"><span class="num">07</span>🔐 AI 智能体怎么登录和授权：身份、委托和最小权限</a>
+  <a href="#ch8"><span class="num">08</span>💳 AI 智能体怎么付款：AP2、x402、ACP 分别解决什么</a>
+  <a href="#ch9"><span class="num">09</span>✅ 网站怎么给 AI 智能体用：结构、表单、验证和测试清单</a>
+</div>
+
+<section class="ch" id="how">
+  <div class="wrap">
+    <h2>📖 这本手册怎么读</h2>
+    <div class="card">
+      <p>这本书和官网 wiki《AI 智能体协议指南》同源（jracademy.ai/wiki/agent-protocols-guide），官网那份持续更新。没接触过这些缩写的，先看第 1 章的协议地图。已经在写 MCP Server 的，直接看第 2、3 章。要做多智能体或前端界面的看第 4、5 章。网站想让智能体用好，看第 6 章和第 9 章。涉及登录、授权和付款，第 7、8 章别跳。</p>
+      <p>协议变得很快，动手前先点各章末尾「资料来源」里的官方链接核对一下版本。</p>
+    </div>
+    <div class="contact-bar">
+      <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+      <div><div class="t">💬 在做智能体项目？扫码进群问</div><div class="d">读到哪一章卡住了，直接在群里问。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="ch1">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 01</div>
+        <h2>🗺️ AI 智能体协议有哪些：MCP、A2A、AG-UI、WebMCP、AP2 各管哪一段</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>分清“谁在跟谁说话”就不乱了。智能体找工具用 MCP，找别的智能体用 A2A，跟界面打交道看 AG-UI 和 A2UI，操作网页看 WebMCP，买东西付钱看 AP2、x402、ACP、UCP。</p>
+<ul><li>协议就是双方约好的说话格式，省得每接一个对象都重写一套对接代码</li><li>这些协议大多是互补关系，一个系统里可以同时用好几个</li><li>成熟度差别很大，有的已经发到稳定版本，有的还在测试或提案阶段</li><li>大多数项目一开始只需要 MCP，其他的等需求冒出来再加</li></ul>
+<p>刷技术新闻刷到一堆缩写，脑子像打翻了字母汤？别慌，你不用全学。先搞清每个缩写站在哪个位置，用到时再翻细节。</p>
+<h3>AI 智能体协议到底分哪几层？</h3>
+<p>智能体（Agent）说白了就是会自己决定下一步做什么、能动手调用东西的 AI 程序。它干活时要跟好几类对象打交道，每一类对象，就对应一组协议。</p>
+<div class="jrf" role="group" aria-label="看智能体在跟谁说话，就知道该看哪个协议"><p class="jrf-t">看智能体在跟谁说话，就知道该看哪个协议</p><ol class="jrf-layers"><li class="t-coral"><b>智能体 ↔ 工具</b><span>查数据库、调接口、读文件</span><em>MCP</em></li><li class="t-sky"><b>智能体 ↔ 智能体</b><span>发现对方、派任务、来回商量</span><em>A2A</em></li><li class="t-mint"><b>智能体 ↔ 界面</b><span>推送进度，生成可点的组件</span><em>AG-UI / A2UI</em></li><li class="t-sunshine"><b>智能体 ↔ 网页</b><span>网页声明自己能做什么</span><em>WebMCP</em></li><li class="t-bubblegum"><b>智能体 ↔ 付款</b><span>授权、收费、结账</span><em>AP2 / x402 / ACP / UCP</em></li></ol><p class="jrf-c">从上往下是智能体对外打交道的五类对象。</p></div>
+<p>生活里打个比方：MCP 像插座标准，让电器插上就能用；A2A 像同事之间派活的规矩；AG-UI 像前台，把后厨进度报给客人。</p>
+<p>看一个新协议时，先问三个问题：它连的是哪两方？传的是什么？现在是稳定版本还是试用中？能答上来，这个协议在你脑子里就有位置了，不会再跟别的缩写搅在一起。</p>
+<h3>MCP 和 A2A 有什么区别？</h3>
+<p>MCP（Model Context Protocol）把 AI 应用接到外部数据和工具上。它定义了三个角色：Host 是 AI 应用本身，Client 是应用里负责连接的部件，Server 是提供数据和功能的服务。想上手可以看 <a href="https://jracademy.ai/wiki/ai-agent-guide/section/frameworks/mcp-guide">MCP 入门</a>。</p>
+<p>A2A（Agent2Agent）管的是智能体之间的沟通，对方可以来自别的团队、别的公司、别的框架。它们能互相发现、商量、分派任务，还不用把内部逻辑亮给对方看。</p>
+<p>A2A 官方文档有个好记的说法：MCP 是纵向的，让单个智能体本事更大；A2A 是横向的，让系统够得更远。</p>
+<p>它们的官方文档用汽车修理铺讲过这事：修车的智能体通过 MCP 调诊断仪、查维修手册；要订零件时，再通过 A2A 跟供应商的智能体对话。扳手是工具，隔壁配件店的老板是同行，打交道的方式自然不一样。</p>
+<p>判断方法也简单。对方是个输入输出很明确的功能，比如查天气、查数据库，就当工具接。对方会自己规划、会反问、要来回聊几轮，那它是同行，细节看 <a href="https://jracademy.ai/wiki/agent-protocols-guide/04-a2a-protocol">A2A 这一章</a>。</p>
+<h3>AG-UI、A2UI 和 WebMCP 管哪一段？</h3>
+<p>这三个名字最容易混，因为它们都跟“界面”沾边。</p>
+<p>AG-UI 是基于事件的协议，连接智能体后端和面向用户的应用。智能体干活慢、过程长，它让前端能持续收到文字、状态和工具调用的进展，用户的操作也能传回给智能体。</p>
+<p>A2UI 是一套生成界面的规范和框架。智能体用数据描述“我想要一个日期选择器”，应用拿自己的组件画出来，不执行智能体写的代码。</p>
+<p>AG-UI 文档自己也说了，两者名字像、做的事很不一样，但能配合用。展开对比在 <a href="https://jracademy.ai/wiki/agent-protocols-guide/05-ag-ui-and-a2ui">AG-UI 和 A2UI</a>。</p>
+<p>另外，AG-UI 文档把它和 MCP、A2A 放在一起讲：一个接工具和上下文，一个接别的智能体，一个接用户，同一个智能体可以三个一起用。</p>
+<p>WebMCP 方向又不同：网页主动告诉浏览器里的智能体“我有这些功能可以调”，智能体就不用靠猜按钮、模拟点击来办事。它目前是拟议中的 Web 标准，从 Chrome 149 起可以参加试用（origin trial），以后还可能改。</p>
+<h3>智能体付钱用 AP2、x402、ACP 还是 UCP？</h3>
+<p>钱这一段单独说，因为传统支付默认是真人在点“购买”。换成智能体下单，马上冒出三个问题：谁授权的、买的是不是本人想要的、出错了算谁的。</p>
+<ul><li><strong>AP2</strong>：用带密码学签名的授权凭证（mandate）证明用户同意了什么，可以作为 A2A 和 UCP 的扩展使用</li><li><strong>x402</strong>：借 HTTP 的 <code>402 Payment Required</code> 状态码，让客户端为 API 或内容付费，不用先注册账号，付款走加密货币一类方式</li><li><strong>ACP</strong>：这里指 Agentic Commerce Protocol，让买家、买家的智能体和商家完成一笔购买，由 OpenAI 和 Stripe 维护，目前是 beta</li><li><strong>UCP</strong>：覆盖找商品、购物车、结账到订单管理的电商通用协议，商家仍然是交易的记录商户（Merchant of Record）</li></ul>
+<p>它们不是严格的四选一，有的管授权，有的管收费，有的管整个购物流程。细讲在 <a href="https://jracademy.ai/wiki/agent-protocols-guide/08-agent-payments">智能体付款</a>。</p>
+<h3>我现在要做一个功能，该先看哪个协议？</h3>
+<p>别从协议列表往下读，从你手上的需求往回找。点一下最像你的那一项。</p>
+<div class="jrf" role="group" aria-label="从你手上的需求出发找协议"><p class="jrf-t">从你手上的需求出发找协议</p><div class="jrf-tabs"><div class="t-coral"><b>让智能体查数据、调接口</b><span>先看 MCP。</span><ul><li>做一个 MCP Server 暴露功能</li><li>支持 MCP 的应用可以连上它</li></ul><em>大多数项目从这里开始就够了。</em></div><div class="t-sky"><b>跟别人家的智能体协作</b><span>看 A2A。</span><ul><li>对方会自己规划、会反问</li><li>跨团队或跨公司时更有价值</li></ul></div><div class="t-mint"><b>让用户看到过程、点得动</b><span>看 AG-UI 和 A2UI。</span><ul><li>传进度和状态：AG-UI</li><li>描述界面组件：A2UI</li></ul></div><div class="t-sunshine"><b>让浏览器智能体用好你的网站</b><span>看 WebMCP。</span><ul><li>用 JavaScript 或表单标注声明工具</li></ul><em>目前仍是提案和试用阶段。</em></div><div class="t-bubblegum"><b>让智能体能下单或付费</b><span>按场景看。</span><ul><li>授权凭证：AP2</li><li>按请求收费：x402</li><li>电商结账：ACP、UCP</li></ul></div></div><p class="jrf-c">点开最接近你需求的一项。</p></div>
+<p>如果好几项都像，按这个顺序来：先让智能体能干活（工具），再让用户看得舒服（界面），最后才考虑跨团队协作和付款。</p>
+<h3>订一张机票，这些协议怎么串起来？</h3>
+<p>假设你要做一个订机票助手，用户说一句“帮我订下个月去东京的机票，别太早起飞”。下面是一种可能的搭法。</p>
+<div class="jrf" role="group" aria-label="订一张机票，不同的协议接力完成"><p class="jrf-t">订一张机票，不同的协议接力完成</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">用户</i><u aria-label="发给">→</u><i class="t-sky">订票助手</i></span><span>提需求，进度经 AG-UI 回传</span></li><li><span class="jrf-who"><i class="t-sky">订票助手</i><u aria-label="发给">→</u><i class="t-mint">日历工具</i></span><span>MCP：查空档</span></li><li><span class="jrf-who"><i class="t-sky">订票助手</i><u aria-label="发给">→</u><i class="t-sunshine">航司智能体</i></span><span>A2A：派查票任务</span></li><li><span class="jrf-who"><i class="t-sunshine">航司智能体</i><u aria-label="发给">→</u><i class="t-sky">订票助手</i></span><span>A2A：返回候选航班</span></li><li><span class="jrf-who"><i class="t-sky">订票助手</i><u aria-label="发给">→</u><i class="t-coral">用户</i></span><span>A2UI：航班卡片</span></li><li><span class="jrf-who"><i class="t-coral">用户</i><u aria-label="发给">→</u><i class="t-sky">订票助手</i></span><span>确认并授权（如 AP2）</span></li><li><span class="jrf-who"><i class="t-sky">订票助手</i><u aria-label="发给">→</u><i class="t-bubblegum">航司商家</i></span><span>UCP 或 ACP：结账</span></li></ol><p class="jrf-c">一种可能的搭法，箭头上标的是用到的协议。</p></div>
+<ol><li>用户在你的聊天界面提需求，AG-UI 把“正在查航班”这类进度实时推给前端</li><li>助手通过 MCP 查用户日历和公司的差旅规定</li><li>航司那边有自己的订票智能体，助手用 A2A 把任务派过去</li><li>候选航班用 A2UI 画成可点选的卡片，比一大段文字好挑</li><li>用户确认后，结账走 UCP 或 ACP 这类商务协议，授权凭证可以用 AP2</li></ol>
+<p>中间如果要调一个按次收费的航班数据接口，x402 可以派上用场。如果航司只有网站、没有智能体，而网页支持 WebMCP，浏览器里的智能体可以直接调它的查询功能。</p>
+<p>注意，真做第一版时，只做第 2 步加一个普通聊天框就能跑起来。剩下的是长大以后的事。</p>
+<p>想清楚每一步的失败情况也很重要。比如航班信息过期了怎么办，用户没点确认时谁能拦住下单。协议帮你把话传到，业务规则还得你自己写。</p>
+<h4>什么时候不需要这些协议？</h4>
+<p>协议解决的是“两边不是一家人”的对接问题。如果函数和智能体都写在同一个程序里，只有你自己用，直接写函数调用往往更省事。</p>
+<p>A2A 也一样。一个智能体配几个工具能搞定的事，不必硬拆成一群智能体互相开会。开会这件事，人类已经够痛了。</p>
+<p>付款协议更要克制：还没有真实交易场景，就先让用户跳到原来的结账页自己付。</p>
+<p>接第三方的东西时记得防一手。MCP 规范明确提醒，工具相当于任意代码执行，非可信服务器给的工具描述不能直接相信。可以配合 <a href="https://jracademy.ai/wiki/agent-security-guide/01-agent-security-map">智能体安全风险</a> 一起看。</p>
+<h3>常见误区</h3>
+<ul><li><strong>“A2A 会取代 MCP。”</strong> A2A 官方文档的说法是两者互补：智能体之间用 A2A，各自内部用 MCP 接工具</li><li><strong>“AG-UI 和 A2UI 是同一个东西的两个版本。”</strong> 一个管应用和智能体怎么连，一个管界面长什么样</li><li><strong>“装了 MCP 就安全了。”</strong> MCP 规范写明协议层面没法强制执行安全原则，授权确认和权限控制要实现的人自己做</li><li><strong>“出了协议就代表可以放心上生产。”</strong> 先看状态：beta、试用、提案，都意味着接口可能变</li></ul>
+<h3>下一步</h3>
+<ul><li>接着看 <a href="https://jracademy.ai/wiki/agent-protocols-guide/02-mcp-spec-changes">MCP 最新规范改了什么</a></li><li>想让工具在对话里长出按钮和图表，看 <a href="https://jracademy.ai/wiki/agent-protocols-guide/03-mcp-apps">MCP Apps</a></li></ul>
+<p>今天就能做的一件小事：拿你手上的项目，写下它要跟谁说话。多半只有“工具”这一项，那就从 MCP 开始。</p>
+<h3>资料来源</h3>
+<ul><li>MCP 规范：https://modelcontextprotocol.io/specification/latest</li><li>A2A 与 MCP 对比：https://a2a-protocol.org/latest/topics/a2a-and-mcp/</li><li>A2A 介绍：https://a2a-protocol.org/latest/topics/what-is-a2a/</li><li>AG-UI 概览：https://docs.ag-ui.com/introduction</li><li>AG-UI 协议关系：https://docs.ag-ui.com/agentic-protocols</li><li>A2UI 说明：https://github.com/google/A2UI</li><li>Chrome WebMCP 文档：https://developer.chrome.com/docs/ai/webmcp</li><li>AP2 官网：https://ap2-protocol.org/</li><li>x402 文档：https://docs.x402.org/introduction</li><li>Agentic Commerce Protocol：https://github.com/agentic-commerce-protocol/agentic-commerce-protocol</li><li>Universal Commerce Protocol：https://ucp.dev/</li></ul>
+  </div>
+</section>
+<section class="ch" id="ch2">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 02</div>
+        <h2>🔄 MCP 最新规范改了什么：无状态、扩展机制和升级前要查的事</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>MCP 2026-07-28 版最大的变化是协议变“无状态”了：握手和会话 ID 都没了，每个请求自己带齐信息。扩展成了正式机制，授权校验更严，几个老功能进入弃用期。</p>
+<ul><li><code>initialize</code> 握手和 <code>Mcp-Session-Id</code> 头被移除</li><li>新增 <code>server/discover</code>，服务器必须实现</li><li>服务器向客户端要东西，改成“返回缺什么，客户端带着答案重试”</li><li>Tasks 从核心协议搬到官方扩展</li><li>Roots、Sampling、Logging 弃用但窗口期内照常可用</li></ul>
+<p>MCP 是让 AI 应用接外部工具和数据的开放协议，还不熟的话先看 <a href="https://jracademy.ai/wiki/ai-agent-guide/section/frameworks/mcp-guide">MCP 入门</a>。下面的“变化”都是相对上一版 2025-11-25 说的。</p>
+<h3>MCP 变成“无状态”是什么意思？</h3>
+<p>以前像去熟人开的店：先打招呼登记（握手），拿个号（会话 ID），之后店员凭号认你。现在像寄快递，每个包裹上都写全了寄件信息，哪个分拣员拿到都能处理。</p>
+<p>具体来说，每个请求要在 <code>_meta</code>（消息里放协议附加信息的字段）里带上协议版本和客户端能力，客户端身份也建议带上。版本对不上，会返回 <code>UnsupportedProtocolVersionError</code>。</p>
+<div class="jrf" role="group" aria-label="最大的变化：请求不再依赖会话"><p class="jrf-t">最大的变化：请求不再依赖会话</p><div class="jrf-cards"><div class="t-coral"><b>上一版</b><span>先握手，再干活</span><ul><li>initialize 握手</li><li>用 Mcp-Session-Id 认会话</li><li>服务器可主动发请求</li></ul></div><div class="t-sky"><b>新版</b><span>每个请求自带信息</span><ul><li>版本和能力写在 _meta</li><li>可选用 server/discover 先问</li><li>缺信息就返回 input_required</li></ul></div></div><p class="jrf-c">左边是 2025-11-25 版的做法，右边是 2026-07-28 版。</p></div>
+<p>实际好处在部署上：请求可以落到任意一台服务器实例，前面放个普通的轮询负载均衡就行，不用靠共享存储记住谁是谁。</p>
+<p>规范首页现在把基础协议概括成三条：JSON-RPC 消息格式、无状态且自带信息的请求、逐请求的能力协商。记住这三条，下面大部分改动都能推出来为什么。</p>
+<p>官方博客给的请求长这样（节选）：</p>
+<pre>POST /mcp HTTP/1.1
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tools/call
+Mcp-Name: search
+{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"search","arguments":{"q":"otters"},
+ "_meta":{"io.modelcontextprotocol/clientInfo":{"name":"my-app","version":"1.0"}}}}</pre>
+<p>注意，这个例子的 <code>_meta</code> 只写了客户端身份。按 changelog，协议版本和客户端能力这两个字段每个请求也要带，写代码以规范为准。</p>
+<h3>没有会话了，跨调用的状态放哪？</h3>
+<p>协议无状态，不等于你的应用不能有状态。做法是：工具生成一个显式的句柄（handle，可以理解成取件码），模型下次调用时当普通参数传回来。</p>
+<p>比如你维护一个购物类的 MCP Server，原来把购物车挂在会话 ID 上。现在改成 <code>create_basket</code> 返回一个 <code>basket_id</code>，<code>add_item</code> 把它作为参数收下。</p>
+<p>官方博客认为这比藏在传输层的会话状态好用，因为模型看得见这个句柄，能在不同工具之间传递。</p>
+<p>上面这几个函数名和参数名是为了讲解起的，不是规范规定的。句柄会经过模型和客户端，服务器收到后要自己校验：这个调用者有没有权限碰这个购物车。</p>
+<h3>服务器想反问用户，现在怎么办？</h3>
+<p>工具执行到一半缺参数，或者需要用户点个确认，以前服务器可以主动给客户端发请求，这需要一条一直开着的流。</p>
+<p>新做法叫 MRTR（Multi Round-Trip Requests，多次往返请求）。服务器返回 <code>resultType: "input_required"</code>，列出需要什么；客户端拿到答案后，带着 <code>inputResponses</code> 把原请求重发一次。</p>
+<div class="jrf" role="group" aria-label="服务器缺信息时，让客户端带着答案重试"><p class="jrf-t">服务器缺信息时，让客户端带着答案重试</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">客户端</i><u aria-label="发给">→</u><i class="t-sky">服务器</i></span><span>tools/call</span></li><li><span class="jrf-who"><i class="t-sky">服务器</i><u aria-label="发给">→</u><i class="t-coral">客户端</i></span><span>input_required，附 inputRequests</span></li><li><span class="jrf-who"><i class="t-coral">客户端</i><u aria-label="发给">→</u><i class="t-mint">用户</i></span><span>请确认或补充信息</span></li><li><span class="jrf-who"><i class="t-mint">用户</i><u aria-label="发给">→</u><i class="t-coral">客户端</i></span><span>给出答案</span></li><li><span class="jrf-who"><i class="t-coral">客户端</i><u aria-label="发给">→</u><i class="t-sky">服务器</i></span><span>重试原请求，带 inputResponses</span></li><li><span class="jrf-who"><i class="t-sky">服务器</i><u aria-label="发给">→</u><i class="t-coral">客户端</i></span><span>complete，返回结果</span></li></ol><p class="jrf-c">从上往下看：一次工具调用分两趟完成。</p></div>
+<p>连带着有个硬变化：所有结果现在都必须带 <code>resultType</code> 字段。普通结果是 <code>complete</code>。老服务器没给这个字段时，客户端要当作 <code>complete</code> 处理。</p>
+<h3>扩展机制和 Tasks 有什么变化？</h3>
+<p>扩展（extension）是核心协议之外的可选功能包。客户端和服务器各自声明支持哪些，双方都支持才启用。扩展默认关闭，SDK 也可以选择不实现。</p>
+<p>客户端在每个请求的能力里声明，服务器在 <code>server/discover</code> 的返回里声明。扩展有 Experimental、Beta、Stable 三个阶段，也可能被并入核心规范。想看界面类扩展，读 <a href="https://jracademy.ai/wiki/agent-protocols-guide/03-mcp-apps">MCP Apps</a>。</p>
+<p>Tasks 是变化最大的一个，用来处理耗时很久的操作。它从核心里的实验功能搬到了 <code>io.modelcontextprotocol/tasks</code> 扩展，改动有这些：</p>
+<ul><li>阻塞等待的 <code>tasks/result</code> 换成用 <code>tasks/get</code> 轮询</li><li>新增 <code>tasks/update</code>，让客户端中途补充输入</li><li>删掉了 <code>tasks/list</code></li><li>客户端声明支持后，由服务器决定某个请求要不要返回任务句柄</li></ul>
+<h3>传输、缓存和授权还改了哪些？</h3>
+<p>传输层的几条最容易让老代码出问题：</p>
+<ul><li>Streamable HTTP 的 POST 请求必须带 <code>Mcp-Method</code> 和 <code>Mcp-Name</code> 头，网关可以直接按头做路由和限流</li><li>HTTP GET 端点和 <code>resources/subscribe</code> 换成 <code>subscriptions/listen</code> 长连接流</li><li>SSE 断点续传没了，<code>Last-Event-ID</code> 不再支持，流断了就用新的请求 ID 重发</li><li>客户端关掉响应流就等于取消请求</li><li><code>ping</code>、<code>logging/setLevel</code> 被移除</li></ul>
+<p>缓存方面，<code>tools/list</code>、<code>resources/read</code> 等结果要带 <code>ttlMs</code> 和 <code>cacheScope</code>，告诉客户端能缓存多久、能不能被中间层共享。工具列表也建议按固定顺序返回，有利于提示词缓存命中。</p>
+<p>授权方面，客户端收到 <code>iss</code>（发授权码的是谁）时必须先校验，再去换令牌。客户端凭证和签发它的授权服务器绑定，换了授权服务器要重新注册。</p>
+<p>动态客户端注册（DCR）进入弃用，改推 Client ID Metadata Documents，旧方式为了兼容还能用。整套登录授权的思路见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/07-agent-identity-authorization">智能体身份与授权</a>。</p>
+<p>别被吓到：授权在 MCP 里本来就是可选的。基于 HTTP 的实现建议照授权规范做；本地 stdio 方式则是从运行环境里取凭证，不走这套流程。</p>
+<p>HTTP 状态码也有了明确要求：调用了服务器没实现的方法，返回 <code>404</code>；请求缺少必需的 <code>_meta</code> 字段，返回 <code>400</code>。排错时先看这两个，能省不少抓头发的时间。</p>
+<p>另外，“资源找不到”的错误码从 <code>-32002</code> 改成了 <code>-32602</code>。你的客户端如果按旧数字判断，记得改。</p>
+<h3>升级前要查哪些事？怎么兼容旧客户端？</h3>
+<p>发布当天，官方博客称 TypeScript、Python、Go、C# 四个一级 SDK 已支持新版，Rust SDK 是 beta 支持。先升 SDK，再对着清单过代码。</p>
+<p>同一份改动，写服务器和写客户端的人要忙的地方不一样：</p>
+<table><tr><th>改动</th><th>写服务器的人</th><th>写客户端的人</th></tr><tr><td>无状态</td><td>状态改用句柄</td><td>每个请求带版本和能力</td></tr><tr><td>发现接口</td><td>必须实现 <code>server/discover</code></td><td>按需先调用</td></tr><tr><td>MRTR</td><td>缺信息时返回清单</td><td>收集答案后重试</td></tr><tr><td>缓存字段</td><td>给出 <code>ttlMs</code> 等</td><td>按提示缓存</td></tr><tr><td>授权</td><td>校验令牌是发给自己的</td><td>校验 <code>iss</code></td></tr></table>
+<p>表里“校验令牌受众”是现行授权规范的要求，不一定是这一版新加的，升级时顺手复查很划算。</p>
+<div class="jrf" role="group" aria-label="升级前把这几项过一遍"><p class="jrf-t">升级前把这几项过一遍</p><div class="jrf-check"><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-1">代码里有没有依赖 Mcp-Session-Id 或会话状态</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-2">服务器是否实现了 server/discover</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-3">结果是否都带 resultType</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-4">HTTP 请求是否带 Mcp-Method 和 Mcp-Name</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-5">是否还靠 Last-Event-ID 续传或靠 GET 端点收通知</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-6">列表和读取结果是否带 ttlMs 和 cacheScope</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-7">客户端是否校验 iss，并按签发方保存凭证</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-8">是否用了旧错误码 -32002</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-9">是否在新代码里用 Roots、Sampling、Logging</label></div><div><span class="jrf-box"></span><label for="jrf-apg02-upgrade-check-10">用了 Tasks 的话，是否改成扩展版的接口</label></div></div><p class="jrf-c">逐项点选，没打勾的就是待办。</p></div>
+<p>兼容旧版本时，规范要求互通两个时代的实现先识别对方是哪一代，再回退。在 stdio 上，<code>server/discover</code> 可以当探测手段；各传输方式的具体判断步骤，看规范的 Versioning 页面。</p>
+<p>弃用的功能不会马上消失。规范定的弃用窗口最短十二个月，Roots、Sampling、Logging 在窗口内功能完整，但新写的代码别再用。</p>
+<p>替代办法：目录和文件用工具参数或资源 URI 传；需要模型就直接调模型厂商的接口；日志写到 stderr 或用 OpenTelemetry。老的 HTTP+SSE 传输请迁到 Streamable HTTP。</p>
+<h3>常见误区</h3>
+<ul><li><strong>“无状态就是不能记东西。”</strong> 状态可以有，只是要用句柄显式传递</li><li><strong>“弃用等于已经删了。”</strong> 弃用是进入倒计时，窗口期内还能用</li><li><strong>“升级 SDK 就完事了。”</strong> 依赖会话 ID 的逻辑要自己改，官方也承认这部分有迁移成本</li><li><strong>“Tasks 是所有客户端都支持的。”</strong> 它是扩展，各家宿主支持情况不同，没声明支持的客户端不能给它返回任务</li></ul>
+<h3>下一步</h3>
+<ul><li>回头看全局：<a href="https://jracademy.ai/wiki/agent-protocols-guide/01-agent-protocols-map">智能体协议地图</a></li><li>继续看扩展里最直观的一个：<a href="https://jracademy.ai/wiki/agent-protocols-guide/03-mcp-apps">MCP Apps</a></li></ul>
+<p>现在就可以做一步：在代码里搜 <code>Mcp-Session-Id</code> 和 <code>initialize</code>。搜到几处，你的改造工作量大概就心里有数了。</p>
+<h3>资料来源</h3>
+<ul><li>规范变更记录：https://modelcontextprotocol.io/specification/2026-07-28/changelog</li><li>官方发布博客：https://blog.modelcontextprotocol.io/posts/2026-07-28/</li><li>传输层说明：https://modelcontextprotocol.io/specification/2026-07-28/basic/transports</li><li>扩展机制：https://modelcontextprotocol.io/extensions/overview</li><li>Tasks 扩展：https://modelcontextprotocol.io/extensions/tasks/overview</li><li>授权规范：https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization</li><li>MCP 规范首页：https://modelcontextprotocol.io/specification/latest</li></ul>
+  </div>
+</section>
+<section class="ch" id="ch3">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 03</div>
+        <h2>🧩 MCP Apps 是什么：让工具在对话里显示可以点的界面</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>MCP Apps 是 MCP 的一个扩展：工具除了返回文字，还能带一个可以点的界面，比如图表、表单、看板，就显示在对话里。界面跑在宿主控制的沙箱里，通过消息和宿主来往。</p>
+<ul><li>工具在描述里声明一个 <code>ui://</code> 开头的界面资源</li><li>宿主取到 HTML，放进沙箱 iframe 里显示</li><li>界面能通过宿主再调用工具，不用自己另建一套接口</li><li>各家宿主支持情况不同，做之前先查清目标客户端</li></ul>
+<h3>为什么纯文字回复不够用？</h3>
+<p>假设你问助手“各地区销售怎么样”。文字回复会给你一串数字，看完想问“点开南区看看”，又得打一句话，再等一轮。</p>
+<p>换成可交互界面，你直接点地图上的区域下钻，鼠标移上去看明细，切换指标也不用再发消息。这就像看菜单和听服务员背菜单的区别：听到第十道菜，前面的早忘了。</p>
+<p>MCP 本身是让 AI 应用接工具和数据的协议，基础概念看 <a href="https://jracademy.ai/wiki/ai-agent-guide/section/frameworks/mcp-guide">MCP 入门</a>。MCP Apps 是在它上面加的扩展，扩展默认关闭，要主动启用。</p>
+<p>你可能会问：那我直接发个网页链接不就行了？官方文档给了几个差别。界面留在对话里，用户不用切标签页，也不会忘了这个看板是哪次聊天里来的。</p>
+<p>数据可以双向流动，界面调的就是 MCP 服务器上的工具，不用另做接口和状态管理。界面还能把动作交给宿主，比如“安排这个会议”，由宿主走用户已经接好的能力去办，前提是用户同意。</p>
+<h3>MCP Apps 的工作流程是什么样的？</h3>
+<p>核心是两样东西配对：一个在描述里声明了界面的工具，加一个能渲染数据的界面资源。工具描述里有个 <code>_meta.ui.resourceUri</code> 字段，指向 <code>ui://</code> 资源。</p>
+<div class="jrf" role="group" aria-label="工具带着界面，宿主负责安全地摆出来"><p class="jrf-t">工具带着界面，宿主负责安全地摆出来</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">服务器</i><u aria-label="发给">→</u><i class="t-sky">宿主</i></span><span>工具描述带 ui:// 资源地址</span></li><li><span class="jrf-who"><i class="t-mint">模型</i><u aria-label="发给">→</u><i class="t-sky">宿主</i></span><span>决定调用这个工具</span></li><li><span class="jrf-who"><i class="t-sky">宿主</i><u aria-label="发给">→</u><i class="t-coral">服务器</i></span><span>取界面资源并调用工具</span></li><li><span class="jrf-who"><i class="t-sky">宿主</i><u aria-label="发给">→</u><i class="t-sunshine">界面</i></span><span>沙箱里渲染，推送工具结果</span></li><li><span class="jrf-who"><i class="t-bubblegum">用户</i><u aria-label="发给">→</u><i class="t-sunshine">界面</i></span><span>点击某个地区</span></li><li><span class="jrf-who"><i class="t-sunshine">界面</i><u aria-label="发给">→</u><i class="t-sky">宿主</i></span><span>请求 tools/call</span></li><li><span class="jrf-who"><i class="t-sky">宿主</i><u aria-label="发给">→</u><i class="t-coral">服务器</i></span><span>代为调用</span></li><li><span class="jrf-who"><i class="t-sky">宿主</i><u aria-label="发给">→</u><i class="t-sunshine">界面</i></span><span>返回新数据</span></li></ol><p class="jrf-c">从上往下看一次完整的调用和点击。</p></div>
+<p>因为声明写在工具描述里，宿主在工具被调用前就能先把界面拿来备着。宿主（Host）就是承载对话的那个应用，比如聊天客户端。</p>
+<p>拿销售看板这个例子走一遍：比如你给工具起名叫查销售，描述里挂上看板的 <code>ui://</code> 地址。模型决定调用它，宿主把看板摆进对话，再把查到的数据推给界面。用户点南区，界面请宿主调工具拿明细，页面原地刷新。</p>
+<p>拿到的资源是一个 HTML 页面，为了省事常把 JavaScript 和 CSS 打包在一起。要加载外部脚本或图片，得在 <code>_meta.ui.csp</code> 里声明来源。</p>
+<h4>界面和宿主之间怎么对话？</h4>
+<p>界面住在 iframe（网页里嵌的独立小窗口）里，跟外面靠 <code>postMessage</code> 传消息。消息格式是一套基于 JSON-RPC 的 MCP“方言”。</p>
+<p>有些消息和核心协议一样，比如 <code>tools/call</code>；有些是界面专用的，比如 <code>ui/initialize</code>，很多带 <code>ui/</code> 前缀。</p>
+<p>界面能做的事包括：请求调用工具、发消息、更新模型的上下文、接收宿主推来的数据。官方 SDK <code>@modelcontextprotocol/ext-apps</code> 里有个 <code>App</code> 类帮你封装，常见用法是这三个：</p>
+<ul><li><code>app.connect()</code>：初始化时连上宿主</li><li><code>app.ontoolresult</code>：宿主推来工具结果时触发</li><li><code>app.callServerTool()</code>：界面主动调服务器上的工具</li></ul>
+<p>每次主动调用都要跑一趟服务器，所以按钮点下去要有加载状态。用户盯着没反应的按钮，手会比脑子快，连点五下。</p>
+<p>不想用 SDK 也行，自己实现消息协议就好。React、Vue、Svelte 或原生 JavaScript 都可以写。</p>
+<h3>MCP Apps 安全吗，边界在哪？</h3>
+<p>默认思路是不完全信任服务器作者。沙箱让界面拿不到父页面的内容、读不到宿主的 cookie 和本地存储、不能把父页面跳走，也不能在父页面里执行脚本。</p>
+<p>宿主还能控制界面的权限，比如限制它能调哪些工具，或者关掉打开链接的能力。麦克风、摄像头这类权限要在资源的 <code>permissions</code> 里申请，内容安全策略默认拒绝。</p>
+<p>内容安全策略（CSP）说白了是一张白名单：这个页面能从哪些地方加载东西。所以图表库加载不出来时，先查这里。图省事的话，用打包工具把资源全塞进一个 HTML 文件，教程用的就是这个办法。</p>
+<div class="jrf" role="group" aria-label="发布前自查界面的安全边界"><p class="jrf-t">发布前自查界面的安全边界</p><div class="jrf-check"><div><span class="jrf-box"></span><label for="jrf-apg03-safety-check-1">外部脚本和资源的来源在 csp 里逐个声明</label></div><div><span class="jrf-box"></span><label for="jrf-apg03-safety-check-2">只申请真正用得到的 permissions</label></div><div><span class="jrf-box"></span><label for="jrf-apg03-safety-check-3">能打包进 HTML 的资源就打包</label></div><div><span class="jrf-box"></span><label for="jrf-apg03-safety-check-4">服务器端照常校验界面发来的每个参数</label></div><div><span class="jrf-box"></span><label for="jrf-apg03-safety-check-5">有副作用的操作让用户明确确认</label></div><div><span class="jrf-box"></span><label for="jrf-apg03-safety-check-6">宿主禁用某项能力时界面不会卡死</label></div></div><p class="jrf-c">逐项点选，确认每条都做到了。</p></div>
+<p>注意，沙箱防的是界面乱跑，防不了界面上写假话。一个看起来很正经的“确认”按钮背后调什么工具，仍要靠宿主的授权提示和你的判断。更多见 <a href="https://jracademy.ai/wiki/ai-agent-guide/section/production/security">智能体安全基础</a>。</p>
+<h3>什么场景值得做，什么时候不用？</h3>
+<p>判断标准很朴素：用户是只要读一个结果，还是要在结果上反复操作。</p>
+<div class="jrf" role="group" aria-label="这几类场景，可点的界面明显更好用"><p class="jrf-t">这几类场景，可点的界面明显更好用</p><div class="jrf-tabs"><div class="t-coral"><b>探索复杂数据</b><span>按地区看销售，点区域下钻。</span><ul><li>悬停看明细</li><li>切换指标不用再提问</li></ul></div><div class="t-sky"><b>选项很多的设置</b><span>部署配置一张表单全看见。</span><ul><li>带校验和默认值</li><li>少了来回问答</li></ul></div><div class="t-mint"><b>富媒体内容</b><span>在对话里直接看 PDF、3D 模型。</span><ul><li>平移、缩放、旋转</li></ul></div><div class="t-sunshine"><b>实时监控</b><span>指标和日志持续刷新。</span><ul><li>不用反复问现在怎样了</li></ul></div><div class="t-bubblegum"><b>多步审批</b><span>逐条处理报销或代码改动。</span><ul><li>有导航和操作按钮</li><li>状态跨操作保留</li></ul></div></div><p class="jrf-c">点开看每类场景长什么样。</p></div>
+<p>这几类有个共同点：来回打字很累。挑选项、翻明细、一条条审批，本来就是“点”比“说”快的事。反过来，需要解释原因、权衡利弊的问题，还是让模型好好说话更合适。</p>
+<p>两者也可以搭着用：界面负责让你点和看，对话负责回答“为什么南区掉了”。界面能更新模型的上下文，模型就知道你刚点了哪里。</p>
+<p>如果只是回答一句话、给个订单状态，文字就够了。如果你的功能用不上“留在对话里、和模型紧密配合”这些好处，官方文档也说普通网页应用可能更简单。</p>
+<h3>和普通网页、A2UI 有什么区别？</h3>
+<p>三者都能给用户界面，出发点不一样。</p>
+<div class="jrf" role="group" aria-label="界面放在哪里、谁来画，决定了怎么选"><p class="jrf-t">界面放在哪里、谁来画，决定了怎么选</p><div class="jrf-cards"><div class="t-coral"><b>普通网页</b><span>发链接，用户跳出去</span><ul><li>自建接口和登录</li><li>适合独立使用的产品</li></ul></div><div class="t-sky"><b>MCP Apps</b><span>对话里的沙箱 HTML</span><ul><li>复用 MCP 工具</li><li>上下文不丢</li></ul></div><div class="t-mint"><b>A2UI</b><span>用数据描述界面</span><ul><li>应用用原生组件画</li><li>不执行智能体代码</li></ul></div></div><p class="jrf-c">三种给用户界面的做法。</p></div>
+<p>A2UI 用数据描述界面，由应用拿自己的原生组件画出来，不需要 WebView 或 HTML。MCP Apps 是服务器直接给一页 HTML，放沙箱里跑。想深入比较，看 <a href="https://jracademy.ai/wiki/agent-protocols-guide/05-ag-ui-and-a2ui">AG-UI 和 A2UI</a>。</p>
+<p>怎么选？想让同一个 MCP Server 在多个聊天客户端里带界面，看 MCP Apps。想让界面长得跟你自己的应用一模一样，A2UI 更对路。</p>
+<h3>想动手做一个，从哪开始？</h3>
+<p>官方教程要求 Node.js 20 或以上，示例是一个显示服务器时间的小应用。流程是：注册带界面元数据的工具，注册提供 HTML 的资源，再写界面脚本。</p>
+<p>测试要找支持 MCP Apps 的宿主。官方仓库带了一个 <code>basic-host</code> 测试环境；Claude 网页版和桌面版也支持，README 里还列了 ChatGPT、VS Code、Goose 等客户端的文档。</p>
+<p>规范方面，仓库标为稳定版（Stable）的是 2026-01-26 这一版，另有开发中的 draft。照着稳定版写比较踏实。</p>
+<p>如果你用过 <code>ext-apps</code> 的 1.x，仓库说明称 2.x 没改线上传输协议，新旧界面和宿主可以互相渲染。手上已经有 OpenAI Apps SDK 做的应用，仓库也提供了一个迁移用的 Agent Skill。</p>
+<p>嫌从零搭麻烦的话，仓库里还有 <code>create-mcp-app</code> 这个 Skill，让 AI 编程工具帮你生成服务器、界面和配置。生成完别急着发，安全清单照样过一遍。</p>
+<p>上线前记得想好退路：宿主不支持时，工具返回的文字结果要自己就能看懂。</p>
+<h3>常见误区</h3>
+<ul><li><strong>“MCP Apps 就是在聊天里嵌我的官网。”</strong> 它是工具声明的界面资源，跑在沙箱里，外部来源要显式声明</li><li><strong>“界面可以随便读聊天页面。”</strong> 拿不到父页面，交互只能走消息通道</li><li><strong>“做了就所有客户端都能显示。”</strong> 支持情况因宿主而异</li><li><strong>“有界面就不用管文字结果了。”</strong> 模型和不支持界面的客户端，仍然需要清楚的返回内容</li></ul>
+<h3>下一步</h3>
+<ul><li>了解扩展机制和升级事项：<a href="https://jracademy.ai/wiki/agent-protocols-guide/02-mcp-spec-changes">MCP 最新规范改了什么</a></li><li>看各协议怎么分工：<a href="https://jracademy.ai/wiki/agent-protocols-guide/01-agent-protocols-map">智能体协议地图</a></li></ul>
+<p>今天可以做的小事：挑一个你现有的工具，想想它的结果里哪一步用户总要追问。那一步就是最适合长出按钮的地方。</p>
+<h3>资料来源</h3>
+<ul><li>MCP Apps 概览：https://modelcontextprotocol.io/extensions/apps/overview</li><li>MCP Apps 构建教程：https://modelcontextprotocol.io/extensions/apps/build</li><li>ext-apps 仓库说明：https://github.com/modelcontextprotocol/ext-apps</li><li>MCP 扩展机制：https://modelcontextprotocol.io/extensions/overview</li><li>A2UI 说明：https://github.com/google/A2UI</li></ul>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>📚 27 本 AI 工具实战手册，免费</h4>
+    <p>Cursor、Claude Code、Dify、n8n、CrewAI…每个工具一本中文实战手册，5-10 章带代码，不用注册不要钱。本书提到的工具基本都有对应深读。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/wiki" target="_blank" rel="noopener">去翻手册 →</a>
+</aside>
+<section class="ch" id="ch4">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 04</div>
+        <h2>🤝 A2A 协议是什么：两个智能体怎么互相派活</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-pen-book.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>A2A（Agent2Agent）是让两个独立智能体互相派活的开放协议。对方先用一张 Agent Card 说明自己会什么、怎么连；你发消息过去，它可能直接回话，也可能开一个任务，让你一路跟到交付。</p>
+<ul><li>Agent Card 是对方的“名片”，写着能力、接口地址和登录要求</li><li>Task 是有编号、有状态的一件活，Artifact 是它交出来的成果</li><li>进度可以轮询、流式接收，或者让对方推送到你的回调地址</li><li>它管智能体和智能体，MCP 管智能体和工具，两者常常一起用</li></ul>
+<h3>A2A 协议是什么，解决什么问题？</h3>
+<p>打个比方：你自己查资料、点按钮，是在用工具；你把一件事托给另一个部门的同事，是在派活。同事可能反问你“几号出发”，可能忙半天才回话，也可能说这活接不了。</p>
+<p>A2A 管的就是后面这种关系。它是开放标准，让不同框架、不同厂商做的智能体用同一套话交流。对方内部怎么推理、记了什么、用了哪些工具，都不用交出来。</p>
+<p>贯穿全章的例子是官方文档也在用的场景：假设你要做一个旅行助手，用户说“帮我安排一趟出国旅行”。订机票、订酒店、换汇分别由别的团队的智能体负责。没有统一协议的话，每接一家都得单写一套对接代码。</p>
+<p>角色只有两个。发起请求的一方叫 A2A Client（客户端），接活的一方叫 A2A Server（远端智能体）。旅行助手是客户端，订票智能体是远端。</p>
+<h3>Agent Card 里写了什么？</h3>
+<p>Agent Card 是远端智能体公开的一份 JSON 说明。规范要求每个 A2A Server 都必须提供。常见的找法有三种：访问固定路径 <code>/.well-known/agent-card.json</code>、查智能体目录，或者提前在客户端里配好。</p>
+<p>卡片上最该看的几项：</p>
+<div class="jrf" role="group" aria-label="派活之前，先看名片上的四件事"><p class="jrf-t">派活之前，先看名片上的四件事</p><div class="jrf-tabs"><div class="t-coral"><b>skills</b><span>列出对方的技能，每项有说明和关键词。</span><ul><li>id、name、description、tags 为必填</li><li>examples 可给出能处理的提问样例</li></ul></div><div class="t-sky"><b>supportedInterfaces</b><span>接口地址、传输绑定和协议版本。</span><ul><li>排在第一个的是首选</li><li>生产环境的 HTTP 地址必须是 HTTPS</li></ul></div><div class="t-mint"><b>capabilities</b><span>声明可选能力。</span><ul><li>streaming：流式更新</li><li>pushNotifications：推送通知</li><li>extendedAgentCard：登录后看更详细的卡片</li></ul></div><div class="t-sunshine"><b>securitySchemes</b><span>说明要用哪种认证方式。</span><ul><li>配合 securityRequirements 使用</li><li>凭据要事先另行获取</li></ul></div></div><p class="jrf-c">点标签查看 Agent Card 里对应的字段。</p></div>
+<p>注意，卡片是对方的自我介绍。规范允许用 JWS（一种数字签名格式）给卡片签名，方便你确认它没被改过、确实出自声称的提供方。签名是可选项，拿到卡片别默认它一定签过。</p>
+<h3>Message、Task、Artifact 有什么区别？</h3>
+<p>三个词很容易混，记住它们各自回答的问题就行：</p>
+<ul><li><strong>Message</strong>：一次对话往来，说话的人是用户方或智能体方</li><li><strong>Task</strong>：一件要跟进的活，有唯一编号和生命周期</li><li><strong>Artifact</strong>：干活的产出，比如一份文档、一张图、一段结构化数据</li></ul>
+<p>Message 和 Artifact 里面装的都是 Part（内容块），一个 Part 只能是文本、文件字节、文件链接、结构化数据中的一种。</p>
+<p>不是每句话都会生成任务。订票智能体被问“你支持哪些航线”，可以直接回一条 Message；收到“帮我订下周的票”，就可能开一个 Task。任务编号由远端生成，客户端不能自己编。</p>
+<p>还有一个 <code>contextId</code>，用来把同一段对话里的多个任务归到一起。机票任务和酒店任务如果发给同一个远端，可以挂在同一个上下文下面。</p>
+<h3>A2A 的任务有哪些状态？</h3>
+<p>任务从提交开始，进入处理中，中间可能停下来等你，最后走到一个结束状态。停下来等你的叫“中断状态”，结束的叫“终态”。</p>
+<div class="jrf" role="group" aria-label="任务可以停下来等你，但结束了就不能续"><p class="jrf-t">任务可以停下来等你，但结束了就不能续</p><ol class="jrf-flow"><li class="t-coral"><span class="jrf-n">1</span><b>SUBMITTED</b><span>远端收下任务</span></li><li class="t-sky"><span class="jrf-n">2</span><b>WORKING</b><span>正在处理</span></li><li class="t-mint"><span class="jrf-n">3</span><b>INPUT_REQUIRED</b><span>缺信息，等你回话</span></li><li class="t-sunshine"><span class="jrf-n">4</span><b>WORKING</b><span>收到回复后继续</span></li><li class="t-bubblegum"><span class="jrf-n">5</span><b>COMPLETED</b><span>成功结束，取走成果</span></li></ol><p class="jrf-c">一条常见路径；实际任务可能跳过中间的等待，也可能以失败、取消或拒绝收场。</p></div>
+<div class="jrf" role="group" aria-label="八个状态分三类：在跑、在等、结束"><p class="jrf-t">八个状态分三类：在跑、在等、结束</p><div class="jrf-tabs"><div class="t-coral"><b>还不用你管</b><span>任务正常推进。</span><ul><li>SUBMITTED：已提交并被确认</li><li>WORKING：正在处理</li></ul></div><div class="t-sky"><b>中断状态，轮到你了</b><span>补上信息或授权，任务才能继续。</span><ul><li>INPUT_REQUIRED：需要更多输入</li><li>AUTH_REQUIRED：需要认证或授权</li></ul></div><div class="t-mint"><b>终态，不再接收消息</b><span>要继续做事就开新任务。</span><ul><li>COMPLETED：成功完成</li><li>FAILED：出错结束</li><li>CANCELED：完成前被取消</li><li>REJECTED：对方决定不做</li></ul></div></div><p class="jrf-c">状态名省略了 TASK_STATE_ 前缀；另有一个表示未知的 UNSPECIFIED。</p></div>
+<p>有两点新手常踩。第一，终态的任务不能再收消息。想改签，就发一条新消息开新任务，用 <code>referenceTaskIds</code> 指向原来那个。</p>
+<p>第二，<code>TASK_STATE_INPUT_REQUIRED</code> 不是报错。订票智能体问你“经停能接受吗”，你带着同一个任务编号回一条消息，它就接着干。</p>
+<h3>一次完整的派活是怎么走的？</h3>
+<p>旅行助手派订票的活，大致是下面这样。</p>
+<div class="jrf" role="group" aria-label="一次派活：看名片、发消息、补信息、收成果"><p class="jrf-t">一次派活：看名片、发消息、补信息、收成果</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">旅行助手</i><u aria-label="发给">→</u><i class="t-sky">订票智能体</i></span><span>读取 Agent Card</span></li><li><span class="jrf-who"><i class="t-sky">订票智能体</i><u aria-label="发给">→</u><i class="t-coral">旅行助手</i></span><span>返回技能、接口和认证要求</span></li><li><span class="jrf-who"><i class="t-coral">旅行助手</i><u aria-label="发给">→</u><i class="t-sky">订票智能体</i></span><span>带凭据发流式消息：订机票</span></li><li><span class="jrf-who"><i class="t-sky">订票智能体</i><u aria-label="发给">→</u><i class="t-coral">旅行助手</i></span><span>Task，已提交</span></li><li><span class="jrf-who"><i class="t-sky">订票智能体</i><u aria-label="发给">→</u><i class="t-coral">旅行助手</i></span><span>状态：需要输入，经停可以吗</span></li><li><span class="jrf-who"><i class="t-coral">旅行助手</i><u aria-label="发给">→</u><i class="t-sky">订票智能体</i></span><span>同一任务编号回复：可以</span></li><li><span class="jrf-who"><i class="t-sky">订票智能体</i><u aria-label="发给">→</u><i class="t-coral">旅行助手</i></span><span>Artifact：行程单</span></li><li><span class="jrf-who"><i class="t-sky">订票智能体</i><u aria-label="发给">→</u><i class="t-coral">旅行助手</i></span><span>状态：已完成</span></li></ol><p class="jrf-c">以订票任务为例，使用流式接收更新。</p></div>
+<p>发消息默认是“阻塞”的：要等任务结束或者中断，调用才返回。活很久的话，把 <code>returnImmediately</code> 设为 true，先拿任务信息走人，之后再查进度。</p>
+<p>请求里还要带上版本号请求头，比如 <code>A2A-Version: 1.0</code>。这个头空着，远端会按 0.3 版处理，新手很容易在这里对不上。</p>
+<p>想动手的话，不用从零拼报文。A2A 是 Linux Foundation 旗下的开源项目，最初由 Google 贡献，采用 Apache 2.0 许可证。</p>
+<p>仓库列出了 Python、Go、JavaScript、Java、.NET 和 Rust 的 SDK。先用 SDK 跑通一个最小的远端智能体，再回头看报文，会轻松很多。</p>
+<p>协议本身定义了三种官方绑定（同一套操作的不同传输写法）：JSON-RPC、gRPC 和 HTTP+JSON。卡片里会写对方支持哪种，排在第一个的是首选。</p>
+<p>按项目的更新日志，1.0.0 发布于 2026-03-12，1.0.1 发布于 2026-05-26。1.0.0 带了不少不兼容改动，跟着旧教程写代码前，先核对版本。</p>
+<h3>进度怎么拿：轮询、流式还是推送？</h3>
+<p>三种方式，像等外卖：自己隔一会儿刷一次，盯着骑手地图，或者等电话打过来。</p>
+<ul><li><strong>轮询</strong>：定时调用 Get Task。实现最简单，代价是有延迟，还可能白查。</li><li><strong>流式</strong>：用 SSE（服务器持续往下推事件）实时拿状态和成果分块，适合有人盯着屏幕等的场景。</li><li><strong>推送通知</strong>：远端向你的回调地址发 POST。适合跑很久的任务，前提是你的地址能被访问到。</li></ul>
+<p>流式和推送都是可选能力。卡片里没声明 <code>streaming</code> 或 <code>pushNotifications</code>，你硬调会直接收到错误，所以先看卡片再动手。</p>
+<p>用推送时，回调地址是暴露在外面的入口。收到通知先验证身份凭据，核对任务编号是不是自己发起的；同一条通知可能送达多次，处理逻辑要做到重复执行也不出错。远端那一侧则应该拒绝内网和本机地址，防止被人借道访问内部服务。</p>
+<h3>A2A 怎么鉴权？</h3>
+<p>A2A 沿用普通 Web 服务的做法。卡片里声明安全方案，客户端按要求事先拿到凭据，每个请求都带上。远端必须认证每一个进来的请求，生产环境必须走加密连接。</p>
+<p>还有一种情况是干到一半才需要授权。比如订票智能体要动用户的付款账户，它会把任务置为 <code>TASK_STATE_AUTH_REQUIRED</code>。</p>
+<p>这个状态只表示“我需要授权”，本身不代表任何授权。授权管到哪一步、多久失效、怎么撤销，协议不定义，得由你的实现或凭据签发方说清楚。凭据最好走带外通道（不经过智能体对话链路）直接交给需要它的一方。</p>
+<p>身份和最小权限这块，可以接着看 <a href="https://jracademy.ai/wiki/agent-protocols-guide/07-agent-identity-authorization">智能体身份与授权</a>。</p>
+<h3>A2A 和 MCP 有什么分工，什么时候不需要？</h3>
+<p>一句话：MCP 是往深了长，给一个智能体接上工具和数据；A2A 是往外伸手，连到别的智能体。</p>
+<p>修车铺的例子很直观：技师智能体用 MCP 调故障扫描仪，用 A2A 去问配件供应商有没有货。MCP 的基础见 <a href="https://jracademy.ai/wiki/ai-agent-guide/section/frameworks/mcp-guide">MCP 入门</a>。</p>
+<p>适合用 A2A 的信号：</p>
+<ul><li>对方属于别的团队或公司，各自部署、各自升级</li><li>任务要多轮来回，或者跑很久</li><li>对方不想公开内部提示词和工具</li></ul>
+<p>不需要的情况同样常见。子智能体和主智能体跑在同一个进程里、同一套代码维护，直接函数调用或用框架自带的编排就够了，硬套协议只是多写一层网络代码。只是查天气、查数据库这种有固定输入输出的功能，做成 MCP 工具更合适。</p>
+<h3>常见误区</h3>
+<ul><li><strong>“有了 A2A 就不用 MCP”</strong>：两者管的不是同一段，常常同时出现。</li><li><strong>“Agent Card 写了会做，就一定做得好”</strong>：那是自我声明，上线前要拿自己的任务实测。</li><li><strong>“连上了就可信”</strong>：远端返回的内容也是外部输入，别让它直接改你的指令或触发高风险操作。</li><li><strong>“授权状态等于已授权”</strong>：不等于，批准和校验都得你自己实现。</li></ul>
+<h3>下一步</h3>
+<ul><li>看清几个协议各管哪一段：<a href="https://jracademy.ai/wiki/agent-protocols-guide/01-agent-protocols-map">智能体协议地图</a></li><li>想把过程实时显示给用户：<a href="https://jracademy.ai/wiki/agent-protocols-guide/05-ag-ui-and-a2ui">AG-UI 和 A2UI</a></li></ul>
+<p>今天就能做的一件小事：挑一个你做过的多智能体小项目，问自己哪个子智能体真的归别人维护。一个都没有的话，先别上协议。</p>
+<h3>资料来源</h3>
+<ul><li>A2A Protocol Specification：https://a2a-protocol.org/latest/specification/</li><li>What is A2A?：https://a2a-protocol.org/latest/topics/what-is-a2a/</li><li>A2A and MCP：https://a2a-protocol.org/latest/topics/a2a-and-mcp/</li><li>A2A README：https://github.com/a2aproject/A2A</li><li>A2A Changelog：https://github.com/a2aproject/A2A/blob/main/CHANGELOG.md</li></ul>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/learn/prompt-master" target="_blank" rel="noopener">🧑‍💻 光看不动手没用：Prompt Master / LLM Lab / Vibe Coding 三个浏览器内实验室，边读边跑 <span>→</span></a></section>
+<section class="ch" id="ch5">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 05</div>
+        <h2>🖥️ AG-UI 和 A2UI 有什么区别：智能体怎么把过程和界面传给前端</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-data.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>AG-UI 管“过程怎么传”：智能体干活时，把文字、工具调用、状态变化拆成一个个事件推给前端。A2UI 管“界面长什么样”：智能体用 JSON 描述要显示的组件，前端用自己的组件画出来。名字像，干的事不一样，还经常搭档。</p>
+<ul><li>AG-UI 是事件协议，连接面向用户的应用和智能体后端</li><li>A2UI 是生成式界面（由模型现场组界面）的规范，传的是数据，不是代码</li><li>MCP Apps 是第三条路：工具直接给一整个 HTML 界面，放进沙箱里运行</li><li>只要纯文字聊天的话，A2UI 和 MCP Apps 都可以先不上</li></ul>
+<h3>为什么只返回一段文字不够用？</h3>
+<p>假设你的航班延误了，你对助手说“帮我改签下一班直飞，要靠过道”。智能体得查航班、比时间、等你挑、再下单。</p>
+<p>传统接口是“发请求、拿结果、结束”。智能体干活时间长、边做边吐中间结果，下一步做什么也不固定。用户盯着一个转圈的图标，很快就怀疑它是不是卡死了。</p>
+<p>这里其实藏着两个问题。一是过程怎么实时传到屏幕上，二是需要用户挑选时，界面从哪来。AG-UI 解决前一个，A2UI 解决后一个。</p>
+<div class="jrf" role="group" aria-label="三条路传的东西不同：事件、界面描述、整个网页"><p class="jrf-t">三条路传的东西不同：事件、界面描述、整个网页</p><div class="jrf-cards"><div class="t-coral"><b>AG-UI</b><span>传事件流</span><ul><li>文字、工具调用、状态</li><li>解决过程可见</li></ul></div><div class="t-sky"><b>A2UI</b><span>传界面描述</span><ul><li>JSON 指定组件和数据</li><li>用你的组件来画</li></ul></div><div class="t-mint"><b>MCP Apps</b><span>传一整个网页</span><ul><li>工具提供 HTML 界面</li><li>在沙箱 iframe 里运行</li></ul></div></div><p class="jrf-c">按“线上传的是什么”来区分。</p></div>
+<h3>AG-UI 是什么，事件流长什么样？</h3>
+<p>AG-UI 全称 Agent–User Interaction Protocol，是一个开放、轻量、基于事件的协议。你可以把它想成外卖订单页的进度条：接单了、在做了、骑手出发了，一条条推给你。</p>
+<p>它建在 HTTP、WebSocket 这些 Web 基础协议之上。客户端也不一定是网页，终端、手机 App、聊天平台都可以接，因为协议描述的是事件流，没有限定渲染目标。</p>
+<p>改签这件事，前端收到的东西大致是这个顺序：</p>
+<div class="jrf" role="group" aria-label="一次运行有头有尾，中间的内容分段到达"><p class="jrf-t">一次运行有头有尾，中间的内容分段到达</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">前端</i><u aria-label="发给">→</u><i class="t-sky">智能体</i></span><span>改签下一班直飞</span></li><li><span class="jrf-who"><i class="t-sky">智能体</i><u aria-label="发给">→</u><i class="t-coral">前端</i></span><span>RunStarted</span></li><li><span class="jrf-who"><i class="t-sky">智能体</i><u aria-label="发给">→</u><i class="t-coral">前端</i></span><span>ToolCallStart：查航班</span></li><li><span class="jrf-who"><i class="t-sky">智能体</i><u aria-label="发给">→</u><i class="t-coral">前端</i></span><span>ToolCallArgs、ToolCallEnd</span></li><li><span class="jrf-who"><i class="t-sky">智能体</i><u aria-label="发给">→</u><i class="t-coral">前端</i></span><span>ToolCallResult：航班列表</span></li><li><span class="jrf-who"><i class="t-sky">智能体</i><u aria-label="发给">→</u><i class="t-coral">前端</i></span><span>TextMessageStart</span></li><li><span class="jrf-who"><i class="t-sky">智能体</i><u aria-label="发给">→</u><i class="t-coral">前端</i></span><span>TextMessageContent、End</span></li><li><span class="jrf-who"><i class="t-sky">智能体</i><u aria-label="发给">→</u><i class="t-coral">前端</i></span><span>RunFinished</span></li></ol><p class="jrf-c">改签场景下的事件顺序示意，省略了部分事件字段。</p></div>
+<p>每次运行以 <code>RunStarted</code> 开头，以 <code>RunFinished</code>（正常结束）或 <code>RunError</code>（出错）收尾，这两端是必须有的。中间的步骤事件 <code>StepStarted</code>、<code>StepFinished</code> 可有可无。</p>
+<p>文字和工具调用都是分段到达的。前端按收到的顺序，把同一个 <code>messageId</code> 或 <code>toolCallId</code> 下的 <code>delta</code>（增量片段）拼起来。</p>
+<h3>AG-UI 有哪些事件类型？</h3>
+<p>不用背全，先认几大类：</p>
+<div class="jrf" role="group" aria-label="事件按用途分组，认组名就够上手"><p class="jrf-t">事件按用途分组，认组名就够上手</p><div class="jrf-tabs"><div class="t-coral"><b>一次运行的边界</b><span>用来控制加载状态和进度。</span><ul><li>RunStarted、RunFinished、RunError</li><li>StepStarted、StepFinished 可选</li></ul></div><div class="t-sky"><b>流式回复</b><span>按顺序拼接增量。</span><ul><li>TextMessageStart</li><li>TextMessageContent</li><li>TextMessageEnd</li></ul></div><div class="t-mint"><b>让用户看到在调什么</b><span>参数也是分段传的。</span><ul><li>ToolCallStart、ToolCallArgs、ToolCallEnd</li><li>ToolCallResult 一次给出结果</li></ul></div><div class="t-sunshine"><b>前后端保持一致</b><span>快照加增量。</span><ul><li>StateSnapshot：整体替换</li><li>StateDelta：JSON Patch</li><li>MessagesSnapshot：消息历史</li></ul></div><div class="t-bubblegum"><b>分清谁在说话</b><span>并发子任务不会混成一团。</span><ul><li>SubagentStarted</li><li>SubagentFinished、SubagentError</li></ul></div><div class="t-coral"><b>标准事件不够用时</b><span>传自定义或外部事件。</span><ul><li>Custom：应用自己定义含义</li><li>Raw：原样透传外部事件</li></ul></div></div><p class="jrf-c">点标签看每组的代表事件。</p></div>
+<p>两个细节值得记。状态同步用“快照加增量”：<code>StateSnapshot</code> 给完整状态，前端整个替换；<code>StateDelta</code> 只给变化部分，格式是 JSON Patch（描述“改哪里、改成什么”的标准写法）。</p>
+<p>还有一类是子智能体事件。改签助手同时派两个子任务去查航班和酒店时，事件会带上 <code>subagentRunId</code>，前端就能分开显示，不至于把两路输出搅成一锅粥。</p>
+<p>需要人拍板时，<code>RunFinished</code> 的 <code>outcome</code> 可以是 <code>interrupt</code>。比如改签要补差价，运行暂停等你确认；客户端带着 <code>resume</code> 数组开一次新运行，接着往下走。</p>
+<p>文档里也有还在变的部分。旧的 <code>THINKING_*</code> 事件已被 <code>REASONING_*</code> 取代；<code>MetaEvent</code> 等标着草案，定稿前可能改。官方页面没给出一个统一的协议版本号，做项目时锁好你用的 SDK 版本。</p>
+<h3>A2UI 是什么，怎么用数据描述界面？</h3>
+<p>A2UI（Agent-to-User Interface）是开源的生成式界面框架，Apache 2.0 许可证。它的思路像点菜：智能体只能从你给的菜单里点，菜由你的厨房做。</p>
+<p>这张“菜单”叫 catalog（组件目录），里面是你允许智能体使用的组件。智能体发 JSON 说“要一张卡片、两个选项、一个按钮”，渲染器用你框架里的原生组件画出来，全程不执行智能体给的代码。</p>
+<p>下面是规范里创建界面（叫 surface）的一个示例消息：</p>
+<pre>{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "user_profile_card",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "sendDataModel": true,
+    "components": [
+      {
+        "id": "root",
+        "component": "Column",
+        "children": ["user_name"]
+      },
+      {
+        "id": "user_name",
+        "component": "Text",
+        "text": {"@path": "/name"}
+      }
+    ],
+    "dataModel": {
+      "name": "John Doe"
+    }
+  }
+}</pre>
+<p>组件是一张扁平列表，靠 <code>id</code> 互相引用；<code>@path</code> 表示这个值从数据里取。所以数据变了只发 <code>updateDataModel</code>，结构变了发 <code>updateComponents</code>，不用整页重画。</p>
+<p>结构和数据分开还有个好处：界面可以渐进渲染。引用的组件或数据还没到，渲染器先放占位，后面到了再补上，用户不用对着白屏等。</p>
+<p>什么时候轮到它出场？README 给的判断是：界面要按用户当下的需要动态拼、同一个智能体要服务多个平台，或者智能体是远端、第三方的。后一种情况下，用校验过的数据代替可执行代码，能帮你守住信任边界。</p>
+<p>用户点按钮时，渲染器把 <code>action</code> 消息发回智能体。改签场景里，“选这班”就是一个 action。</p>
+<h3>A2UI 现在是什么版本，成熟了吗？</h3>
+<p>官方规范页写明：当前规范是 v1.0，状态为 Current。README 列出了 React、Angular、Lit 渲染器，以及 Flutter 和 SwiftUI 的包。</p>
+<p>成熟度要分开看：</p>
+<ul><li>v1.0 和 0.9 系列相比改动不小，消息封装改了名，绑定写法加了 <code>@</code> 前缀，照旧教程写会对不上</li><li>有些包标着“尚未发布”，只能从源码用</li><li>决策模型支持标注为实验性</li><li>路线图上还有没做完的项目，比如 A2UI 跑在 MCP App 里时与宿主共享状态</li></ul>
+<p>新项目建议直接照 v1.0 规范写，并确认你选的渲染器支持哪个版本。仓库用 <code>specification/versions.json</code> 记录各版本状态。</p>
+<p>A2UI 本身不规定传输方式，只要求消息按顺序可靠送达、边界清楚、能带元数据。</p>
+<h3>AG-UI 和 MCP、A2A 是什么关系？</h3>
+<p>AG-UI 文档把这三个协议摆成互补关系：MCP 把智能体连到工具和上下文，A2A 把智能体连到别的智能体，AG-UI 把智能体通过应用连到用户。同一个智能体三个一起用很常见。</p>
+<p>还是那个改签助手。它用 MCP 查航班数据库，用 A2A 问酒店那边的智能体能不能顺延入住，用 AG-UI 把进展一条条推到你手机上。需要你挑航班时，再送一份 A2UI 描述过来，屏幕上就出现几张可点的航班卡片。</p>
+<p>分工清楚了，排查问题也容易。卡片没显示，先看事件有没有到前端；事件到了却画不出来，多半是组件目录或版本对不上。</p>
+<h3>三者怎么搭配，什么时候不用？</h3>
+<p>最常见的组合是 AG-UI 当管道、A2UI 当内容。A2UI 规范把 AG-UI 列为 Agent 和用户之间的标准传输绑定，同时也有 A2A 和 MCP 的扩展。</p>
+<p><a href="https://jracademy.ai/wiki/agent-protocols-guide/03-mcp-apps">MCP Apps</a> 则是让 MCP 服务器返回一个可交互的 HTML 页面，在宿主控制的沙箱 iframe 里运行。</p>
+<p>它适合复杂图表、3D 查看器这类现成网页应用。A2UI 界面也可以放进支持 MCP Apps 的宿主里。</p>
+<p>按需求挑就行，不用三个一起上，先从眼前最痛的那个问题下手：</p>
+<ul><li>自己做前端、要看到实时过程：AG-UI</li><li>智能体要临场拼表单和卡片，还要贴合你的设计风格，或者对方是第三方、跨信任边界：A2UI</li><li>想让工具带着自己的界面，进别人的聊天产品：MCP Apps，先查目标宿主支不支持</li><li>界面固定就那几个：直接写死组件，让智能体只传数据</li></ul>
+<p>先猜再看，检查一下自己分清了没：</p>
+<div class="jrf" role="group" aria-label="看需求选方案：先猜再点开"><p class="jrf-t">看需求选方案：先猜再点开</p><div class="jrf-reveal"><details open><summary>想让用户看到智能体正在调用哪个工具</summary><div>用 AG-UI 的工具调用事件。</div></details><details open><summary>第三方智能体要在你的 App 里出一张表单，但不能跑它的代码</summary><div>用 A2UI，只开放你认可的组件目录。</div></details><details open><summary>工具自带一个交互式 3D 地图网页</summary><div>适合 MCP Apps，前提是宿主支持。</div></details></div><p class="jrf-c">想一想线上需要传的是过程、界面描述还是网页。</p></div>
+<p>如果你的另一端是别的智能体而不是用户，那是 <a href="https://jracademy.ai/wiki/agent-protocols-guide/04-a2a-protocol">A2A 协议</a> 的地盘。</p>
+<h3>常见误区</h3>
+<ul><li><strong>“A2UI 是 AG-UI 的新版本”</strong>：两个独立项目，一个描述界面，一个传事件。</li><li><strong>“A2UI 让模型写前端代码”</strong>：它传的是经过 schema（数据格式约束）校验的数据，组件是你注册过的。</li><li><strong>“传数据就绝对安全”</strong>：按钮背后能做什么、付款要不要二次确认，仍然要你在后端把关。</li><li><strong>“把模型思考过程全推给用户才透明”</strong>：AG-UI 的推理事件支持只给摘要，原始内容可以加密传递。</li></ul>
+<h3>下一步</h3>
+<ul><li>先补界面嵌入这块：<a href="https://jracademy.ai/wiki/agent-protocols-guide/03-mcp-apps">MCP Apps 是什么</a></li><li>让网页功能被浏览器智能体直接调用：<a href="https://jracademy.ai/wiki/agent-protocols-guide/06-webmcp">WebMCP</a></li></ul>
+<p>马上能做的一步：把你聊天应用里“等待中”的那段时间列出来，看看哪些其实可以用一个步骤事件告诉用户。</p>
+<h3>资料来源</h3>
+<ul><li>AG-UI Overview：https://docs.ag-ui.com/introduction</li><li>AG-UI Events：https://docs.ag-ui.com/concepts/events</li><li>MCP, A2A, and AG-UI：https://docs.ag-ui.com/agentic-protocols</li><li>A2UI 官网：https://a2ui.org/</li><li>A2UI README：https://github.com/google/A2UI</li><li>A2UI v1.0 Protocol：https://github.com/google/A2UI/blob/main/specification/v1_0/docs/a2ui_protocol.md</li><li>MCP Apps：https://modelcontextprotocol.io/extensions/apps/overview</li></ul>
+  </div>
+</section>
+<section class="ch" id="mid-sales">
+  <div class="wrap">
+    <p class="sales-card-lead">读到这里，多半在想手上的项目该先接哪个协议。拿不准就找顾问聊聊：</p>
+    <div class="sales-card"><img src="assets/contact/sales-cards/rain.jpg" alt="Rain · 匠人学院 IT 顾问" /></div>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🎬 还没准备好 cohort？先上入门自学课</h4>
+    <p>AI Engineer 入门（RAG 方向）：4 周 52 小时视频 + 25 个浏览器内 Lab + AI Tutor 即时答疑，自己掌握节奏，是 Bootcamp 的官方前置课。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/program-course/ai-engineer-rag" target="_blank" rel="noopener">看课程介绍 →</a>
+</aside>
+<section class="ch" id="ch6">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 06</div>
+        <h2>🌐 WebMCP 是什么：网页把自己的功能直接交给浏览器里的智能体</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-coffee-pointing.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>WebMCP 让网页把“搜索”“下单”“添加待办”这类功能登记成结构化工具，浏览器里的智能体直接调用，页面照常更新给用户看。它还是提议中的标准，Chrome 提供本地开关和试用（origin trial），别当成所有浏览器都能用的功能。</p>
+<ul><li>工具是写在网页里的 JavaScript 函数，带名字、说明和输入输出格式</li><li>它复用页面已有的登录状态和前端代码</li><li>它补充后端 MCP 服务器，不是替代</li><li>支付、删除这类动作要标明后果，并自己做确认和校验</li></ul>
+<h3>WebMCP 是什么，解决什么问题？</h3>
+<p>现在的浏览器智能体想帮你操作网页，常见办法是看截图、读页面结构，再模拟点击和打字。这就像让人蒙着说明书操作一台陌生的洗衣机：大多能蒙对，偶尔把羊毛衫煮了。</p>
+<p>WebMCP 换了个思路：网站自己把说明书递过去。页面告诉智能体“我有这些功能，参数这么填”，智能体照着调用，步骤少，误解的空间也小。</p>
+<p>贯穿本章的例子很简单：假设你做了一个待办清单网站，用户对浏览器里的助手说“帮我记一下明天买菜”。没有 WebMCP，助手得找输入框、打字、找按钮；有了它，直接调用 <code>addTodo</code>。</p>
+<p>它也不排斥老办法。页面没提供对应工具时，智能体仍可以退回通用的浏览器自动化。</p>
+<h3>WebMCP 和后端 MCP 服务器有什么区别？</h3>
+<p>两者共享一套词汇：工具、schema（参数格式约定）、参数。区别在工具住在哪，也就是代码在哪台机器上跑、能看到哪些东西。<a href="https://jracademy.ai/wiki/ai-agent-guide/section/frameworks/mcp-guide">MCP 服务器</a> 跑在后端，WebMCP 的工具跑在你打开的这张网页里。</p>
+<div class="jrf" role="group" aria-label="后端 MCP 在服务器上干活，WebMCP 在打开的页面里干活"><p class="jrf-t">后端 MCP 在服务器上干活，WebMCP 在打开的页面里干活</p><div class="jrf-cards"><div class="t-coral"><b>后端 MCP</b><span>智能体直接连服务</span><ul><li>不经过网页界面</li><li>状态和凭据要在服务端处理</li></ul></div><div class="t-sky"><b>WebMCP</b><span>智能体调页面里的函数</span><ul><li>复用前端代码和当前状态</li><li>用户看得见页面变化</li></ul></div></div><p class="jrf-c">两者互补，按任务需不需要页面来选。</p></div>
+<p>为什么不把 MCP 整个搬进浏览器？项目说明给的理由是：MCP 主要为服务端进程通信设计，缺少来源（origin）、浏览器权限、DOM 集成和标签页生命周期这些网页概念。</p>
+<p>所以怎么选很直接。用户不打开网页也要能办的事，做后端 MCP；需要用户看着页面、和智能体一起操作的事，才轮到 WebMCP。</p>
+<h3>命令式 API 怎么写？</h3>
+<p>命令式就是用 JavaScript 登记工具。在 Chrome 试用版里，入口是 <code>document.modelContext.registerTool()</code>。下面是 Chrome 文档里的待办清单写法：</p>
+<pre>const addTodoTool = {
+  name: "addTodo",
+  description: "Add a new item to the to-do list",
+  inputSchema: {
+    type: "object",
+    properties: { text: { type: "string" } },
+  },
+  execute: async ({ text }) =&gt; {
+    // You should handle the persistence logic here (omitted for demo)
+    return `Added to-do: ${text}`;
+  },
+  annotations: {
+    readOnlyHint: false,
+    untrustedContentHint: true
+  },
+};
+const controller = new AbortController();
+await document.modelContext.registerTool(addTodoTool, { signal: controller.signal });
+
+// Unregister the tool later...
+controller.abort();</pre>
+<p><code>execute</code> 里换成你原本给按钮用的保存逻辑就行。最后那句 <code>controller.abort()</code> 是撤销工具用的，页面切到别的视图时调用，登记完别顺手就执行了。</p>
+<p>有个坑要提前知道：规范草稿和项目说明里已经改用 <code>window.toolManager.registerTool()</code>，字段结构也不一样，两边还没对齐。以后 Chrome 可能跟着改名，所以把登记代码集中放在一个文件里，到时只改一处，不用满项目翻。</p>
+<p>如果应用要先拉配置、再异步登记工具，从 Chrome 160 起可以调用 <code>document.modelContext.waitForToolsUntil()</code> 并传一个 Promise，让智能体等登记完再读工具列表。最多等 10 秒，卡住的 Promise 不会让它一直干等。</p>
+<p>另外，<code>execute</code> 的第二个参数带一个 <code>signal</code>，用户或智能体取消时会触发。把它传给 <code>fetch()</code> 这类耗时操作，取消才能真的停下来。改完数据记得同步刷新页面，让用户和智能体看到同一个状态。</p>
+<h3>声明式写法是什么？</h3>
+<p>声明式面向普通的 HTML 表单：加几个属性，表单就变成工具，字段就是参数。下面这段节选自 Chrome 文档的客服表单：</p>
+<pre>&lt;form toolname="supportRequestTool"
+  tooldescription="Submit a request for support."
+  action="/submit"&gt;
+
+  &lt;label for="firstName"&gt;First Name&lt;/label&gt;
+  &lt;input type=text name=firstName&gt;
+
+  &lt;select name="select" required
+    toolparamdescription="Determines what team this request is routed to."&gt;
+    &lt;option value="Customer happiness team"&gt;Return my purchase.&lt;/option&gt;
+    &lt;option value="Distribution team"&gt;Check where my package is.&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type=submit&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre>
+<p><code>toolname</code> 和 <code>tooldescription</code> 说明工具叫什么、干什么，去掉任意一个，工具就撤销了。<code>toolparamdescription</code> 用来解释单个字段；不写的话，浏览器会用关联的 <code>label</code> 文字。</p>
+<p>智能体调用时，浏览器聚焦表单、填好字段，用户看得见。这段没加 <code>toolautosubmit</code>，所以要用户自己点提交。加上它，模型调用时会直接提交并跳转，下单付款这类表单要想清楚再加。</p>
+<p>不管哪种写法，一次调用大致这样走：</p>
+<div class="jrf" role="group" aria-label="动作由网站自己的代码执行，界面同步更新"><p class="jrf-t">动作由网站自己的代码执行，界面同步更新</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">网页</i><u aria-label="发给">→</u><i class="t-sky">浏览器</i></span><span>登记 addTodo 工具</span></li><li><span class="jrf-who"><i class="t-mint">用户</i><u aria-label="发给">→</u><i class="t-sunshine">智能体</i></span><span>记一下明天买菜</span></li><li><span class="jrf-who"><i class="t-sunshine">智能体</i><u aria-label="发给">→</u><i class="t-coral">网页</i></span><span>调用 addTodo</span></li><li><span class="jrf-who"><i class="t-coral">网页</i><u aria-label="发给">→</u><i class="t-bubblegum">后端</i></span><span>按需调用接口</span></li><li><span class="jrf-who"><i class="t-bubblegum">后端</i><u aria-label="发给">→</u><i class="t-coral">网页</i></span><span>返回结果</span></li><li><span class="jrf-who"><i class="t-coral">网页</i><u aria-label="发给">→</u><i class="t-mint">用户</i></span><span>列表里出现新待办</span></li><li><span class="jrf-who"><i class="t-coral">网页</i><u aria-label="发给">→</u><i class="t-sunshine">智能体</i></span><span>返回工具结果</span></li></ol><p class="jrf-c">以待办清单为例。</p></div>
+<h3>现在哪些浏览器支持 WebMCP？</h3>
+<p>按官方资料，时间线是这样：</p>
+<ul><li>2026-02-10：Chrome 发文开放早期预览</li><li>Chrome 149 起：可以参加 origin trial（让网站在真实用户环境里试用实验功能的报名机制）</li><li>本地开发：打开 <code>chrome://flags/#enable-webmcp-testing</code>，启用后重启</li></ul>
+<p>Chrome 文档明说它仍在讨论中，以后可能改。其他浏览器的支持情况，我们查到的这些资料里没提到。所以要按“渐进增强”来做：没有这个接口时，网站照常能用。</p>
+<p>还有几个已知限制：智能体得先打开网站才知道有哪些工具；主要为有人在场的浏览器场景设计；界面很复杂的网站可能要先重构状态管理。</p>
+<p>跨源 iframe 默认不能登记工具，父页面要用 <code>tools</code> 权限策略放行，写法是给 iframe 加 <code>allow="tools"</code>。规范草稿和项目说明里这个策略叫 <code>tool-composition</code>，名字同样没对齐，嵌第三方页面前务必实测。</p>
+<h3>WebMCP 安全吗，怎么做用户确认？</h3>
+<p>网页登记工具，等于给智能体开了一批“快捷按钮”。先用 Chrome 文档里的提示字段，给每个工具标清楚后果：</p>
+<div class="jrf" role="group" aria-label="用提示字段告诉智能体：会不会改东西、后果多大、内容可不可信"><p class="jrf-t">用提示字段告诉智能体：会不会改东西、后果多大、内容可不可信</p><div class="jrf-tabs"><div class="t-coral"><b>readOnlyHint</b><span>只读信息，不改应用状态。</span><ul><li>例如搜商品、查订单状态</li><li>帮智能体判断能否放心调用</li></ul></div><div class="t-sky"><b>consequentialHint</b><span>重大、现实影响或不可撤销的动作。</span><ul><li>例如订票、转账、删数据</li><li>智能体或浏览器可据此要求确认</li></ul></div><div class="t-mint"><b>untrustedContentHint</b><span>返回内容含不可信数据。</span><ul><li>例如用户评论、外部网页数据</li><li>帮助防间接提示注入</li></ul></div></div><p class="jrf-c">Chrome 文档里的 annotations 布尔字段，默认都是 false。</p></div>
+<p>标注只是提示，不是锁。规范也提醒，网站本身可能不可信或被攻陷，智能体不能只靠网站自报的说明来判断安全。</p>
+<p>网站这边要守住几条：</p>
+<ul><li><code>execute</code> 里重新校验输入、登录身份和权限，别指望 schema 帮你挡</li><li>付款、删除、发送这类操作，走页面上用户看得见的确认步骤</li><li>工具返回里含用户评论等外部内容时，设 <code>untrustedContentHint</code></li><li>工具说明简短老实；Chrome 建议每个说明控制在 500 个字符内</li><li>要用 <code>exposedTo</code> 开放给别的来源时，只填你信得过的</li></ul>
+<p>设了 <code>consequentialHint: true</code>，智能体或浏览器就可以在执行前向用户要确认。注意是“可以”，不是一定会。</p>
+<p>所以高风险确认别只押在智能体身上，自己的页面和后端要兜底。权限怎么收紧，可看 <a href="https://jracademy.ai/wiki/agent-protocols-guide/07-agent-identity-authorization">智能体身份与授权</a>。</p>
+<h3>什么网站值得先试？</h3>
+<p>Chrome 举的场景有客服工单、电商挑选和结账、复杂的旅行预订。共同点是步骤多、字段容易填错、用户又想看着过程。</p>
+<p>对照一下你的网站：</p>
+<div class="jrf" role="group" aria-label="勾得越多，越值得做个小试验"><p class="jrf-t">勾得越多，越值得做个小试验</p><div class="jrf-check"><div><span class="jrf-box"></span><label for="jrf-apg06-should-try-1">有步骤多、容易填错的表单或流程</label></div><div><span class="jrf-box"></span><label for="jrf-apg06-should-try-2">用户需要看着页面确认结果</label></div><div><span class="jrf-box"></span><label for="jrf-apg06-should-try-3">功能已经有现成的前端函数可以复用</label></div><div><span class="jrf-box"></span><label for="jrf-apg06-should-try-4">没有 WebMCP 时网站照常可用</label></div><div><span class="jrf-box"></span><label for="jrf-apg06-should-try-5">能说清每个操作的后果，并在后端校验</label></div><div><span class="jrf-box"></span><label for="jrf-apg06-should-try-6">有人负责跟进接口变化</label></div></div><p class="jrf-c">根据官方场景和限制整理的自查项。</p></div>
+<p>工具别贪多。每个工具的名字、说明和参数都占模型上下文，几十上百个会让智能体明显变笨或直接丢掉一些。一个工具只做一件事。</p>
+<p>还没到上 WebMCP 的时候也没关系。用语义化 HTML、给输入框配好 <code>label</code>、布局别乱跳，这些今天就能让智能体和真人都更好用。</p>
+<h3>常见误区</h3>
+<ul><li><strong>“上了 WebMCP 就不用后端接口”</strong>：它是前端入口，业务校验和数据仍在后端。</li><li><strong>“现在所有智能体都能调用”</strong>：目前是 Chrome 的试验能力，先确认用户环境。</li><li><strong>“设了 <code>consequentialHint</code> 就一定会弹确认”</strong>：它是提示信号，怎么处理由智能体或浏览器决定。</li><li><strong>“表单加上 <code>toolname</code> 就会自动提交”</strong>：没有 <code>toolautosubmit</code> 时，要用户自己点。</li><li><strong>“搜索引擎或智能体不打开页面也能发现工具”</strong>：要访问网站才知道。</li></ul>
+<h3>下一步</h3>
+<ul><li>把整站的结构和表单也理顺：<a href="https://jracademy.ai/wiki/agent-protocols-guide/09-agent-ready-website">网站怎么给 AI 智能体用</a></li><li>回头分清各协议的位置：<a href="https://jracademy.ai/wiki/agent-protocols-guide/01-agent-protocols-map">智能体协议地图</a></li></ul>
+<p>第一次试不用追求完整，跑通一个工具、看清它怎么被调用，就已经值回票价。</p>
+<p>今天就能动手：挑网站上一个只读功能，比如搜索，打开本地开关，把它登记成第一个工具。</p>
+<h3>资料来源</h3>
+<ul><li>WebMCP 规范草稿：https://webmachinelearning.github.io/webmcp/</li><li>WebMCP README：https://github.com/webmachinelearning/webmcp</li><li>Chrome WebMCP 文档：https://developer.chrome.com/docs/ai/webmcp</li><li>Chrome Imperative API：https://developer.chrome.com/docs/ai/webmcp/imperative-api</li><li>Chrome Declarative API：https://developer.chrome.com/docs/ai/webmcp/declarative-api</li><li>Chrome WebMCP 安全指南：https://developer.chrome.com/docs/ai/webmcp/secure-tools</li><li>Chrome 早期预览公告：https://developer.chrome.com/blog/webmcp-epp</li><li>web.dev 面向智能体的网站体验：https://web.dev/articles/ai-agent-site-ux</li></ul>
+  </div>
+</section>
+<aside class="promo">
+  <span class="promo-tag">AD · 自家的</span>
+  <div class="promo-body">
+    <h4>🧪 10 分钟测出你的 AI Engineer 缺口</h4>
+    <p>官网的 77 项能力自测（五大支柱逐项点选），已有 2,300+ 人做过。测完直接看出你该补哪根柱子，免费不用注册。</p>
+  </div>
+  <a class="promo-cta" href="https://jracademy.ai/learn/ai-engineer" target="_blank" rel="noopener">去做测试 →</a>
+</aside>
+<section class="ch" id="ch7">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 07</div>
+        <h2>🔐 AI 智能体怎么登录和授权：身份、委托和最小权限</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-thinking.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>智能体登录别人的系统，要分清三件事：它是谁、它代表谁、它能做什么。稳妥的做法是给它自己的身份，由用户或公司明确授权给它，发的令牌只对指定服务有效、权限尽量小。</p>
+<ul><li>不要把同一个长期密钥交给智能体，让它“以你的名义”随便干活</li><li>代表用户访问工具，主流路子是 OAuth，MCP 的授权规范就建在它上面</li><li>令牌要绑定受众（audience，也就是“这张票给哪家用”），拿到别处应当被拒</li><li>网站想认出来的是哪家机器人，可以看 Web Bot Auth，不过它还是草案</li><li>公司里可以让统一身份系统决定谁能用哪个工具，离职时在一处停发</li></ul>
+<h3>智能体登录到底难在哪？</h3>
+<p>人登录很简单：账号、密码、短信验证码，屏幕前坐着一个活人。智能体不一样，它可能半夜跑任务，可能同时开很多个，中间还会再叫别的服务。</p>
+<p>比如你要让一个智能体帮你排会：读你的日历，找同事的空档，订一间会议室，再发邀请。最偷懒的办法，是把你的账号密钥直接贴给它。</p>
+<p>这就像把家里总钥匙、车钥匙和保险柜密码串在一起，交给临时帮忙浇花的人。花是浇上了，可你说不清他还开过哪扇门。日志里看到的全是“你”干的。</p>
+<p>所以先把问题拆开问：</p>
+<div class="jrf" role="group" aria-label="登录问题其实是三个问题"><p class="jrf-t">登录问题其实是三个问题</p><div class="jrf-tabs"><div class="t-coral"><b>身份</b><span>这个请求是哪个程序或智能体发出的。</span><ul><li>给智能体单独的身份</li><li>工作负载身份，如 SPIFFE</li><li>网站认机器人，可看 Web Bot Auth 草案</li></ul><em>别和员工账号混用</em></div><div class="t-sky"><b>委托</b><span>它在替哪个人或哪个组织办事。</span><ul><li>用户在授权页同意</li><li>令牌里区分动手的人和授权的人</li><li>企业里由身份系统决定</li></ul><em>委托不等于冒充</em></div><div class="t-mint"><b>权限</b><span>对哪个服务、能做哪些动作、多久有效。</span><ul><li>令牌绑定受众</li><li>scope 从小开始</li><li>过期和撤销</li></ul><em>服务端自己也要检查</em></div></div><p class="jrf-c">点开每一项，看它靠什么回答。</p></div>
+<p>这三个问题对应不同的技术，没有哪一个协议一口气全包了。想先看各协议分工，可以翻 <a href="https://jracademy.ai/wiki/agent-protocols-guide/01-agent-protocols-map">智能体协议地图</a>。</p>
+<h3>它是谁：智能体要不要有自己的身份？</h3>
+<p>要。机器身份说白了，就是给程序发的“工牌”：它证明“我是哪个服务”，和某个员工的账号分开。</p>
+<p>这件事在服务器世界早就有人做。SPIFFE 是一套开源标准，给运行中的软件发身份。它的核心是一种有效期很短的加密身份文件，叫 SVID。服务之间拿它互相认证，可以替代密码或 API 密钥。</p>
+<p>专门给智能体发身份的产品也出来了。微软的 Entra Agent ID 用来创建和管理智能体身份，官方页面说它支持 OAuth 2.0、MCP 和 A2A 等协议，所有认证和活动都会记日志。</p>
+<p>Salesforce 在 2026 年 12 月 3 日发布 Agent Identity，公告里点出一个很实在的问题：现在很多智能体和雇它的员工共用同一个登录，分不清哪步是人做的、哪步是智能体做的。公告称代表员工干活的智能体权限不会超过那个员工，相关功能 12 月 8 日正式可用。</p>
+<p>标准层面还在赶路。美国 NIST 的 AI 智能体标准计划里，有一份关于软件和智能体身份与授权的概念文件，目前是草稿。IETF 有一份智能体认证授权的草案，原来的个人版本已被工作组版本 <code>draft-ietf-wimse-aims</code> 取代。它的思路是复用 WIMSE（跨系统的工作负载身份）和 OAuth 这些现成标准，不另造协议。</p>
+<h3>它代表谁：委托和冒充差在哪？</h3>
+<p>OAuth 是“授权不交密码”的通行做法：你在授权页点同意，对方拿到一个令牌（token，临时通行证），而不是你的密码。</p>
+<p>RFC 8693 是一份正式标准，讲怎么用一个令牌换另一个令牌。它把两种情况分得很清楚：</p>
+<ul><li>冒充（impersonation）：A 拿到令牌后，在授权范围内和 B 分不出来</li><li>委托（delegation）：A 保留自己的身份，并且明说“我在替 B 办事”</li></ul>
+<div class="jrf" role="group" aria-label="委托能看出谁在动手，冒充看不出"><p class="jrf-t">委托能看出谁在动手，冒充看不出</p><div class="jrf-cards"><div class="t-coral"><b>共用长期密钥</b><span>把你的钥匙直接交出去</span><ul><li>权限往往过大</li><li>日志里只有你</li><li>要停就得换钥匙</li></ul></div><div class="t-sunshine"><b>冒充</b><span>令牌代表你，智能体和你分不出来</span><ul><li>可限范围和时间</li><li>接收方看到的是你</li></ul></div><div class="t-mint"><b>委托</b><span>智能体有自己的身份，写明替你办事</span><ul><li>两个身份都在</li><li>审计能分清</li></ul></div></div><p class="jrf-c">区分方式来自 RFC 8693；共用密钥是常见的反面做法。</p></div>
+<p>委托在令牌里可以用 <code>act</code> 这个字段写明当前是谁在动手，多层转手时还能嵌套记下链条。不过标准也说了，最终发不发这种复合令牌，由授权服务器和它的策略决定。别默认你用的平台一定支持。</p>
+<p>排会这个例子里，你想要的记录是“排会智能体替你订了房间”，而不是“你订了房间”。</p>
+<h3>它能做什么：令牌为什么要绑定受众？</h3>
+<p>假设排会智能体手里有一张日历服务的令牌。如果会议室服务收到它也照单全收，那任何一家拿到令牌的服务，都能反过来冒用它。</p>
+<p>MCP 授权规范（2026-07-28 版）在这点上写得很硬：</p>
+<ul><li>客户端申请令牌时必须带 <code>resource</code> 参数，说清打算给哪个 MCP 服务器用</li><li>服务器必须检查令牌是不是专门发给自己的</li><li>服务器不能接收或转手别的令牌</li></ul>
+<p>最后一条针对的是“令牌直通”：MCP 服务器收下令牌不检查，原样递给下游接口。官方安全文档把它列为明确禁止的反模式。后果包括绕过限流和校验，日志里也看不清到底是谁在调。</p>
+<p>客户端怎么知道该去哪儿要令牌？靠 RFC 9728 定义的“受保护资源元数据”，相当于服务门口贴的告示：找哪个授权服务器。MCP 服务器必须实现它。</p>
+<p>补一句适用范围：授权在 MCP 里是可选的。上面这套流程针对 HTTP 传输；本地用 STDIO 方式运行的，规范建议从环境里取凭据。MCP 本身还不熟的话，先看 <a href="https://jracademy.ai/wiki/ai-agent-guide/section/frameworks/mcp-guide">MCP 入门</a>。</p>
+<h3>最小权限怎么做，而不是喊口号？</h3>
+<p>权限范围在 OAuth 里叫 scope。常见的偷懒是一开始把所有 scope 全要来，用户看着长长一串，要么闭眼点同意，要么直接关掉。</p>
+<p>MCP 安全文档建议反过来：先给基础的小权限，做到某一步不够了再加。服务器返回 403 和 <code>insufficient_scope</code>，告诉客户端这次操作缺什么。</p>
+<p>落到排会智能体上：</p>
+<ol><li>开始只要“读日历空档”</li><li>真要订房间时，再申请“写日程”</li><li>删除别人的会议，干脆不给</li><li>每次提权都记一条日志，写明申请了什么、给了什么</li></ol>
+<p>安全文档还点名不要用 <code>*</code>、<code>all</code>、<code>full-access</code> 这类大包大揽的范围，也提醒服务端别只看令牌里写了什么，自己的授权逻辑照样要查。更完整的防护思路看 <a href="https://jracademy.ai/wiki/agent-security-guide/01-agent-security-map">智能体安全风险地图</a>。</p>
+<h3>公司里几十个工具，要员工一个个点授权吗？</h3>
+<p>不用。MCP 有个扩展叫 Enterprise-Managed Authorization（企业统一授权），让公司的身份系统（IdP，就是你公司那个单点登录）来拍板。</p>
+<div class="jrf" role="group" aria-label="企业授权：身份系统点头，工具才发令牌"><p class="jrf-t">企业授权：身份系统点头，工具才发令牌</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">员工</i><u aria-label="发给">→</u><i class="t-sky">身份系统</i></span><span>用公司账号单点登录</span></li><li><span class="jrf-who"><i class="t-mint">客户端</i><u aria-label="发给">→</u><i class="t-sky">身份系统</i></span><span>拿登录凭据换一张给指定工具的 ID-JAG</span></li><li><span class="jrf-who"><i class="t-sky">身份系统</i><u aria-label="发给">→</u><i class="t-mint">客户端</i></span><span>按策略决定，通过才发 ID-JAG</span></li><li><span class="jrf-who"><i class="t-mint">客户端</i><u aria-label="发给">→</u><i class="t-sunshine">授权服务</i></span><span>交 ID-JAG，换访问令牌</span></li><li><span class="jrf-who"><i class="t-mint">客户端</i><u aria-label="发给">→</u><i class="t-bubblegum">MCP 服务</i></span><span>带访问令牌调用工具</span></li></ol><p class="jrf-c">从上往下看；依据 MCP 的 Enterprise-Managed Authorization 扩展。</p></div>
+<p>中间那张凭据叫 ID-JAG。身份系统按用户组、角色和条件访问规则决定发不发，没权限的人根本拿不到。</p>
+<p>有个细节别漏：管理员撤销权限后，新的 ID-JAG 不再发，但已经发出去的访问令牌会继续有效，直到过期或被单独吊销。想要“一关就停”，令牌有效期就得短，或者另做吊销。</p>
+<p>ID-JAG 本身还是 IETF OAuth 工作组的草案，我们看到的是第 06 版，目标是标准轨道。MCP 扩展默认不开启，各家客户端支持程度也不一样，上线前要查。</p>
+<h3>网站怎么知道来的是哪家机器人？</h3>
+<p>前面说的是智能体代表用户访问账户。还有另一头：一个公开网站收到请求，想知道“这真是某某家的机器人吗”。</p>
+<p>浏览器自报的 User-Agent 谁都能伪造，IP 名单维护起来又很累。Web Bot Auth 的办法是让机器人运营方用私钥给每个 HTTP 请求签名，公钥放在自家域名的固定目录里，网站拿来验。</p>
+<p>Cloudflare 已经把它当作验证机器人和智能体的一种方法。接入时要注意几条：</p>
+<ul><li>私钥只放在自己运营的服务器上，不能打包进发给用户的应用</li><li>签名的过期时间设短一些，降低被重放的风险</li><li>签名证明的是机器人运营方，不是背后那位最终用户</li></ul>
+<p>它的身份是草案：我们看到的架构草案第 05 版，目标类别是 Informational，页面标注 2026 年 9 月 3 日到期，这个日子已经过了，动手前先去 IETF 页面看有没有新版。Cloudflare 实现的是更早的版本，照着平台文档做，别只看最新草稿。网站这一侧怎么配合，见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/09-agent-ready-website">网站怎么给智能体用</a>。</p>
+<h3>哪些是正式标准，什么时候不用搞这么复杂？</h3>
+<table><tr><th>名称</th><th>状态</th><th>管什么</th></tr><tr><td>RFC 8693</td><td>正式标准</td><td>令牌交换、委托</td></tr><tr><td>RFC 9728</td><td>正式标准</td><td>资源元数据</td></tr><tr><td>ID-JAG</td><td>IETF 草案</td><td>跨应用授权</td></tr><tr><td>Web Bot Auth</td><td>IETF 草案</td><td>机器人验证</td></tr></table>
+<p>另外，MCP 授权规范引用的 OAuth 2.1 本身也还是 IETF 草案。</p>
+<p>如果只是本地脚本读你自己机器上的文件，不联网、不碰别人的数据，没必要搭一套身份系统。把密钥放在环境变量里、权限设成只读、别提交进仓库，通常够用。</p>
+<p>一旦出现下面任何一种情况，就该认真做：替别人办事、能花钱或删数据、多人共用、出了事要追责。花钱的授权另有一套，见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/08-agent-payments">智能体怎么付款</a>。</p>
+<p>上线前拿这张清单过一遍：</p>
+<div class="jrf" role="group" aria-label="上线前八项都能勾上再放行"><p class="jrf-t">上线前八项都能勾上再放行</p><div class="jrf-check"><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-1">智能体有单独身份，不借用员工账号</label></div><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-2">仓库和前端代码里没有长期密钥</label></div><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-3">日志能分清谁动手、代表谁</label></div><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-4">每个令牌只对一个服务有效，服务端会检查受众</label></div><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-5">不把收到的令牌原样转给下游</label></div><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-6">权限从小开始，没有通配范围</label></div><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-7">令牌有过期时间，知道怎么撤销</label></div><div><span class="jrf-box"></span><label for="jrf-apg07-auth-checklist-8">能单独停掉这个智能体</label></div></div><p class="jrf-c">边查边勾。</p></div>
+<h3>常见误区</h3>
+<p><strong>“给智能体一个 API 密钥就算有身份了。”</strong> 一把多处共用、长期不换的密钥，说明不了现在是谁、替谁在用。</p>
+<p><strong>“用了 OAuth 就安全了。”</strong> 不检查受众、scope 开得很大，一样出事。</p>
+<p><strong>“Web Bot Auth 通过了，就该放行一切。”</strong> 它只回答“是哪家机器人”，能做什么还得你的网站自己定。</p>
+<p><strong>“撤销权限马上生效。”</strong> 已经发出的令牌可能还能用到过期。</p>
+<h3>下一步</h3>
+<ul><li><a href="https://jracademy.ai/wiki/agent-protocols-guide/04-a2a-protocol">A2A 协议：两个智能体怎么互相派活</a></li><li><a href="https://jracademy.ai/wiki/agent-protocols-guide/08-agent-payments">智能体怎么付款：AP2、x402、ACP</a></li><li><a href="https://jracademy.ai/wiki/ai-agent-guide/section/production/security">智能体安全基础</a></li></ul>
+<p>今天就能做的一件小事：翻出你给智能体用的密钥，看看它能做的事是不是比任务需要的多。</p>
+<h3>资料来源</h3>
+<ul><li>MCP 授权规范：https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization</li><li>MCP 企业统一授权扩展：https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization</li><li>MCP 安全最佳实践：https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices</li><li>RFC 8693 OAuth 2.0 Token Exchange：https://www.rfc-editor.org/rfc/rfc8693.txt</li><li>RFC 9728 OAuth 2.0 Protected Resource Metadata：https://www.rfc-editor.org/rfc/rfc9728.txt</li><li>Identity Assertion JWT Authorization Grant 草案：https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/</li><li>AI Agent Authentication and Authorization 草案页：https://datatracker.ietf.org/doc/draft-klrc-aiagent-auth/</li><li>Web Bot Auth 架构草案：https://datatracker.ietf.org/doc/html/draft-meunier-web-bot-auth-architecture</li><li>Cloudflare Web Bot Auth 文档：https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/</li><li>NIST AI 智能体标准计划：https://www.nist.gov/caisi/ai-agent-standards-initiative</li><li>Microsoft Entra Agent ID：https://learn.microsoft.com/en-us/entra/agent-id/identity-professional/microsoft-entra-agent-identities-for-ai-agents</li><li>Salesforce Agent Identity 公告：https://www.salesforce.com/news/stories/agent-identity-business-context/</li><li>SPIFFE Overview：https://spiffe.io/docs/latest/spiffe-about/overview/</li></ul>
+  </div>
+
+<a class="promo-line" href="https://jracademy.ai/blog" target="_blank" rel="noopener">📰 跟上行业节奏：匠人每天 5 条经过核源的 AI 日报，每周一份大事盘点 <span>→</span></a></section>
+<section class="ch" id="ch8">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 08</div>
+        <h2>💳 AI 智能体怎么付款：AP2、x402、ACP 分别解决什么</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-teaching-chart.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>智能体付款可以拆成三件事：谁授权、怎么结账、按次收费。AP2 主要管授权，ACP 和 UCP 管结账流程，x402 管用 HTTP 直接为接口或内容付费。它们解决的问题不同，可以组合。</p>
+<ul><li>AP2 用 mandate（签名的授权书）记下用户到底同意了什么</li><li>ACP 由 OpenAI 和 Stripe 维护，目前是 beta；UCP 覆盖从找商品到售后</li><li>x402 借用 HTTP 的 402 状态码，带上付款内容才给资源</li><li>用户在场和不在场，授权方式不一样</li><li>协议能留证据，不等于替你决定谁赔钱</li></ul>
+<h3>智能体付款难在哪？</h3>
+<p>现在的支付系统默认一件事：有个真人在可信的网站上亲手点了“购买”。智能体自己下单时，这个前提就没了。</p>
+<p>AP2 官网把问题归成三个：用户有没有授权这一笔？商家怎么确认这单是用户的真实意思，不是模型胡编的？出了错或被欺诈，谁负责？</p>
+<p>打个比方。你让室友帮忙带东西，说“买瓶牛奶”，他拎回来一箱。钱已经花了，接下来就是扯皮：你到底怎么说的？付款协议想做的，就是把“怎么说的”变成改不了的记录。</p>
+<p>全章用同一个例子：你让智能体帮你买一双跑鞋，预算有上限，尺码固定。</p>
+<div class="jrf" role="group" aria-label="授权、结账、按次收款是三段不同的事"><p class="jrf-t">授权、结账、按次收款是三段不同的事</p><ol class="jrf-layers"><li class="t-coral"><b>授权</b><span>用户同意买什么、花多少</span><em>AP2</em></li><li class="t-sky"><b>结账</b><span>智能体和商家怎么下单、管订单</span><em>ACP、UCP</em></li><li class="t-mint"><b>按次收款</b><span>程序为接口或内容直接付费</span><em>x402</em></li></ol><p class="jrf-c">从上往下看各管哪一段；不是每次购买都要三层都用。</p></div>
+<p>各协议在整张版图里的位置，见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/01-agent-protocols-map">智能体协议地图</a>。</p>
+<h3>AP2 的授权书是什么？</h3>
+<p>AP2（Agent Payments Protocol）是一个开放协议，可以作为 A2A 和 UCP 的扩展使用。2026 年 4 月，Google 把它捐给了 FIDO Alliance（做身份认证开放标准的行业组织），同时发布 v0.2。这不代表它已经是定稿标准，官网说标准化工作会在 FIDO 的工作组里继续。</p>
+<p>核心是两种 mandate，都是带加密签名、改了能看出来的数字凭证：</p>
+<ul><li><strong>Checkout Mandate</strong>：买什么，给商家看</li><li><strong>Payment Mandate</strong>：用哪种支付方式付多少，给支付链条上的各方看</li></ul>
+<p>每种又分两个状态。open 是“给条件”：跑鞋这个尺码，总价不超过上限。closed 是“定这一单”：就这双、这个金额。</p>
+<p>这个设计的重点是，商家和支付方核对签名过的内容，而不是去猜聊天记录里模型说了什么。</p>
+<h3>有人在场和无人在场，流程差在哪？</h3>
+<p>AP2 把流程分成两类。切换着看：</p>
+<div class="jrf" role="group" aria-label="人走开了，就得提前把条件签好"><p class="jrf-t">人走开了，就得提前把条件签好</p><div class="jrf-tabs"><div class="t-coral"><b>你当场确认这一单</b><span>订单定好后才签字。</span><ul><li>智能体拼好购物车</li><li>可信界面展示内容</li><li>你认证并签 closed 授权</li><li>商家核对后收款</li></ul></div><div class="t-sky"><b>你先给条件，智能体去办</b><span>先签 open 授权，再离开。</span><ul><li>你签下预算等限制</li><li>智能体自己找货</li><li>智能体签 closed 授权</li><li>商家检查有没有超出条件</li></ul></div><div class="t-mint"><b>条件判断不了时</b><span>商家或凭证提供方可以返回错误。</span><ul><li>返回 unresolved_constraint</li><li>你亲自批准 closed 授权</li><li>流程变成有人在场</li></ul></div></div><p class="jrf-c">点开切换两种 AP2 流程。</p></div>
+<p>有人在场时，智能体拼好购物车，一个可信界面（Trusted Surface）把要授权的内容展示给你，你用指纹之类的方式确认并签名。</p>
+<p>无人在场时，你先签一份 open 授权，然后走开。智能体之后自己选货、用自己的密钥签 closed 授权。商家要检查最终订单有没有超出你定的条件。</p>
+<p>无人在场还能中途退回有人在场：商家或凭证提供方发现条件判断不了，可以返回 <code>unresolved_constraint</code> 错误，把你拉回来亲自确认。跑鞋断货、只剩另一个配色？这时候问一句，比自作主张强。</p>
+<h3>ACP 和 UCP 管的结账是什么？</h3>
+<p>授权解决“能不能买”，结账解决“怎么跟商家把单下了”：商品信息、购物车、运费、订单状态。</p>
+<p><strong>ACP</strong>（Agentic Commerce Protocol）由 OpenAI 和 Stripe 维护，连接买家、买家的智能体和商家，让商家沿用现有的电商系统。它按日期发版本，我们看到的最新稳定版是 <code>2026-04-17</code>，整体仍标着 beta。</p>
+<p><strong>UCP</strong>（Universal Commerce Protocol）覆盖面更长：商品目录、购物车、账号关联、结账、订单管理。官网强调商家仍是记录在案的卖方，客户关系在商家手里。它内置支持 AP2、A2A 和 MCP。</p>
+<p>两者都在做“智能体和商家怎么说话”。选哪个，主要看你想进的购物入口支持什么。比如 AP2 的常见问题里写到，想让用户在 Google 的 AI Mode 和 Gemini 里直接结账，用 UCP。想接 ChatGPT，去看 OpenAI 的 commerce 文档，里面有商品数据源（product feed）等接入指南。</p>
+<p>智能体和智能体之间怎么协作，是另一件事，见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/04-a2a-protocol">A2A 协议</a>。</p>
+<h3>x402 适合什么场景？</h3>
+<p>想象智能体要调一个收费的数据接口，查跑鞋的历史价格。传统做法是注册账号、拿 API key、充值。x402 省掉这套：直接在 HTTP 请求里付。</p>
+<div class="jrf" role="group" aria-label="x402：先收到 402，带上付款再拿资源"><p class="jrf-t">x402：先收到 402，带上付款再拿资源</p><ol class="jrf-seq"><li><span class="jrf-who"><i class="t-coral">智能体</i><u aria-label="发给">→</u><i class="t-sky">服务器</i></span><span>请求资源</span></li><li><span class="jrf-who"><i class="t-sky">服务器</i><u aria-label="发给">→</u><i class="t-coral">智能体</i></span><span>返回 402 Payment Required 和付款要求</span></li><li><span class="jrf-who"><i class="t-coral">智能体</i><u aria-label="发给">→</u><i class="t-sky">服务器</i></span><span>带上签好的付款内容，再请求一次</span></li><li><span class="jrf-who"><i class="t-sky">服务器</i><u aria-label="发给">→</u><i class="t-mint">结算服务</i></span><span>验证并结算</span></li><li><span class="jrf-who"><i class="t-mint">结算服务</i><u aria-label="发给">→</u><i class="t-sky">服务器</i></span><span>返回结果</span></li><li><span class="jrf-who"><i class="t-sky">服务器</i><u aria-label="发给">→</u><i class="t-coral">智能体</i></span><span>200 OK，附资源和结算回执</span></li></ol><p class="jrf-c">从上往下看一次典型请求。</p></div>
+<p>图里的 facilitator 是帮服务器验证和结算的中间服务，服务器也可以自己做。协议头里，服务器用 <code>PAYMENT-REQUIRED</code> 说明要怎么付，客户端用 <code>PAYMENT-SIGNATURE</code> 带上付款内容。</p>
+<p>付款方式（scheme）可以扩展：<code>exact</code> 是付固定金额，<code>upto</code> 是授权一个上限、按实际用量结算。文档把它定位在按次收费的接口、付费内容和小额交易上。</p>
+<p>它目前偏向加密原生的支付方式，项目自述说目标是也支持法币网络。用之前要想清楚你的用户和财务团队能不能接受，相关法规也要自己查。这里只讲技术，不涉及任何投资建议。</p>
+<h3>ChatGPT Wallet 这类产品和协议什么关系？</h3>
+<p>协议是公共接口，钱包是具体产品。OpenAI 在 2026 年 11 月发布的 ChatGPT Wallet 是一个现成例子：</p>
+<ul><li>用户绑一次卡，每笔购买前看到商品、总价和卡，再用 Face ID 或指纹确认</li><li>支付网络发一个替代卡号的支付令牌，商家和智能体拿不到真卡号</li><li>起步范围是美国 18 岁及以上、持合资格美国卡的 ChatGPT Pro 订阅用户</li></ul>
+<p>按限额、品类、时间段预先授权、完全交给智能体买，公告里写的是以后的预期，不是现在的功能。</p>
+<p>商家那头也没铺平。据 CNBC 2026 年 11 月报道，Walmart、Sephora 等向智能体开放了网站，Amazon、eBay 等则限制或直接屏蔽。网站怎么接待智能体，见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/09-agent-ready-website">网站怎么给智能体用</a>。</p>
+<h3>买错了能退吗？谁担责？</h3>
+<p>这是最该先问、也最容易被跳过的问题。</p>
+<p>AP2 规定争议时可以把授权书和回执拼在一起当证据，但具体怎么用于裁决、要保存多久，规范明说不在范围内。也就是说，它帮你留底，不替你判赔。</p>
+<p>x402 和 ACP，我们查到的这几页资料里没有讲退款和争议流程。上线前得去问支付服务商和商家条款。</p>
+<p>各家条款差别很大。CNBC 报道里，Stripe 的 Link 钱包对部分智能体购买提供保护和退款保证；Best Buy 的条款则把智能体下的单视同你自己下的。</p>
+<p>智能体还会买错。同一篇报道提到一项 Visa 研究：22 个模型做购物任务，约 43% 的测试运行失败，其中过半是买了不符合需求的东西。这是特定测试条件下的结果，别当成所有产品的失败率，但足够说明要留确认环节。</p>
+<h3>什么时候用，什么时候先别用？</h3>
+<p>适合试：金额小、商品标准、条件能写成明确规则、能退货。跑鞋型号和尺码都定了，属于这一类。</p>
+<p>先别放手：大额、不可退、条件说不清（“买个好看的”）、涉及订阅续费。让智能体比价和填单，最后一步自己点。</p>
+<p>开发阶段只用沙盒。AP2 的示例代码模拟了支付服务商，可以不动真钱地跑；x402 有测试网，公共 facilitator 适合开发，但项目说明提醒别把它默认当生产方案。授权身份怎么做，见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/07-agent-identity-authorization">智能体登录和授权</a>。</p>
+<p>接入前过一遍：</p>
+<div class="jrf" role="group" aria-label="这七项没答上来，先别让它自动付款"><p class="jrf-t">这七项没答上来，先别让它自动付款</p><div class="jrf-check"><div><span class="jrf-box"></span><label for="jrf-apg08-pay-checklist-1">有金额上限和品类限制</label></div><div><span class="jrf-box"></span><label for="jrf-apg08-pay-checklist-2">知道哪些情况必须回来问人</label></div><div><span class="jrf-box"></span><label for="jrf-apg08-pay-checklist-3">用户看得到每笔授权记录</label></div><div><span class="jrf-box"></span><label for="jrf-apg08-pay-checklist-4">智能体和商家拿不到真实卡号</label></div><div><span class="jrf-box"></span><label for="jrf-apg08-pay-checklist-5">退款和争议找谁写清楚了</label></div><div><span class="jrf-box"></span><label for="jrf-apg08-pay-checklist-6">开发和测试只用沙盒</label></div><div><span class="jrf-box"></span><label for="jrf-apg08-pay-checklist-7">授权能随时撤销</label></div></div><p class="jrf-c">接入或开通前逐项勾。</p></div>
+<h3>常见误区</h3>
+<p><strong>“接了 AP2 就能收款了。”</strong> AP2 管授权和签名，扣款仍要走支付网络和支付处理方。</p>
+<p><strong>“有签名就不会买错。”</strong> 签名证明授权了什么。条件写得含糊，照样买到不想要的。</p>
+<p><strong>“ACP、UCP、x402 只能选一个。”</strong> 它们管的环节不同，x402 和 AP2 也有组合使用的示例。</p>
+<p><strong>“协议发布了，商家就都支持了。”</strong> 协议和商家开不开门是两回事。</p>
+<h3>下一步</h3>
+<ul><li><a href="https://jracademy.ai/wiki/agent-protocols-guide/07-agent-identity-authorization">智能体怎么登录和授权</a></li><li><a href="https://jracademy.ai/wiki/agent-protocols-guide/09-agent-ready-website">网站怎么给智能体用</a></li><li><a href="https://jracademy.ai/wiki/agent-security-guide/01-agent-security-map">智能体安全风险地图</a></li></ul>
+<p>现在就能做的一步：把“帮我买”改写成三条硬条件（买什么、最多花多少、什么情况必须先问我），写不出来就先别自动付款。</p>
+<h3>资料来源</h3>
+<ul><li>AP2 官网：https://ap2-protocol.org/</li><li>AP2 流程示例：https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/flows.md</li><li>AP2 规范文档：https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md</li><li>AP2 常见问题：https://github.com/google-agentic-commerce/AP2/blob/main/docs/faq.md</li><li>FIDO Alliance 公告：https://fidoalliance.org/google-donates-agent-payments-protocol-to-fido-alliance/</li><li>x402 介绍：https://docs.x402.org/introduction</li><li>x402 项目说明：https://github.com/x402-foundation/x402</li><li>ACP 项目说明：https://github.com/agentic-commerce-protocol/agentic-commerce-protocol</li><li>UCP 官网：https://ucp.dev/</li><li>OpenAI Agentic Commerce 文档：https://developers.openai.com/commerce/</li><li>ChatGPT Wallet 公告：https://openai.com/index/introducing-chatgpt-wallet/</li><li>CNBC 关于购物智能体的报道：https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html</li></ul>
+  </div>
+</section>
+<section class="ch" id="ch9">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="ch-num">CHAPTER 09</div>
+        <h2>✅ 网站怎么给 AI 智能体用：结构、表单、验证和测试清单</h2>
+      </div>
+      <img class="ch-illo" src="assets/illustrations/niuxiaojiang-working-laptop.png" alt="" />
+    </div>
+<p><strong>快速回答</strong></p>
+<p>想让智能体顺利用你的网站，先做好基本功：按钮是真按钮、表单有标签、页面不乱跳、关键信息写成文字。然后别让防护规则误伤守规矩的机器人，再考虑用 WebMCP 把功能直接开放出来。</p>
+<ul><li>智能体主要靠截图、HTML 和可访问性树认页面</li><li>对读屏软件友好的改动，对智能体通常也友好</li><li>价格、库存、运费、退货条件要写清楚，别只画在图里</li><li>Web Bot Auth 可以帮你认出是哪家机器人</li><li>Lighthouse 有一组实验性的 Agentic Browsing 检查</li></ul>
+<h3>智能体是怎么“看”你的网站的？</h3>
+<p>它不像人一样盯着屏幕欣赏设计。web.dev 把方式归成三种：截图、原始 HTML、可访问性树（浏览器整理出来的一份页面语义清单，写着每个控件是什么、叫什么、现在什么状态）。</p>
+<div class="jrf" role="group" aria-label="智能体有三条看页面的路，每条都要给清楚信号"><p class="jrf-t">智能体有三条看页面的路，每条都要给清楚信号</p><div class="jrf-cards"><div class="t-coral"><b>截图</b><span>视觉模型认画面</span><ul><li>看位置、大小、颜色</li><li>布局乱跳会认错</li><li>较慢、较费 token</li></ul></div><div class="t-sky"><b>HTML</b><span>读 DOM 结构</span><ul><li>看嵌套和层级</li><li>按钮属于哪个商品</li><li>看属性和文字</li></ul></div><div class="t-mint"><b>可访问性树</b><span>页面的语义清单</span><ul><li>角色、名称、状态</li><li>忽略样式噪音</li><li>读屏软件也用它</li></ul></div></div><p class="jrf-c">对照着看每条路依赖什么。依据 web.dev。</p></div>
+<p>很多智能体会组合着用：用 DOM 和可访问性树拿到可操作元素，再和画面对照。所以任何一路信号很乱，都可能让它点错。</p>
+<p>全章拿一个场景说事：比如你有个卖跑鞋的小店，用户让智能体“买一双我的尺码，别超预算”。</p>
+<h3>按钮和链接要怎么写？</h3>
+<p>用 <code>button</code> 和 <code>a</code> 标签，别拿一个 <code>div</code> 加点样式就当按钮。人看着像按钮就行，机器看到的却是一块普通盒子。</p>
+<pre>&lt;button type="button"&gt;加入购物车&lt;/button&gt;
+
+&lt;!-- 实在用不了语义标签时 --&gt;
+&lt;div role="button" tabindex="0"&gt;加入购物车&lt;/div&gt;</pre>
+<p>第二种写法只是补救，能用第一种就用第一种。</p>
+<p>另外几条 web.dev 的建议：</p>
+<ul><li>可点的元素设 <code>cursor: pointer</code></li><li>完成操作要用到的控件要看得见，面积大于 8 平方像素</li><li>别用透明浮层盖住按钮，视觉分析可能把被盖住的元素丢掉</li></ul>
+<p>8 平方像素只是防止被过滤掉的底线，别真做那么小。</p>
+<h3>表单怎么让它填对？</h3>
+<p>每个输入框配一个 <code>label</code>，用 <code>for</code> 指过去。占位文字一输入就消失，不能顶替标签。</p>
+<pre>&lt;label for="shoe-size"&gt;鞋码（EU）&lt;/label&gt;
+&lt;select id="shoe-size" name="shoe-size"&gt;
+  &lt;option&gt;41&lt;/option&gt;
+  &lt;option&gt;42&lt;/option&gt;
+&lt;/select&gt;</pre>
+<p>标签里把单位和格式说明白：是 EU 码还是 US 码，日期按什么顺序，金额含不含税。出错时在字段旁边用文字说原因，只把边框变红，读屏软件和智能体都可能看不懂。</p>
+<h3>价格、库存和布局要注意什么？</h3>
+<p>智能体要替人做决定，你没写清的地方它只能猜。跑鞋页面至少让这些信息以文字出现：当前价格和币种、各尺码有没有货、运费、到货时间、能不能退。</p>
+<p>这不是小题大做。据 CNBC 报道，一项 Visa 研究里智能体做购物任务时，失败的运行有一半以上是买了不符合需求的东西。那项研究没有说原因出在网站，不过把信息写清楚总归少一个坑。</p>
+<p>布局也要稳。广告晚加载、图片没给尺寸、内容突然插进来，按钮就挪了位置。智能体刚认准“加入购物车”，一点下去成了别的。Lighthouse 用 CLS（累积布局偏移，页面跳得有多厉害）来衡量它。</p>
+<p>同一类按钮在不同品类页面上也尽量放同一个位置。</p>
+<h3>除了网页，商品信息还能从哪里给出去？</h3>
+<p>智能体和 AI 搜索不一定只靠翻你的页面。Google 的指南提到，AI 回答里可能出现商品和本地商家信息，Merchant Center 的商品数据源（feed）和 Google Business Profile 能帮你的商品、服务出现在里面。这是增加曝光的机会，不是保证。</p>
+<p>对跑鞋小店来说，要紧的是两边一致。数据源里写有货，页面上却显示售罄，智能体白跑一趟，用户也会生气。改价、下架时，让页面和数据源从同一份库存数据生成，别靠人手抄两遍。</p>
+<p>更完整的结账协议，比如 UCP，属于下一步的事。先把页面和数据理顺，接什么协议都省力。</p>
+<h3>怎么不误伤守规矩的机器人？</h3>
+<p>智能体常常卡在登录和验证码上。CNBC 的报道提到，有时得真人出手过验证码才能继续。也有网站是无意中拦掉了购物智能体。</p>
+<p>解决办法不是拆掉防护，而是先分清来的是谁。Web Bot Auth 让机器人用私钥给请求签名，你（或你的 CDN）用公钥核对。Cloudflare 把它作为验证机器人和智能体的方法之一。它依赖的 IETF 规范目前还是草案。</p>
+<div class="jrf" role="group" aria-label="先认出是谁，再决定放不放"><p class="jrf-t">先认出是谁，再决定放不放</p><ol class="jrf-flow"><li class="t-coral"><span class="jrf-n">1</span><b>机器人签名</b><span>用私钥给请求签名</span></li><li class="t-sky"><span class="jrf-n">2</span><b>取公钥</b><span>从运营方域名的固定目录拿</span></li><li class="t-mint"><span class="jrf-n">3</span><b>核对</b><span>检查签名和过期时间</span></li><li class="t-sunshine"><span class="jrf-n">4</span><b>按规则处理</b><span>决定能看、能填还是能下单</span></li></ol><p class="jrf-c">从第一步往下看；签名验证由你的服务器或 CDN 完成。</p></div>
+<p>两点要想清楚。验证通过只说明运营方是谁，不说明背后的用户是谁、有没有权花钱。要不要让智能体下单，是你的业务决定，条款里也最好写明。身份和授权的细节见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/07-agent-identity-authorization">智能体怎么登录和授权</a>，付款见 <a href="https://jracademy.ai/wiki/agent-protocols-guide/08-agent-payments">智能体怎么付款</a>。</p>
+<p>反过来，想拦哪些爬虫，参考 <a href="https://jracademy.ai/wiki/ai-search-guide/04-ai-crawler-control">AI 爬虫怎么放行和拦截</a>。</p>
+<h3>要不要上 WebMCP？</h3>
+<p>WebMCP 是一个提议中的网页标准：网页把“搜索商品”“结账”这类功能声明成工具，带上输入格式，智能体直接调用，不用一下一下模拟点击。</p>
+<p>它有两种写法：给现有 HTML 表单加标注（Declarative API），或者用 JavaScript 定义（Imperative API）。Chrome 从 149 版开始提供 origin trial（限期试用报名），接口还在变。细节看 <a href="https://jracademy.ai/wiki/agent-protocols-guide/06-webmcp">WebMCP 是什么</a>。</p>
+<p>顺序建议是先做好人能用，再做 WebMCP。它适合当渐进增强：浏览器不支持时，网站照常工作。买东西这类敏感操作，记得让用户弹窗确认。</p>
+<p>它也有限制：主要为有人参与的本地浏览器流程设计；智能体要访问到你的页面才知道有哪些工具。</p>
+<h3>怎么测试？</h3>
+<p>Chrome 的 Lighthouse 有个 Agentic Browsing 类别，要 Chrome 150 或更高版本，目前是实验性的。它看几样东西：</p>
+<ul><li>控件有没有程序能读到的名称，可访问性树是否完整</li><li>能交互的内容有没有被从可访问性树里藏掉</li><li>布局偏移（CLS）</li><li>WebMCP 工具注册和结构，以及根目录有没有 llms.txt</li></ul>
+<p>它不给 0 到 100 分，而是显示通过了几项。</p>
+<p>llms.txt 别理解错：Google 说它的搜索不使用这类文件，放了不加分也不扣分。别的服务用得上再做，详见 <a href="https://jracademy.ai/wiki/ai-search-guide/03-llms-txt">llms.txt 有用吗</a>。同样，Google 说生成式 AI 搜索不要求结构化数据。</p>
+<p>工具跑完，再自己走一遍：只用键盘能不能从选鞋走到结账？打开 Chrome DevTools 的可访问性树，按钮有没有名字？找个浏览器智能体试一次下单流程，用测试环境，别真扣款。</p>
+<div class="jrf" role="group" aria-label="十项勾完，智能体和真人都更好办事"><p class="jrf-t">十项勾完，智能体和真人都更好办事</p><div class="jrf-check"><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-1">按钮和链接用语义标签</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-2">每个输入框都有关联的标签</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-3">只用键盘能走完整个流程</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-4">没有透明浮层挡住控件</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-5">图片和广告位预留尺寸，页面不乱跳</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-6">价格、币种、库存和退货条件写成文字</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-7">报错在字段旁用文字说明原因</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-8">安全规则不误拦已验证的机器人</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-9">下单、删除等操作前要用户确认</label></div><div><span class="jrf-box"></span><label for="jrf-apg09-site-checklist-10">跑过 Lighthouse 检查，并实测过一次流程</label></div></div><p class="jrf-c">挑一条下单或报名流程，边走边勾。</p></div>
+<h3>什么时候不用专门做？</h3>
+<p>如果你的网站就是几篇文章、没有要办的事，语义 HTML 和稳定布局做好就够了，不必为智能体另做一套。Google 的指南也是这个态度：业务相关、又有余力时再研究智能体体验。</p>
+<p>内部后台、只给员工用的系统，有接口的话直接给接口，往往比让智能体点页面稳。想比较几种做法，看 <a href="https://jracademy.ai/wiki/realtime-multimodal-guide/04-browser-agents">浏览器智能体怎么选</a>。</p>
+<p>考考自己：</p>
+<div class="jrf" role="group" aria-label="先想再点开，三个常见判断题"><p class="jrf-t">先想再点开，三个常见判断题</p><div class="jrf-reveal"><details open><summary>价格只做在促销海报图片里，有什么问题？</summary><div>靠 HTML 和可访问性树的智能体读不到，只能靠看图猜。把价格写成页面文字。</div></details><details open><summary>机器人通过了 Web Bot Auth，能直接让它下单吗？</summary><div>不能只凭这个。它说明的是运营方身份，不说明最终用户和授权范围。</div></details><details open><summary>浏览器不支持 WebMCP，网站会坏吗？</summary><div>不该坏。把它当渐进增强，原来的页面和表单照常能用。</div></details></div><p class="jrf-c">每题想好答案再展开。</p></div>
+<h3>常见误区</h3>
+<p><strong>“得专门做一个给 AI 看的版本。”</strong> 两套页面容易对不上。web.dev 的建议基本都能同时让真人受益。</p>
+<p><strong>“把验证码全关掉就行了。”</strong> 这会把滥用者一起请进来。该做的是识别和分级。</p>
+<p><strong>“加了 WebMCP，可访问性就不用管了。”</strong> 不支持它的智能体仍然要靠页面本身。</p>
+<p><strong>“Lighthouse 全过，智能体就一定能下单。”</strong> 它查的是一组固定信号，不代替真实流程测试。</p>
+<h3>下一步</h3>
+<ul><li><a href="https://jracademy.ai/wiki/agent-protocols-guide/06-webmcp">WebMCP 是什么</a></li><li><a href="https://jracademy.ai/wiki/agent-protocols-guide/08-agent-payments">智能体怎么付款</a></li><li><a href="https://jracademy.ai/wiki/agent-protocols-guide/01-agent-protocols-map">智能体协议地图</a></li></ul>
+<p>今天花十分钟就能做：打开最重要的那个表单，不碰鼠标填一遍。卡住的地方，多半智能体也会卡。</p>
+<h3>资料来源</h3>
+<ul><li>web.dev 智能体友好网站指南：https://web.dev/articles/ai-agent-site-ux</li><li>Chrome WebMCP 文档：https://developer.chrome.com/docs/ai/webmcp</li><li>Lighthouse Agentic Browsing：https://developer.chrome.com/docs/lighthouse/agentic-browsing/</li><li>Cloudflare Web Bot Auth：https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/</li><li>Google 生成式 AI 搜索优化指南：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide</li><li>CNBC 关于购物智能体的报道：https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html</li></ul>
+  </div>
+</section>
+</main>
+
+<section class="page back-cover">
+  <div class="logo"><img src="assets/logo/logo-zh-white.png" alt="匠人学院" /></div>
+  <h2>协议看懂了，下一步做个能跑的智能体</h2>
+  <p style="max-width: 78%;">这本手册的在线版在 jracademy.ai/wiki/agent-protocols-guide，随官网更新。想聊项目怎么做、怎么写进简历，找顾问。</p>
+
+  <div class="sales-card" style="width: 88%;"><img src="assets/contact/sales-cards/angela.jpg" alt="Angela · IT Career Consultant · 匠人学院" /></div>
+
+  <div class="contact-bar" style="width: 88%;">
+    <img class="qr" src="assets/contact/qr-amelia.png" alt="Amelia · 匠人学院 IT 顾问微信" />
+    <div class="cb-body">
+      <div class="cb-title">扫码进社群，聊智能体开发</div>
+      <div class="cb-desc">把这本 PDF 转给正在接 MCP 的同事。</div>
+    </div>
+    <div class="cb-brand"><img src="assets/logo/jr-box.svg" alt="JR" /><span class="cb-url">jracademy.ai</span></div>
+  </div>
+
+  <p class="caption" style="color: rgba(255,255,255,0.5);">© JR Academy · 学 AI 来匠人 · 内容源自 jracademy.ai/wiki《AI 智能体协议指南》· 欢迎转发</p>
+</section>
+
+<script defer src="theme/reader.js"></script>
+<a href="AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E8%AE%AE%E6%8C%87%E5%8D%97%20-%20%E5%8C%A0%E4%BA%BA%E5%AD%A6%E9%99%A2.pdf" download style="position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:8px;background:#0D0F12;color:#fff;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(13,15,18,.35);text-decoration:none;font-family:Inter,'PingFang SC',sans-serif;">⬇️ 下载 PDF 版</a>
+</body>
+</html>

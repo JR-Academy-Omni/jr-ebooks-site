@@ -1,0 +1,34 @@
+{
+  "slug": "agent-protocols-guide-handbook",
+  "title": "AI 智能体协议指南",
+  "subtitle": "MCP、A2A、AG-UI、A2UI、WebMCP、AP2、x402：每个协议管哪一段、怎么工作、什么时候用，附官方规范链接",
+  "audience": "在做或准备做智能体项目的开发者",
+  "goal": "lead-magnet",
+  "track": "T1",
+  "style": "handbook",
+  "mode": "flow",
+  "channel": [
+    "微信群分享",
+    "小红书引流",
+    "公众号文末资料包"
+  ],
+  "pages": "flow 自动分页（50 页）",
+  "status": "draft",
+  "tags": [
+    "ai-agent",
+    "mcp",
+    "a2a",
+    "webmcp",
+    "agent-protocols"
+  ],
+  "contact": {
+    "qr": "qr-amelia.png",
+    "salesCards": [
+      "rain.jpg",
+      "angela.jpg"
+    ]
+  },
+  "sources": [
+    "jr-wiki src/content/wiki/agent-protocols-guide/ 9 章原文（source of truth，md2flow 直转）"
+  ]
+}
