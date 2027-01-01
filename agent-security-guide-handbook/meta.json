@@ -1,0 +1,27 @@
+{
+  "slug": "agent-security-guide-handbook",
+  "title": "AI 智能体安全指南",
+  "subtitle": "恶意 Skill、配置蠕虫、沙箱逃逸、智能体监控、奖励投机、代理式攻击和后量子迁移：只讲防护",
+  "audience": "在用编程智能体或在做智能体项目的开发者",
+  "goal": "lead-magnet",
+  "track": "T1",
+  "style": "handbook",
+  "mode": "flow",
+  "status": "draft",
+  "tags": [
+    "agent-security",
+    "supply-chain",
+    "ai-agent",
+    "post-quantum"
+  ],
+  "contact": {
+    "qr": "qr-amelia.png",
+    "salesCards": [
+      "rain.jpg",
+      "angela.jpg"
+    ]
+  },
+  "sources": [
+    "jr-wiki src/content/wiki/agent-security-guide/ 9 章原文（source of truth，md2flow 直转）"
+  ]
+}
