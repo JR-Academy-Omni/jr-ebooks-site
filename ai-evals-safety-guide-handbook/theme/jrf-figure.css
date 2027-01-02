@@ -1,0 +1,44 @@
+/* jr-wiki 原文里的 .jrf 示意图，打印版：tab 全部展开、清单可手勾。结构来自 jr-wiki/scripts/wiki-figures */
+.flow .jrf { margin: 4mm 0; padding: 4mm; border: 1px solid var(--jr-divider-warm); border-radius: 4mm; background: var(--jr-white); font-size: 8.5pt; line-height: 1.6; }
+.flow .jrf * { box-sizing: border-box; }
+.flow .jrf ol, .flow .jrf ul { list-style: none; margin: 0; padding: 0; }
+.flow .jrf li { margin: 0; }
+.flow .jrf em, .flow .jrf i, .flow .jrf u { font-style: normal; text-decoration: none; }
+.flow .jrf p.jrf-t { margin: 0 0 3mm; font-size: 10pt; font-weight: var(--jr-fw-bold); break-after: avoid; }
+.flow .jrf p.jrf-c { margin: 2.5mm 0 0; font-size: 7.5pt; color: var(--jr-neutral-600); }
+.flow .jrf .t-coral { --w: var(--jr-wash-red); --d: var(--jr-red-text); }
+.flow .jrf .t-sky { --w: var(--jr-wash-blue); --d: var(--jr-chip-ai-text); }
+.flow .jrf .t-mint { --w: var(--jr-wash-green); --d: var(--jr-black); }
+.flow .jrf .t-sunshine { --w: var(--jr-wash-yellow); --d: var(--jr-black); }
+.flow .jrf .t-bubblegum { --w: var(--jr-wash-purple); --d: var(--jr-chip-ai-text); }
+.flow .jrf .jrf-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(36mm, 1fr)); gap: 2.5mm; }
+.flow .jrf .jrf-flow li { display: flex; flex-direction: column; gap: 1mm; padding: 3mm; border-radius: 3mm; background: var(--w); break-inside: avoid; }
+.flow .jrf .jrf-n { display: inline-flex; align-items: center; justify-content: center; width: 6mm; height: 6mm; border-radius: 50%; background: var(--d); color: var(--jr-white); font-weight: var(--jr-fw-bold); }
+.flow .jrf .jrf-layers { display: grid; gap: 2mm; }
+.flow .jrf .jrf-layers li { display: grid; grid-template-columns: 40mm 1fr auto; gap: 1mm 3mm; align-items: center; padding: 2.5mm 3mm; border-radius: 3mm; background: var(--w); break-inside: avoid; }
+.flow .jrf .jrf-layers em { padding: .5mm 2mm; border-radius: var(--jr-radius-full); background: var(--jr-white); color: var(--d); font-size: 7.5pt; }
+.flow .jrf .jrf-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(48mm, 1fr)); gap: 2.5mm; }
+.flow .jrf .jrf-cards > div, .flow .jrf .jrf-tabs > div { padding: 3mm; border-radius: 3mm; background: var(--w); break-inside: avoid; }
+.flow .jrf .jrf-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+.flow .jrf .jrf-cards b, .flow .jrf .jrf-tabs > div b { display: block; margin-bottom: 1mm; color: var(--d); font-size: 9.5pt; }
+.flow .jrf .jrf-cards ul li, .flow .jrf .jrf-tabs ul li { position: relative; margin-top: 1mm; padding-left: 3.5mm; }
+.flow .jrf .jrf-cards ul li::before, .flow .jrf .jrf-tabs ul li::before { content: ""; position: absolute; left: 0; top: .65em; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--d); }
+.flow .jrf .jrf-tabs > div em { display: block; margin-top: 2mm; padding-top: 2mm; border-top: 1px dashed var(--jr-divider-warm); }
+.flow .jrf .jrf-seq li { display: grid; grid-template-columns: 62mm 1fr; gap: 1mm 3mm; align-items: center; padding: 1.8mm 0; border-top: 1px dashed var(--jr-divider-warm); break-inside: avoid; }
+.flow .jrf .jrf-seq li:first-child { border-top: 0; }
+.flow .jrf .jrf-who { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2mm; }
+.flow .jrf .jrf-who i { padding: .5mm 2mm; border-radius: var(--jr-radius-full); background: var(--w); color: var(--d); font-size: 7.5pt; font-weight: var(--jr-fw-bold); }
+.flow .jrf .jrf-check > div { display: flex; align-items: center; gap: 2.5mm; padding: 1.6mm 0; border-top: 1px dashed var(--jr-divider-warm); break-inside: avoid; }
+.flow .jrf .jrf-check > div:first-child { border-top: 0; }
+.flow .jrf .jrf-box { flex: none; width: 3.5mm; height: 3.5mm; border: 1px solid var(--jr-black); border-radius: 1mm; }
+.flow .jrf .jrf-reveal details { padding: 2mm 3mm; margin-bottom: 1.5mm; border-radius: 3mm; background: var(--jr-surface-panel-alt); break-inside: avoid; }
+.flow .jrf .jrf-reveal summary { list-style: none; font-weight: var(--jr-fw-semibold); margin-bottom: 1mm; }
+.flow p, .flow li, .flow td { overflow-wrap: anywhere; }
+@media print { html, body { background: var(--jr-surface-canvas); } }
+.flow .jrf .jrf-bars { display: grid; gap: 2.5mm; }
+.flow .jrf .jrf-bars > div { display: grid; grid-template-columns: 1fr auto; gap: 1mm 3mm; break-inside: avoid; }
+.flow .jrf .jrf-bars i { grid-column: 1 / -1; display: block; height: 2.5mm; border-radius: var(--jr-radius-full); background: var(--jr-surface-panel-alt); overflow: hidden; }
+.flow .jrf .jrf-bars s { display: block; height: 100%; background: var(--jr-chip-ai-text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.flow .jrf .jrf-time li { display: grid; grid-template-columns: 26mm 1fr; gap: 1mm 3mm; padding: 1.8mm 0 1.8mm 3mm; border-left: 1mm solid var(--jr-chip-ai-text); break-inside: avoid; }
+.flow .jrf .jrf-time b { color: var(--jr-chip-ai-text); }
+.flow .jrf .jrf-check label { flex: 1; }

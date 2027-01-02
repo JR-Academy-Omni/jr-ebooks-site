@@ -1,0 +1,27 @@
+{
+  "slug": "ai-evals-safety-guide-handbook",
+  "title": "看懂大模型评测与安全报告",
+  "subtitle": "系统卡、风险评级、METR 时间跨度、幻觉率、可解释性、行为规范、故意考砸：这些词是什么意思，数字该怎么读",
+  "audience": "要读模型发布报告、帮自己或团队选模型的开发者和产品同学",
+  "goal": "lead-magnet",
+  "track": "T1",
+  "style": "handbook",
+  "mode": "flow",
+  "status": "draft",
+  "tags": [
+    "ai-safety",
+    "evals",
+    "system-card",
+    "interpretability"
+  ],
+  "contact": {
+    "qr": "qr-amelia.png",
+    "salesCards": [
+      "rain.jpg",
+      "angela.jpg"
+    ]
+  },
+  "sources": [
+    "jr-wiki src/content/wiki/ai-evals-safety-guide/ 7 章原文（source of truth，md2flow 直转）"
+  ]
+}
